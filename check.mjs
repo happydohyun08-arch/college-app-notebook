@@ -641,7 +641,7 @@ console.log("school field filter check passed");
     assert.deepEqual(roster[0].members.map((m) => m.email).sort(), ["kim@student.org", "lee@student.org"]);
     assert.ok(!JSON.stringify(roster).includes("ST1"), "student sub not exposed to counselor");
     assert.deepEqual((await cls(co2T, { op: "classes" })).body.classes, [], "another counselor sees none");
-    assert.deepEqual((await cls(stT, { op: "classes" })).body.classes, [], "a student sees no roster");
+    assert.deepEqual([(await cls(stT, { op: "classes" })).status, (await cls(stT, { op: "classes" })).body.code], [403, "wrong_role"], "a student account cannot open counselor views");
     // 공유 사본 읽기: 클래스 주인만, 학생 sub 없이
     const read = await cls(coT, { op: "read", code });
     assert.equal(read.status, 200);
@@ -703,9 +703,39 @@ console.log("school field filter check passed");
     assert.equal(sql.prepare("SELECT COUNT(*) AS n FROM shares WHERE sub = 'ST2'").get().n, 0, "copies deleted");
     assert.ok(![...kvs.keys()].some((k) => k.includes("ST2")), "memberships deleted");
     assert.equal((await dat(stT, { op: "get" })).body.rev, 2, "other account untouched");
+    // ---------- 한 계정은 한 역할만 ----------
+    assert.deepEqual((await cls(coT, { op: "lookup", code })).body.code, "wrong_role", "counselor account cannot act as a student");
+    assert.deepEqual((await cls(coT, { op: "join", code })).status, 403);
+    assert.deepEqual((await cls(stT, { op: "create", name: "x" })).body.code, "wrong_role", "student account cannot create a class");
+    assert.deepEqual((await dat(stT, { op: "role", want: "counselor" })).body, { role: "student", conflict: true }, "sign-in with the other role is refused");
+    assert.deepEqual((await dat(coT, { op: "role", want: "counselor" })).body, { role: "counselor", conflict: false });
+    assert.equal((await dat(coT, { op: "role", want: "admin" })).status, 400);
+    const newT = await sign({ sub: "NEW1", email: "new@x.org", email_verified: true });
+    assert.deepEqual((await dat(newT, { op: "role", want: "counselor" })).body, { role: "counselor", conflict: false }, "first sign-in picks the role");
+    assert.deepEqual((await dat(newT, { op: "role", want: "student" })).body, { role: "counselor", conflict: true }, "and it sticks");
+    assert.equal((await cls(newT, { op: "mine" })).body.code, "wrong_role", "list views also respect the role");
+    const freshT = await sign({ sub: "NEW2", email: "fresh@x.org", email_verified: true });
+    assert.deepEqual((await cls(freshT, { op: "mine" })).body.classes, [], "list views never pick a role");
+    assert.deepEqual((await dat(freshT, { op: "role", want: "counselor" })).body.conflict, false, "so the first real choice still decides");
+    // 역할 기록이 없는 예전 계정: 클래스에 들어간 적 있으면 학생
+    kvs.set("s:LEG1:ABCDEF", { v: "", meta: undefined });
+    assert.deepEqual((await dat(await sign({ sub: "LEG1", email: "leg@x.org", email_verified: true }), { op: "role", want: "counselor" })).body, { role: "student", conflict: true }, "legacy member inferred as student");
+    // 서버 자료 지우기는 역할도 푼다 (ST2는 위에서 지웠다)
+    assert.deepEqual((await dat(st2T, { op: "role", want: "counselor" })).body.conflict, false, "deleted account can choose again");
+    // 카운슬러가 지우면 만든 클래스와 학생 사본·멤버십도 사라진다
+    const kimT = await sign({ sub: "ST5", email: "park@student.org", email_verified: true });
+    assert.equal((await cls(kimT, { op: "join", code, snapshot: bs(kimData, "park@student.org") })).status, 200);
+    assert.equal(sql.prepare("SELECT COUNT(*) AS n FROM shares WHERE code = ?1").get(code).n, 1);
+    const coDel = await dat(coT, { op: "delete" });
+    assert.deepEqual([coDel.status, coDel.body.owned], [200, 1]);
+    assert.ok(![...kvs.keys()].some((k) => k.includes(code)), "class keys, memberships and invites gone");
+    assert.equal(sql.prepare("SELECT COUNT(*) AS n FROM shares WHERE code = ?1").get(code).n, 0, "students' copies for that class gone");
+    assert.deepEqual((await cls(kimT, { op: "mine" })).body.classes, [], "students no longer see the deleted class");
+
     // 코드 맞히기 제한
     let last;
-    for (let i = 0; i <= CLASS_FAIL_DAILY; i++) last = await cls(co2T, { op: "lookup", code: "QQQQQQ" });
+    const guessT = await sign({ sub: "ST9", email: "guess@student.org", email_verified: true });
+    for (let i = 0; i <= CLASS_FAIL_DAILY; i++) last = await cls(guessT, { op: "lookup", code: "QQQQQQ" });
     assert.equal(last.status, 429, "wrong-code guesses capped");
     assert.ok(![...kvs.keys()].some((k) => k.includes("@")), "no raw email in KV keys");
   } finally {
@@ -1077,8 +1107,8 @@ console.log("school field filter check passed");
   assert.equal(syncPlan({ local: co, drive: loadData(JSON.stringify({ ageOk: true, essays: [{ id: "e", text: "hi" }] })), sub: "A" }), "load", "role-only device never overwrites Drive student data");
   // 화면에 쓰는 글이 두 언어 모두 있다
   const html = fs.readFileSync(new URL("./index.html", import.meta.url), "utf8"), app = fs.readFileSync(new URL("./app.js", import.meta.url), "utf8");
-  for (const k of ["land_student", "land_counselor", "role_h", "role_now_student", "role_now_counselor", "role_to_student", "role_to_counselor", "land_back"]) assert.ok(STR.ko[k] && STR.en[k], `i18n ${k}`);
-  assert.ok(html.includes('data-role="counselor"') && html.includes('id="roleSwitch"') && html.includes('id="clStudent"'));
+  for (const k of ["land_student", "land_counselor", "role_h", "role_now_student", "role_now_counselor", "role_fixed", "role_conflict", "role_conflict_h", "role_other_acct", "role_name_student", "role_name_counselor", "cl_wrong_role", "land_back"]) assert.ok(STR.ko[k] && STR.en[k], `i18n ${k}`);
+  assert.ok(html.includes('data-role="counselor"') && !html.includes('id="roleSwitch"') && html.includes('data-t="role_fixed"') && html.includes('id="clStudent"'));
   for (const id of [...html.matchAll(/data-tab="([a-z]+)"/g)].map((m) => m[1])) assert.ok(tabs.includes(id), `tab ${id} covered by role test`);
   assert.ok(app.includes("auto_select: true"), "GSI auto_select restore unchanged");
   // 역할 고르기 = Google 로그인 첫 단계. 동의는 처음 한 번, 역할은 드라이브를 불러온 뒤 적용, 자동 로그인은 저장된 역할

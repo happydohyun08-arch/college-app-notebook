@@ -10,7 +10,7 @@
 //   진짜 비용 상한은 Anthropic 콘솔의 월 지출 한도다.
 // 방식은 indie-guild/scripts/evaluate.mjs에서 가져왔다 (주입 방어, JSON 검증).
 import RUBRIC from "./rubric.md";
-import { dataOp, writeShares, readShares, deleteShare } from "./store.js";
+import { dataOp, writeShares, readShares, deleteShare, bindRole, accountRole } from "./store.js";
 
 export const MODEL = "claude-sonnet-5-5"; // 모델 바꾸기: 이 한 줄
 const MAX_TOKENS = 16000; // 응답 상한(생각 토큰 포함) = 1회 출력 비용 상한 약 $0.16. ko·en 두 벌 + line_notes 5개로 보이는 출력만 약 5,500토큰이라 8000에서 올렸다.
@@ -357,6 +357,9 @@ export function canClass(op, cls, me, isMember = false) {
   if (op === "leave") return isMember;
   return false;
 }
+export const COUNSELOR_OPS = ["create", "classes", "invite", "read"];
+export const STUDENT_OPS = ["lookup", "join", "leave", "mine", "invites"];
+const LIST_OPS = ["mine", "invites"];
 export const CLASS_FAIL_DAILY = 30; // 틀린 코드 입력 하루 상한 (코드 맞히기 방지)
 const MAX_INVITES = 50;
 
@@ -366,6 +369,12 @@ async function classOp(body, claims, env) {
   if (!me.email) return [403, { error: "verified Google email required", code: "email_required" }];
   const op = String(body.op ?? "");
   const code = normCode(body.code);
+  // 한 계정은 한 역할만: 카운슬러 일은 카운슬러 계정만, 학생 일은 학생 계정만. 목록 보기(mine·invites)는 역할을 정하지 않는다.
+  const need = COUNSELOR_OPS.includes(op) ? "counselor" : STUDENT_OPS.includes(op) ? "student" : null;
+  if (need) {
+    const role = LIST_OPS.includes(op) ? await accountRole(env, me.sub) : await bindRole(env, me.sub, need);
+    if (role && role !== need) return [403, { error: `this account is a ${role} account`, code: "wrong_role", role }];
+  }
   const list = async (prefix) => (await kv.list({ prefix })).keys; // ponytail: 1000개까지 (한 페이지). 넘으면 cursor로.
   const day = new Date().toISOString().slice(0, 10);
   const failKey = `cf:${day}:${await sha(day + me.sub)}`;

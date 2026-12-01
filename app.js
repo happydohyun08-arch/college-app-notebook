@@ -84,7 +84,6 @@ function showTab(id) {
   for (const b of document.querySelectorAll("#tabs button")) b.toggleAttribute("data-role-off", !tabVisible(role, b.dataset.tab));
   $("#clStudent").toggleAttribute("data-role-off", role === "counselor"); // 클래스 참여는 학생만
   $("#roleNow").textContent = t(`role_now_${role}`);
-  $("#roleSwitch").textContent = t(role === "counselor" ? "role_to_student" : "role_to_counselor");
   for (const b of document.querySelectorAll("#tabs button")) b.setAttribute("aria-current", String(b.dataset.tab === id));
   for (const s of document.querySelectorAll("main > section")) s.hidden = s.id !== id;
   if (id === "schools") renderSchools();
@@ -141,12 +140,48 @@ function askGoogle() {
   $("#signAs").showModal();
 }
 async function finishSignin(sub) {
-  const role = roleAfterSignin(pickedRole, data);
+  const want = roleAfterSignin(pickedRole, data);
   pickedRole = null;
   $("#signAs").close();
+  const role = sub ? await bindAccount(want) : want; // 한 계정은 한 역할만. 다른 역할 계정이면 여기서 멈춘다
+  if (!role) return;
   if (sub && sub !== cloudSub) await cloudConnect(sub); // 서버 자료를 먼저 불러온 뒤에
   else cloudQueue(true); // 같은 계정으로 다시 로그인: 멈춰 있던 저장을 보낸다
-  openAs(role); // 누른 역할을 적용한다 (숨기기만, 지우지 않는다)
+  if (role === "student") loadMine();
+  openAs(role); // 계정의 역할로 연다 (다른 역할 화면은 숨기기만, 지우지 않는다)
+}
+// 페이지를 열 때의 자동 로그인: 저장된 역할로 계정을 확인하고, 맞으면 서버와 맞춘다. 화면은 바꾸지 않는다.
+async function autoSignin(sub) {
+  const role = await bindAccount(roleOf(data));
+  if (!role) return;
+  if (roleOf(data) !== role) { data.role = role; save(); }
+  await cloudConnect(sub);
+  if (role === "student") loadMine();
+}
+// 한 Google 계정은 학생이나 카운슬러 중 하나로만 쓴다 (서버가 정한다). 다른 역할로 정해진 계정이면 알리고 로그인을 거절한다.
+async function bindAccount(want) {
+  let msg;
+  try {
+    const r = await dataCall({ op: "role", want });
+    if (!r.conflict) return r.role;
+    msg = t("role_conflict").replace("{r}", t(`role_name_${r.role}`)).replace("{w}", t(`role_name_${want}`));
+  } catch (err) { msg = `${t("role_check_fail")} (${err.message})`; }
+  dropSignin();
+  goHome();
+  if (await choose(msg, [], t("role_other_acct"), t("cancel"), t("role_conflict_h")) === 0) pickRole(want); // 다른 계정 고르기
+  return null;
+}
+// 로그인만 되돌린다 (이 기기 자료는 그대로). 자동 로그인도 끈다.
+function dropSignin() {
+  idToken = null;
+  aiLeft = null;
+  cloudSub = "";
+  myClasses = [];
+  try { localStorage.removeItem(GSI_KEY); } catch {}
+  try { google.accounts.id.disableAutoSelect(); } catch {}
+  renderClass();
+  headLogin();
+  sendState();
 }
 function openAs(role) {
   if (roleOf(data) !== role) { data.role = role; save(); }
@@ -320,10 +355,9 @@ function onCredential(r) {
   try { localStorage.setItem(GSI_KEY, "1"); } catch {}
   const { sub, email } = jwt(idToken);
   gdHint = email;
-  loadMine();
   if (pickedRole) finishSignin(sub); // 역할을 고르고 로그인했다
-  else if (signedUp(data) && sub && sub !== cloudSub) cloudConnect(sub); // 자동 로그인: 저장된 역할 그대로, 서버 연결까지 한 번에
-  else if (sub === cloudSub) cloudQueue(true);
+  else if (signedUp(data) && sub && sub !== cloudSub) autoSignin(sub); // 자동 로그인: 계정 역할 확인 → 서버 연결
+  else if (sub === cloudSub) { if (roleOf(data) === "student") loadMine(); cloudQueue(true); }
   headLogin();
   if ($("#send").open) showLogin();
   sendState();
@@ -930,7 +964,7 @@ let myClasses = [], myInvites = [], coClasses = null;
 const roster = {}; // 학생 이메일 → 사본 | { error }
 const clMsg = (m) => ($("#clMsg").textContent = m);
 const coMsg = (m) => ($("#coMsg").textContent = m);
-const CL_ERR = { not_found: "cl_not_found", too_many: "cl_too_many", email_required: "cl_email_req", forbidden: "cl_forbidden", login_required: "cl_login" };
+const CL_ERR = { wrong_role: "cl_wrong_role", not_found: "cl_not_found", too_many: "cl_too_many", email_required: "cl_email_req", forbidden: "cl_forbidden", login_required: "cl_login" };
 async function classCall(body) {
   if (!signedIn()) throw new Error(t("cl_login"));
   const res = await fetch(WORKER_URL, { method: "POST", headers: { "content-type": "application/json", Authorization: `Bearer ${idToken}` }, body: JSON.stringify({ kind: "class", lang, ...body }) });
@@ -1136,12 +1170,6 @@ function signOut(erase) {
   goHome(); // 학생/카운슬러 로그인 버튼이 있는 시작 페이지로
 }
 
-// 역할 바꾸기. 학생 자료는 지우지 않고 숨기기만 한다.
-$("#roleSwitch").addEventListener("click", () => {
-  data.role = roleOf(data) === "counselor" ? "student" : "counselor";
-  save();
-  showTab(homeTab(data.role));
-});
 
 $("#wipeBtn").addEventListener("click", async () => {
   if (!(await ask(t("wipe_q"), t("wipe")))) return;

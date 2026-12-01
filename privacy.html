@@ -48,12 +48,12 @@ code { background:var(--bg-2); padding:1px 5px; border-radius:4px; font-size:.9e
 <h3 id="ko-4">4. 서버 저장 (Google 로그인 시)</h3>
 <p>Google로 로그인하면 내 노트를 운영자 서버에 저장하고, 고칠 때마다(마지막 수정 후 약 15초 묶어서) 다시 저장해요. 그래서 어느 기기에서 로그인해도 같은 자료가 보여요.</p>
 <ul>
-<li><b>저장하는 것:</b> 내 노트 전체(내 정보·성적·시험 점수·활동·수상·지원 목록·에세이·AI 결과·언어와 역할 설정), Google 계정 식별자(<code>sub</code>), 저장 시각, 고친 횟수(충돌 확인용), 하루 저장 횟수. 이메일과 이름은 노트와 함께 저장하지 않아요.</li>
+<li><b>저장하는 것:</b> 내 노트 전체(내 정보·성적·시험 점수·활동·수상·지원 목록·에세이·AI 결과·언어와 역할 설정), Google 계정 식별자(<code>sub</code>), 계정 역할(학생 또는 카운슬러, 한 계정은 한 역할만), 저장 시각, 고친 횟수(충돌 확인용), 하루 저장 횟수. 이메일과 이름은 노트와 함께 저장하지 않아요.</li>
 <li><b>누가 볼 수 있나:</b> 서버는 Google 로그인 토큰을 확인한 본인에게만 노트를 돌려줘요. 카운슬러는 5번의 공유 사본만 봐요. 운영자는 서비스 운영과 이용자의 요청(복구·삭제) 처리 외에는 자료를 열람하지 않아요. 서버 요청 로그는 꺼져 있어요.</li>
 <li><b>어디에:</b> Cloudflare, Inc.(미국)의 D1 데이터베이스. 아래 '국외 이전' 참고.</li>
 <li><b>충돌:</b> 다른 기기에서 먼저 고쳤으면 덮어쓰지 않고, 양쪽의 저장 시각과 개수를 보여 주고 내가 고르게 해요. 다른 Google 계정으로 로그인하면 자료를 섞지 않아요.</li>
 <li><b>브라우저에 남는 것:</b> 로그인 토큰은 페이지 메모리에만 있고(약 1시간 유효) 저장하지 않아요. 브라우저에는 '로그인했었음' 표시, 이 기기 자료를 마지막으로 맞춘 Google 계정 번호(sub)와 그때의 저장 시각·고친 횟수만 저장해요.</li>
-<li><b>보관 기간과 삭제:</b> '서버 자료 지우기'를 눌러 탈퇴할 때까지 보관해요. '백업' 화면의 '서버 자료 지우기'를 누르면 서버의 노트, 카운슬러 공유 사본, 클래스 참여 기록이 바로 지워져요. 로그아웃이나 이 기기 자료 지우기만으로는 서버 자료가 지워지지 않아요.</li>
+<li><b>보관 기간과 삭제:</b> '서버 자료 지우기'를 눌러 탈퇴할 때까지 보관해요. '백업' 화면의 '서버 자료 지우기'를 누르면 서버의 노트, 카운슬러 공유 사본, 클래스 참여 기록, 계정 역할이 바로 지워져요. 카운슬러라면 내가 만든 클래스(학생 사본 포함)도 지워져요. 로그아웃이나 이 기기 자료 지우기만으로는 서버 자료가 지워지지 않아요.</li>
 <li><b>예전 구글 드라이브 백업:</b> 예전 버전은 내 드라이브의 앱 전용 숨김 폴더에 백업했어요. '드라이브에서 가져오기'를 누를 때만 <code>https://www.googleapis.com/auth/drive.appdata</code> 권한으로 그 파일을 한 번 읽고, 바로 권한을 돌려줘요. 드라이브에는 쓰지 않아요. 드라이브 백업을 지우려면 Google 드라이브 → 설정 → 앱 관리에서 '숨겨진 앱 데이터 삭제'를 누르세요.</li>
 </ul>
 <p><b>국외 이전:</b> 서버 저장을 위해 위 자료를 Cloudflare, Inc.(미국, 개인정보 문의: <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare 개인정보처리방침</a>)에 맡겨요. 이전 시기: 로그인 후 저장할 때마다 네트워크로. 이전 국가: Cloudflare 데이터센터(아시아·태평양 지역을 요청하지만 정확한 국가는 Cloudflare가 정해요). 보유 기간: 위와 같아요. 국외 이전을 원하지 않으면 로그인하지 않고 이 브라우저에만 저장해 쓸 수 있어요(이때 AI 기능과 카운슬러 공유는 쓸 수 없어요).</p>
@@ -113,12 +113,12 @@ code { background:var(--bg-2); padding:1px 5px; border-radius:4px; font-size:.9e
 <h3 id="en-4">4. Server storage (when signed in with Google)</h3>
 <p>When you sign in with Google, your notebook is stored on the operator's server and saved again whenever you edit (batched about 15 seconds after your last change), so the same data appears on any device where you sign in.</p>
 <ul>
-<li><b>What is stored:</b> your whole notebook (profile, grades, test scores, activities, honors, college list, essays, AI results, language and role settings), your Google account identifier (<code>sub</code>), the save time, a revision number (to detect conflicts), and a daily save count. Your email and name are not stored with the notebook.</li>
+<li><b>What is stored:</b> your whole notebook (profile, grades, test scores, activities, honors, college list, essays, AI results, language and role settings), your Google account identifier (<code>sub</code>), your account role (student or counselor; one role per account), the save time, a revision number (to detect conflicts), and a daily save count. Your email and name are not stored with the notebook.</li>
 <li><b>Who can see it:</b> the server returns your notebook only to you, after checking your Google sign-in token. A counselor sees only the shared copy in section 5. The operator does not look at your data except to run the service or to handle your request to restore or delete it. Server request logs are turned off.</li>
 <li><b>Where:</b> a D1 database run by Cloudflare, Inc. (USA). See 'Transfer abroad' below.</li>
 <li><b>Conflicts:</b> if another device saved first, nothing is overwritten; you see the last-saved time and item counts for each and choose. If a different Google account signs in, the data is not mixed.</li>
 <li><b>What stays in the browser:</b> the sign-in token is kept only in page memory (valid about one hour) and is not saved. The browser stores only a 'was signed in' flag and the Google account number (sub) this device's data was last synced with, with that save time and revision.</li>
-<li><b>Retention and deletion:</b> kept until you delete it with 'Delete server data' (this is how you close your account). Press 'Delete server data' on the Backup screen to delete your notebook, counselor copies and class memberships from the server at once. Signing out or erasing this device does not delete the server copy.</li>
+<li><b>Retention and deletion:</b> kept until you delete it with 'Delete server data' (this is how you close your account). Press 'Delete server data' on the Backup screen to delete your notebook, counselor copies, class memberships and account role from the server at once. For a counselor, the classes they made (with the students' copies) are deleted too. Signing out or erasing this device does not delete the server copy.</li>
 <li><b>Old Google Drive backups:</b> older versions backed up to a hidden app-only folder in your Drive. Only when you press 'Import from Drive', the site uses <code>https://www.googleapis.com/auth/drive.appdata</code> to read that file once and then gives the permission back. It never writes to Drive. To delete the Drive backup, open Google Drive → Settings → Manage apps and choose 'Delete hidden app data'.</li>
 </ul>
 <p><b>Transfer abroad:</b> to provide server storage, the data above is entrusted to Cloudflare, Inc. (USA; see the <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare privacy policy</a>). When: over the network each time you save while signed in. Where: Cloudflare data centers (we request the Asia-Pacific region, but Cloudflare decides the exact country). How long: as above. If you do not want this transfer, use the site without signing in and keep your data only in this browser (AI features and counselor sharing are then unavailable).</p>

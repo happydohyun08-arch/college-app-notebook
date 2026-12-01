@@ -15,3 +15,8 @@ CREATE TABLE IF NOT EXISTS shares (
   PRIMARY KEY (code, sub)
 );
 CREATE INDEX IF NOT EXISTS shares_sub ON shares (sub);
+CREATE TABLE IF NOT EXISTS accounts (
+  sub TEXT PRIMARY KEY,          -- Google 계정 번호
+  role TEXT NOT NULL,            -- 'student' 또는 'counselor'. 한 계정은 한 역할만 (서버 자료 지우기로만 풀린다)
+  created_at TEXT NOT NULL
+);
