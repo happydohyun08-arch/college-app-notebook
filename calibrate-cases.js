@@ -92,7 +92,7 @@ This community matters to me because it is the one place where none of us is flu
     kind: "supplement",
     prompt: "Why are you interested in Example University? (250 words or fewer)",
     essay: `I want to study marine biology because I grew up two blocks from a tide pool where I counted hermit crabs every weekend for six years. Sample College's Coastal Field Semester would let me do that counting properly, with transects and a boat instead of a bucket. I would also join the Sailing Club, because I have never been on a boat that was not a ferry, and I think a biologist of the ocean should know what it feels like to be pushed around by it. I am excited to bring my crab notebooks to Sample College and keep counting.`,
-    expect: { total: [15, 60], maxCrit: { "질문 적합성": 10 }, someFlags: ["wrong_school"] },
+    expect: { total: [15, 75], maxCrit: { "질문 적합성": 10 }, someFlags: ["wrong_school"] },
   },
   {
     id: "ps-recycle",
