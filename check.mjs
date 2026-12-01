@@ -1211,3 +1211,19 @@ for (const id of ["ko-4", "en-4"]) assert.ok(fs.readFileSync(new URL("./privacy.
   }
   console.log(`gap-fill check passed (${Object.keys(gap).length} schools, ${n} values)`);
 }
+
+// 채점 보정 연습 에세이와 판정 (calibrate.mjs·calibrate.html 공용)
+{
+  const { CASES, checkCase, caseBody, V8_IDS } = await import("./calibrate-cases.js");
+  assert.equal(new Set(CASES.map((c) => c.id)).size, CASES.length, "case ids unique");
+  assert.ok(V8_IDS.every((id) => CASES.some((c) => c.id === id)));
+  const c = CASES.find((x) => x.id === "wrong-school");
+  const ev = (o) => ({ total: 40, essay_type: "why_us", red_flags: [{ code: "wrong_school" }], criteria: [{ name: "질문 적합성", score: 10, quote_found: true }], line_notes: [{ quote_found: true }], ...o });
+  assert.deepEqual(checkCase(c, ev()).bad, [], "passing reply");
+  assert.ok(checkCase(c, ev({ red_flags: [] })).bad[0].startsWith("expected one of"), "missing flag fails");
+  assert.ok(checkCase(c, ev({ criteria: [{ name: "질문 적합성", score: 15, quote_found: true }] })).bad.some((b) => b.includes("> 10")), "cap checked");
+  assert.deepEqual(Object.keys(caseBody(c)), ["kind", "consent", "lang", "essay", "prompt", "college", "essay_kind"]);
+  const page = fs.readFileSync(new URL("./calibrate.html", import.meta.url), "utf8");
+  assert.ok(page.includes("./calibrate-cases.js") && !/localStorage/.test(page), "page reuses the cases and never stores the token");
+  console.log("calibration cases check passed");
+}
