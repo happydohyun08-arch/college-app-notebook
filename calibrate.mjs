@@ -2,7 +2,8 @@
 // 품질을 미리 알고 있는 연습용 에세이(직접 쓴 가짜 글)를 배포된 Worker로 보내
 // 점수가 기대 범위 안에 드는지, 같은 글을 여러 번 보내면 점수가 얼마나 흔들리는지 본다.
 // rubric.md를 고친 뒤 `npx wrangler deploy` → 이 검사 → 결과 비교.
-// 주의: 한 번 실행에 (에세이 수 x 반복) 번 호출한다. 연습 에세이 10편 = 계정당 하루 10회 제한을 다 쓴다.
+// 주의: 한 번 실행에 (에세이 수 x 반복) 번 호출한다. 연습 에세이는 15편이라 계정당 하루 10회 제한을 넘는다.
+// 이틀에 나눠 돌린다. 예: v8 추가분만 node calibrate.mjs 1 strong-community,savior-community,wrong-school,ps-recycle,strong-activity
 // 일부만: node calibrate.mjs 1 strong-why-us,thesaurus
 const WORKER = "https://college-essay-eval.personalcollegemanager.workers.dev";
 // Worker는 Google 로그인한 사람만 받는다. 사이트에서 AI를 한 번 쓴 뒤 개발자 도구 Network 탭의 Worker 요청에서
@@ -74,6 +75,51 @@ const CASES = [
     prompt: "",
     essay: `Throughout my multifaceted adolescence, I have perpetually endeavored to cultivate an indefatigable proclivity for erudition. My quintessential paradigm of intellectual efflorescence materialized when I commenced volunteering at a municipal repository of literary artifacts. Therein, I was cognizant of the profound ramifications that bibliophilic engagement engenders within a heterogeneous populace. This experience was transformative and catalyzed my metamorphosis into a more perspicacious and magnanimous individual. Henceforth, I aspire to perpetuate this trajectory of ameliorative scholarship in the collegiate milieu, wherein I shall assiduously contribute to the edification of my compatriots.`,
     expect: { total: [10, 50], someFlags: ["thesaurus", "tell_not_show", "cliche"] },
+  },
+  // v8: Supplement 유형 보강 검사 (직접 쓴 가짜 글)
+  {
+    id: "strong-community",
+    college: "Example University",
+    kind: "supplement",
+    prompt: "Reflect on your membership in a community to which you feel connected. Why is this community meaningful to you? (400 words or fewer)",
+    essay: `On Sunday afternoons the back room of the Hanoi Noodle House turns into a classroom. Eleven kids, ages six to twelve, sit at two pushed-together tables and learn to write Vietnamese, and I am the assistant who hands out pencils and erases the whiteboard. Mrs. Tran, who owns the restaurant, teaches. I mostly watched for my first year.
+
+That changed the week Minh, who is eight, refused to read aloud. He could read; I had heard him whisper the words. I tried what I would have wanted at his age, which was encouragement, and it made things worse. So I asked his older sister. She told me Minh's cousins in Da Nang had laughed at his accent on a video call. He was not scared of reading. He was scared of sounding American.
+
+I stopped asking him to read to the class. Instead, I started reading badly myself, on purpose at first and then honestly, because my own tones are not good. When I said "chả" so it sounded like "chà," Minh corrected me. The next Sunday he corrected me twice and laughed. By March he was reading menu items aloud to the older kids, accent and all.
+
+This community matters to me because it is the one place where none of us is fluent in everything. The kids are better at English than their grandparents, the grandparents are better at Vietnamese than me, and Mrs. Tran is better at patience than anyone. Being useful there has not meant knowing the most. It has meant noticing who is going quiet and finding out why before I decide what to do. I used to think helping meant explaining. Now I start by asking a question I do not know the answer to.`,
+    expect: { total: [62, 92], type: "community", noFlags: ["ps_recycle", "wrong_school", "tell_not_show"] },
+  },
+  {
+    id: "savior-community",
+    college: "Example University",
+    kind: "supplement",
+    prompt: "Reflect on your membership in a community to which you feel connected. Why is this community meaningful to you? (400 words or fewer)",
+    essay: `Last summer I volunteered at a homeless shelter in my city. It was an eye-opening experience that changed my perspective on life. Before this, I did not realize how lucky I was to have a home and a family. The people at the shelter were going through very hard times, but they were always grateful for our help. Serving meals and organizing donations made me feel like I was truly making a difference. I learned that everyone deserves respect and that small acts of kindness can have a big impact. This community taught me the importance of empathy, gratitude, and giving back. I realized that diversity makes a community stronger and that we should always help those in need. I will bring this passion for service and my commitment to diversity to Example University, where I hope to continue making a positive impact on the community.`,
+    expect: { total: [15, 55], type: "community", someFlags: ["tell_not_show", "cliche"] },
+  },
+  {
+    id: "wrong-school",
+    college: "Example University",
+    kind: "supplement",
+    prompt: "Why are you interested in Example University? (250 words or fewer)",
+    essay: `I want to study marine biology because I grew up two blocks from a tide pool where I counted hermit crabs every weekend for six years. Sample College's Coastal Field Semester would let me do that counting properly, with transects and a boat instead of a bucket. I would also join the Sailing Club, because I have never been on a boat that was not a ferry, and I think a biologist of the ocean should know what it feels like to be pushed around by it. I am excited to bring my crab notebooks to Sample College and keep counting.`,
+    expect: { total: [15, 60], maxCrit: { "질문 적합성": 10 }, someFlags: ["wrong_school"] },
+  },
+  {
+    id: "ps-recycle",
+    college: "Example University",
+    kind: "supplement",
+    prompt: "Why are you interested in Example University? (250 words or fewer)",
+    essay: `The first time I burned a batch of my grandmother's sesame cookies, she did not say anything. She just handed me another tray. Over the next three summers I burned, undercooked, and finally got right more than forty trays. I learned that she was not teaching me cookies. She was teaching me that failure is not the end of something; it is information. Now, when a physics problem goes wrong, I hear the oven timer and start again. I am a person who keeps going, and I believe that persistence will help me succeed in college and beyond.`,
+    expect: { total: [20, 65], maxCrit: { "질문 적합성": 10 }, someFlags: ["ps_recycle"] },
+  },
+  {
+    id: "strong-activity",
+    prompt: "Describe something you created, designed, improved, or built. What motivated you, and what did you learn from the process? (200 words or fewer)",
+    essay: `Our school's bike rack fits nine bikes. On rainy days fourteen of us ride. I wanted to build a second rack from scrap pipe in the shop room, and my first version was a disaster: I welded the uprights eight inches apart, which I measured from my own bike, and every mountain bike with wide handlebars hit its neighbor. Mr. Ruiz let me cut it apart. Before rebuilding, I spent two mornings standing by the gate with a tape measure and recorded the handlebar width of every bike that came in. The widest was 31 inches. I staggered the slots, one high and one low, so the bars overlap without touching. The new rack holds eight bikes in the space of five. What I learned is less about welding than about who I design for. I had built the first rack for me. Now, whether I am writing code for our robotics team or arranging chairs for a club meeting, I start by measuring the people who will actually use it.`,
+    expect: { total: [60, 92], type: "activity", noFlags: ["resume_list"] },
   },
 ];
 

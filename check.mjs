@@ -74,6 +74,10 @@ assert.equal(flagged.essay_type, "why_us");
 assert.deepEqual(flagged.red_flags.map((f) => f.code), ["swap_fail"], "only real codes with real quotes");
 assert.equal(flagged.criteria[0].score, 10);
 assert.equal(flagged.criteria[2].score, 15, "resume_list ignored without real quote");
+for (const code of ["wrong_school", "ps_recycle"]) {
+  const f = parseEval(JSON.stringify({ ...good, essay_type: "why_us", red_flags: [{ code, quote: "It finally worked." }] }), essay);
+  assert.deepEqual([f.red_flags.map((x) => x.code), f.criteria[0].score], [[code], 10], `${code} caps 질문 적합성 at 10`);
+}
 assert.equal(parseEval(JSON.stringify({ ...good, essay_type: "poem" }), essay).essay_type, "other");
 for (const k of [...ESSAY_TYPES.map((x) => `et_${x}`), ...RED_FLAGS.map((x) => `rf_${x}`)]) assert.ok(STR.ko[k] && STR.en[k], k);
 assert.match(SYSTEM, /에세이 유형별 기준/);

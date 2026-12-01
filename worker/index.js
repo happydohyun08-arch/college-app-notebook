@@ -22,7 +22,7 @@ const MAX_PROMPT = 2000;
 
 export const CRITERIA = ["질문 적합성", "구체성", "자기 성찰", "구성", "문장·목소리"];
 export const ESSAY_TYPES = ["personal", "why_us", "community", "activity", "why_major", "short_answer", "other"];
-export const RED_FLAGS = ["swap_fail", "stock_praise", "resume_list", "thesaurus", "cliche", "tell_not_show"];
+export const RED_FLAGS = ["swap_fail", "wrong_school", "ps_recycle", "stock_praise", "resume_list", "thesaurus", "cliche", "tell_not_show"];
 // 자유 글은 한 번에 두 언어로 받는다. 사이트가 한/영을 바꾸면 다시 부르지 않고 다른 쪽을 보여 준다.
 // Anthropic "Guidelines for Organizations Serving Minors": 이용자는 모두 18세 미만일 수 있다. 두 기능에 같은 안전 규칙을 넣는다.
 const CHILD_SAFETY = `CHILD SAFETY: the user is a minor. Never write sexual, graphic or otherwise age-inappropriate content, and never quote such content back in detail. If the text describes abuse, exploitation, grooming or someone pressuring the student, do not critique that part as writing: keep feedback neutral and end the summary with a short, gentle suggestion to talk to a trusted adult or school counselor.`;
@@ -49,7 +49,7 @@ Rules (${BI} "quote" is NOT translated: it stays one plain string copied from th
 - "fix": the single change that would raise this criterion to the next level, 1-2 sentences. Name the place: paragraph number (count blocks separated by blank lines, or by line breaks if there are none) and which sentence, e.g. "paragraph 2, first sentence". No rewritten text.
 - 질문 적합성 cannot be above 10 if any prompt part is answered false.
 - "essay_type": first decide the type from the prompt and essay (one of ${ESSAY_TYPES.join(", ")}) and apply that type's rules from "에세이 유형별 기준".
-- "red_flags": only flags from "경고 신호" that the essay clearly shows, each with one exact quote (at most 25 words) as evidence. Empty array if none. Do not guess. swap_fail caps 질문 적합성 at 10; resume_list caps 자기 성찰 at 10.
+- "red_flags": only flags from "경고 신호" that the essay clearly shows, each with one exact quote (at most 25 words) as evidence. Empty array if none. Do not guess. swap_fail, wrong_school and ps_recycle cap 질문 적합성 at 10; resume_list caps 자기 성찰 at 10.
 - "line_notes" is REQUIRED, not optional: if any criterion scored below 20, give at least 3 and at most 5 notes, following "줄별 메모 (line_notes) 작성 기준", most score-raising first. An empty array is allowed only when every criterion is 20. Each: "quote" = one exact span (at most 25 words) copied from the essay, NOT translated; "issue" = what is weak there and which criterion or pattern, 1 sentence; "direction" = how to fix it as a direction only, 1-2 sentences. Keep "issue" and "direction" under 250 characters each, in each language. "direction" must never contain new wording for the essay: no replacement sentences, no example sentences, no quoted phrases that are not already in the essay. To point at essay words inside "direction", copy them exactly in the essay's original language (do not translate them), or better, refer to them by paragraph and sentence.
 - summary: 2-3 sentences; the last sentence names the one criterion to fix first.
 
@@ -178,6 +178,8 @@ export function parseEval(text, essay, lang = "ko") {
     }
   };
   cap(0, "swap_fail");
+  cap(0, "wrong_school");
+  cap(0, "ps_recycle");
   cap(2, "resume_list");
   // 줄별 메모: 최대 5개. 모양이 틀리거나 길거나(대필 의심) 새 문구를 따옴표로 넣은 메모는 버린다 (전체 실패 대신).
   // 버린 메모는 이유만 line_notes_dropped에 남긴다 (진단용, 글 내용은 넣지 않는다).
