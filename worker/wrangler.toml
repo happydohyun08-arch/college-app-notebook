@@ -19,3 +19,11 @@ GOOGLE_CLIENT_ID = "401240295166-diputek84ej3rfmap47n040jfmvoc6gn.apps.googleuse
 [[kv_namespaces]]
 binding = "LIMITS"
 id = "7afbe385f13c4605a8f78d5e4bdf228b"
+
+# 학생 노트 저장소 (D1). 처음 한 번:
+#   npx wrangler d1 create college-app --location=apac   → 나온 database_id를 아래에 넣는다
+#   npx wrangler d1 execute college-app --remote --file=schema.sql
+[[d1_databases]]
+binding = "DB"
+database_name = "college-app"
+database_id = "PUT-D1-ID-HERE"

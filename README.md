@@ -31,6 +31,19 @@ python3 -m http.server 8000
 4. `wrangler.toml`의 `ALLOWED_ORIGIN`을 내 GitHub Pages 주소로 바꾼다 (예: `https://내아이디.github.io`).
 5. `npx wrangler deploy` → 나온 주소를 `app.js`의 `WORKER_URL`에 넣는다.
 
+### 학생 노트 서버 저장 (D1, 한 번만)
+로그인한 학생의 노트와 카운슬러 공유 사본을 Cloudflare D1에 저장한다 (`worker/store.js`, 표 정의 `worker/schema.sql`).
+```
+cd college-app/worker
+npx wrangler d1 create college-app --location=apac   # 나온 database_id를 wrangler.toml의 PUT-D1-ID-HERE에 넣기
+npx wrangler d1 execute college-app --remote --file=schema.sql
+npx wrangler deploy
+```
+- 무료 요금제 D1 한도(하루 쓰기 10만 행 등)를 넘으면 그날 저장이 실패한다. 사이트는 마지막 수정 15초 뒤에 묶어서 저장하고, 계정당 하루 3,000번(`PUTS_DAILY`)까지만 받는다.
+- 서버 로그는 꺼져 있다(`observability`). 학생 글은 오류 응답에도 넣지 않는다.
+- 예전 Drive 동기화 사용자는 같은 브라우저에서 로그인하면 이 기기 자료가 서버로 올라간다. 다른 기기에만 자료가 있으면 '백업' → '드라이브에서 가져오기'로 한 번 가져온다.
+- 약관 버전(`TERMS_VERSION` 2026-12-01)이 바뀌어 기존 이용자는 다음 방문 때 다시 동의한다.
+
 하루 제한: Google 로그인 계정당 10회, IP당 60회(학교 와이파이 공유 대비, 계정 여러 개 남용 방지), 전체 300회 (`worker/index.js` 맨 위에서 바꿈). 에세이 1편 약 $0.02.
 
 ### AI는 Google 로그인한 사람만

@@ -191,7 +191,7 @@ export function appProgress(app, essays, school = null) {
 export const readyCount = (apps, essays, schools = null) => ({ ready: apps.filter((a) => appProgress(a, essays, findSchool(schools, a)).ready).length, total: apps.length });
 
 /** 약관을 바꾸면 날짜를 올린다. 예전 버전에 동의한 사람은 다시 동의해야 한다. */
-export const TERMS_VERSION = "2026-11-11.2"; // 2026-11-11: AI는 Google 로그인, 계정 해시로 횟수 셈. .2: 카운슬러 공유
+export const TERMS_VERSION = "2026-12-01"; // 2026-11-11: AI는 Google 로그인, 계정 해시로 횟수 셈. .2: 카운슬러 공유. 2026-12-01: 로그인하면 서버(D1)에 저장
 export const signedUp = (d) => d.ageOk === true && d.consent?.version === TERMS_VERSION;
 
 // ---------- 역할 (학생 / 카운슬러) ----------
@@ -270,8 +270,8 @@ const content = (d) => JSON.stringify([d.profile, d.activities, d.honors, d.apps
 export const isEmptyData = (d) =>
   roleOf(d) === "student" && !d.activities.length && !d.honors.length && !d.apps.length && !d.essays.length && !Object.values(d.profile).some((v) => String(v ?? "").trim());
 /**
- * 로그인해서 드라이브에 연결됐을 때 무엇을 할지. 절대 묻지 않고 덮어쓰지 않는다.
- * local/drive = loadData 결과 (drive는 백업이 없으면 null)
+ * 로그인해서 서버(D1)에 연결됐을 때 무엇을 할지. 묻지 않고 덮어쓰지 않는다. (이름 drive는 예전 드라이브 동기화 때 그대로)
+ * local/drive = loadData 결과 (drive = 서버 노트, 없으면 null)
  * localSub = 이 브라우저 자료를 마지막으로 맞춘 Google 계정, sub = 지금 로그인한 계정
  * syncedAt = 마지막으로 맞췄을 때의 savedAt (그 뒤로 이 기기에서 안 고쳤으면 local.savedAt과 같다)
  * 결과: "switch" 다른 계정 → 물어본다 | "none" 둘 다 빔 | "upload" | "load" | "same" | "ask" 둘 다 있고 다름 → 물어본다

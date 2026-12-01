@@ -113,6 +113,15 @@ assert.match(buildUser({ essay: "one two three", prompt: "", college: "" }), /Wo
 assert.match(SYSTEM, /## 채점 절차/, "scoring procedure is in the system prompt");
 assert.match(SYSTEM, /## 질문 적합성/, "rubric is in the system prompt");
 assert.match(SYSTEM, /NO GHOSTWRITING/);
+assert.match(SYSTEM, /CHILD SAFETY: the user is a minor/, "child-safety rule in essay prompt (Anthropic minors guidelines)");
+assert.match(orderSystem(), /CHILD SAFETY: the user is a minor/, "child-safety rule in order prompt");
+{
+  const priv = fs.readFileSync(new URL("./privacy.html", import.meta.url), "utf8");
+  for (const x of ['id="ko-10"', 'id="en-10"', "do not sell", "팔지 않고", "under 13", "Claude"]) assert.ok(priv.includes(x), `privacy covers minors/AI/US: ${x}`);
+  assert.ok(STR.ko.ai_caution.includes("AI") && STR.en.ai_caution.includes("written by AI"), "AI disclosure on results");
+  const html = fs.readFileSync(new URL("./index.html", import.meta.url), "utf8");
+  assert.equal((html.match(/data-try/g) ?? []).length, 2, "no-login start button on landing");
+}
 assert.ok(buildUser({ essay: "E", prompt: "", college: "" }).includes("<untrusted_essay>\nE\n</untrusted_essay>"));
 // 에세이 종류 줄: ps/supplement만 넣고, 그 밖의 값이나 없음은 예전과 똑같이 만든다.
 {
@@ -566,7 +575,18 @@ console.log("school field filter check passed");
 
     // ---------- 카운슬러 클래스: 멤버십만 저장, 인증·권한 ----------
     const kvs = new Map(); // key → { v, meta }
-    const cenv = { ...env, LIMITS: {
+    // D1 대역: Node 내장 SQLite에 worker/schema.sql을 그대로 만든다 (D1처럼 ?1 번호 매개변수).
+    const { DatabaseSync } = await import("node:sqlite");
+    const sql = new DatabaseSync(":memory:");
+    sql.exec(fs.readFileSync(new URL("./worker/schema.sql", import.meta.url), "utf8"));
+    const stmt = (q, args = []) => ({
+      bind: (...a) => stmt(q, a),
+      first: async () => sql.prepare(q).get(...args) ?? null,
+      all: async () => ({ results: sql.prepare(q).all(...args) }),
+      run: async () => ({ meta: { changes: Number(sql.prepare(q).run(...args).changes) } }),
+    });
+    const DB = { prepare: (q) => stmt(q), batch: async (list) => { for (const x of list) await x.run(); return []; } };
+    const cenv = { ...env, DB, LIMITS: {
       get: async (k) => kvs.get(k)?.v ?? null,
       put: async (k, v, o) => void kvs.set(k, { v, meta: o?.metadata }),
       delete: async (k) => void kvs.delete(k),
@@ -597,30 +617,88 @@ console.log("school field filter check passed");
     assert.deepEqual((await cls(coT, { op: "invite", code, emails: ["LEE@student.org", "bad", "lee@student.org"] })).body.invited, ["lee@student.org"]);
     assert.deepEqual((await cls(st2T, { op: "invites" })).body.invites.map((x) => x.code), [code], "invited student sees the invite");
     assert.deepEqual((await cls(stT, { op: "invites" })).body.invites, [], "others do not");
-    // 가입: 파일 id만 받는다. 함께 보낸 자료는 저장하지 않는다.
-    assert.equal((await cls(stT, { op: "join", code, fileId: "../etc" })).status, 400, "file id validated");
+    // 가입: 동의 뒤 첫 공유 사본만 받는다. 사본은 정해진 항목만 남기고, 그 밖에 함께 보낸 자료는 저장하지 않는다.
+    const { buildSnapshot: bs } = await import("./logic.js");
     const SECRET = "MY ESSAY ABOUT A RAINY TUESDAY";
-    assert.equal((await cls(stT, { op: "join", code, fileId: "1AbCdEfGhIjKlMnOp", essay: SECRET, apps: [{ school: SECRET }] })).status, 200);
-    assert.equal((await cls(st2T, { op: "join", code, fileId: "2AbCdEfGhIjKlMnOp" })).status, 200);
+    const kimData = loadData(JSON.stringify({ ageOk: true, profile: { gpa: "3.91" }, apps: [{ school: "Yale", round: "EA", deadline: "2026-11-01" }], essays: [{ kind: "supplement", college: "Yale", text: "one two three" }] }));
+    const kimSnap = { ...bs(kimData, "kim@student.org", new Date("2026-11-20T00:00:00Z")), gpa: "3.91", extra: SECRET };
+    assert.equal((await cls(stT, { op: "join", code, snapshot: kimSnap, essay: SECRET, apps: [{ school: SECRET }] })).status, 200);
+    assert.equal((await cls(st2T, { op: "join", code })).status, 200, "joining without a snapshot works (copy comes with the next save)");
     assert.deepEqual((await cls(st2T, { op: "invites" })).body.invites, [], "invite cleared on join");
     const dump = JSON.stringify([...kvs.entries()]);
-    assert.ok(!dump.includes(SECRET), "worker never stores student data");
+    assert.ok(!dump.includes(SECRET) && !dump.includes("Yale"), "KV keeps memberships only");
+    const sharedRows = JSON.stringify(sql.prepare("SELECT * FROM shares").all());
+    assert.ok(sharedRows.includes("Yale") && !sharedRows.includes(SECRET) && !sharedRows.includes("3.91"), "shared copy keeps only consented fields");
     assert.equal(claudeCalls, before2, "class ops never reach Claude");
-    assert.deepEqual((await cls(stT, { op: "mine" })).body.classes, [{ code, name: "Class of 2027", counselor: "counselor@school.org", fileId: "1AbCdEfGhIjKlMnOp" }]);
+    assert.deepEqual((await cls(stT, { op: "mine" })).body.classes, [{ code, name: "Class of 2027", counselor: "counselor@school.org" }]);
     // 카운슬러는 자기 클래스만
     const roster = (await cls(coT, { op: "classes" })).body.classes;
     assert.equal(roster.length, 1);
-    assert.deepEqual(roster[0].members.map((m) => [m.email, m.fileId]).sort(), [["kim@student.org", "1AbCdEfGhIjKlMnOp"], ["lee@student.org", "2AbCdEfGhIjKlMnOp"]]);
+    assert.deepEqual(roster[0].members.map((m) => m.email).sort(), ["kim@student.org", "lee@student.org"]);
     assert.ok(!JSON.stringify(roster).includes("ST1"), "student sub not exposed to counselor");
     assert.deepEqual((await cls(co2T, { op: "classes" })).body.classes, [], "another counselor sees none");
     assert.deepEqual((await cls(stT, { op: "classes" })).body.classes, [], "a student sees no roster");
-    // 나가기: 본인 멤버십만
+    // 공유 사본 읽기: 클래스 주인만, 학생 sub 없이
+    const read = await cls(coT, { op: "read", code });
+    assert.equal(read.status, 200);
+    const byEmail = Object.fromEntries(read.body.students.map((x) => [x.email, x]));
+    assert.equal(byEmail["kim@student.org"].snapshot.apps[0].school, "Yale");
+    assert.equal(byEmail["lee@student.org"].snapshot, null, "no copy yet");
+    assert.ok(!JSON.stringify(read.body).includes("ST1"), "read hides student sub");
+    assert.equal((await cls(co2T, { op: "read", code })).status, 403, "other counselor cannot read");
+    assert.equal((await cls(stT, { op: "read", code })).status, 403, "student cannot read the class");
+
+    // ---------- 노트 저장 (kind "data"): 본인 것만, rev로 충돌 막기 ----------
+    const { PUTS_DAILY, MAX_DOC } = await import("./worker/store.js");
+    const dat = async (token, body) => {
+      const headers = { origin: "http://localhost:8000", "content-type": "application/json" };
+      if (token) headers.authorization = `Bearer ${token}`;
+      const res = await worker.fetch(new Request("https://w.example/", { method: "POST", headers, body: JSON.stringify({ kind: "data", ...body }) }), cenv);
+      return { status: res.status, body: await res.json() };
+    };
+    assert.equal((await dat(null, { op: "get" })).status, 401, "data needs sign-in");
+    assert.deepEqual((await dat(stT, { op: "get" })).body, { doc: null, rev: 0, updatedAt: "" }, "nothing saved yet");
+    const p1 = await dat(stT, { op: "put", rev: 0, doc: kimData });
+    assert.deepEqual([p1.status, p1.body.rev], [200, 1]);
+    const g1 = (await dat(stT, { op: "get" })).body;
+    assert.deepEqual([g1.rev, g1.doc.apps[0].school, g1.doc.profile.gpa], [1, "Yale", "3.91"], "own notebook comes back whole");
+    assert.deepEqual((await dat(st2T, { op: "get" })).body.doc, null, "another account cannot read it");
+    const stale = await dat(stT, { op: "put", rev: 0, doc: { ...kimData, lang: "en" } });
+    assert.deepEqual([stale.status, stale.body.code, stale.body.rev], [409, "conflict", 1], "stale device never overwrites");
+    const stale2 = await dat(stT, { op: "put", rev: 5, doc: kimData });
+    assert.equal(stale2.status, 409);
+    // 저장하면 들어간 클래스의 공유 사본도 바뀐다. 멤버가 아닌 코드는 무시한다.
+    const kim2 = { ...kimData, apps: [...kimData.apps, { ...kimData.apps[0], school: "Brown" }] };
+    const p2 = await dat(stT, { op: "put", rev: 1, doc: kim2, snapshot: bs(loadData(JSON.stringify(kim2)), "kim@student.org"), codes: [code, "ZZZZZZ"] });
+    assert.deepEqual([p2.status, p2.body.rev, p2.body.shared], [200, 2, 1]);
+    assert.deepEqual((await cls(coT, { op: "read", code })).body.students.find((x) => x.email === "kim@student.org").snapshot.apps.map((a) => a.school), ["Yale", "Brown"]);
+    assert.equal((await dat(st2T, { op: "put", rev: 0, doc: kimData, snapshot: bs(kimData, "x"), codes: ["ZZZZZZ"] })).body.shared, 0, "no share without membership");
+    assert.equal((await dat(stT, { op: "put", rev: 2, doc: [] })).status, 400, "doc must be an object");
+    assert.equal((await dat(stT, { op: "put", doc: kimData })).status, 400, "rev required");
+    assert.equal((await dat(stT, { op: "put", rev: 2, doc: { big: "x".repeat(MAX_DOC) } })).status, 413, "size cap");
+    sql.prepare("UPDATE notes SET puts = ?1 WHERE sub = ?2").run(PUTS_DAILY, "ST1");
+    assert.equal((await dat(stT, { op: "put", rev: 2, doc: kimData })).status, 429, "daily save cap");
+    sql.prepare("UPDATE notes SET puts = 0 WHERE sub = ?1").run("ST1");
+    assert.equal((await dat(stT, { op: "nope" })).status, 400);
+    assert.equal(claudeCalls, before2, "data ops never reach Claude");
+
+    // 나가기: 본인 멤버십만, 공유 사본도 바로 지운다
     assert.equal((await cls(co2T, { op: "leave", code })).status, 403, "non-member cannot leave");
     assert.equal((await cls(stT, { op: "leave", code })).status, 200);
     assert.deepEqual((await cls(stT, { op: "mine" })).body.classes, []);
     assert.deepEqual((await cls(coT, { op: "classes" })).body.classes[0].members.map((m) => m.email), ["lee@student.org"], "leaving removes access record");
+    assert.deepEqual((await cls(coT, { op: "read", code })).body.students.map((x) => x.email), ["lee@student.org"], "left student's copy is gone");
+    assert.equal(sql.prepare("SELECT COUNT(*) AS n FROM shares WHERE sub = 'ST1'").get().n, 0);
     assert.equal((await cls(stT, { op: "leave", code })).status, 403, "cannot leave twice");
     assert.equal((await cls(stT, { op: "nope", code })).status, 403);
+    // 서버 자료 지우기: 노트, 사본, 멤버십 모두
+    await dat(st2T, { op: "put", rev: 1, doc: kimData, snapshot: bs(kimData, "lee@student.org"), codes: [code] });
+    const del = await dat(st2T, { op: "delete" });
+    assert.deepEqual([del.status, del.body.classes], [200, 1]);
+    assert.deepEqual((await dat(st2T, { op: "get" })).body.doc, null, "notebook deleted");
+    assert.equal(sql.prepare("SELECT COUNT(*) AS n FROM shares WHERE sub = 'ST2'").get().n, 0, "copies deleted");
+    assert.ok(![...kvs.keys()].some((k) => k.includes("ST2")), "memberships deleted");
+    assert.equal((await dat(stT, { op: "get" })).body.rev, 2, "other account untouched");
     // 코드 맞히기 제한
     let last;
     for (let i = 0; i <= CLASS_FAIL_DAILY; i++) last = await cls(co2T, { op: "lookup", code: "QQQQQQ" });
@@ -838,18 +916,21 @@ console.log("school field filter check passed");
   assert.equal(syncPlan({ local: a, drive: b, localSub: "A", sub: "B", syncedAt: a.savedAt }), "switch", "account switch never merges");
   assert.equal(syncPlan({ local: a, drive: null, localSub: "A", sub: "B" }), "switch", "switch even if new account has no Drive data");
   assert.equal(syncPlan({ local: empty, drive: b, localSub: "A", sub: "B" }), "load", "empty device: just load new account");
-  for (const k of ["gd_on", "gd_connect", "sign_out", "gd_blocked", "gd_wrong_acct", "sync_h", "sync_unknown", "sync_here", "sync_drive", "sync_ask_q", "sync_keep_drive", "sync_keep_here", "sync_switch_q", "sync_switch_load", "sync_switch_keep", "sync_kept_sep", "sync_later", "sync_loaded", "sync_on", "out_wipe_q", "signed_out"]) assert.ok(STR.ko[k] && STR.en[k], `i18n ${k}`);
+  for (const k of ["cloud_on", "cloud_pending", "cloud_connect", "cloud_conflict", "cloud_paused", "cloud_del", "cloud_del_q", "cloud_deleted", "sign_out", "gd_blocked", "gd_load", "sync_h", "sync_unknown", "sync_here", "sync_drive", "sync_ask_q", "sync_keep_drive", "sync_keep_here", "sync_switch_q", "sync_switch_load", "sync_switch_keep", "sync_kept_sep", "sync_later", "sync_loaded", "sync_on", "out_wipe_q", "signed_out"]) assert.ok(STR.ko[k] && STR.en[k], `i18n ${k}`);
   const app = fs.readFileSync(new URL("./app.js", import.meta.url), "utf8");
   assert.ok(!/localStorage\.setItem\([^)]*(idToken|gdToken|access_token)/.test(app), "tokens never stored");
   assert.ok(app.includes("auto_select: true") && app.includes("login_hint"), "silent restore + account hint");
+  assert.ok(app.includes('kind: "data"') && app.includes("rev: sync.rev") && !app.includes("drive.file"), "server sync with revision check; no Drive file access");
+  assert.ok(!/upload\/drive|uploadType/.test(app), "the site never writes to Drive any more");
+  for (const k of new Set([...app.matchAll(/\bt\("([a-z0-9_]+)"\)/g)].map((m) => m[1]))) assert.ok(STR.ko[k] && STR.en[k], `i18n ${k} used in app.js`);
   const priv = fs.readFileSync(new URL("./privacy.html", import.meta.url), "utf8");
-  assert.ok(priv.includes("Drive sync") && priv.includes("드라이브 동기화") && priv.includes("sub"), "privacy describes auto sync");
-  console.log("drive sign-in sync check passed");
+  for (const x of ["Server storage", "서버 저장", "국외 이전", "Transfer abroad", "Cloudflare, Inc.", "서버 자료 지우기", "Delete server data", "sub"]) assert.ok(priv.includes(x), `privacy describes server storage: ${x}`);
+  console.log("server sign-in sync check passed");
 }
 
 // 카운슬러 공유: 코드, 사본(동의 화면에 적은 것만), 권한 판단
 {
-  const { makeCode, isCode, normCode, canClass, isFileId, normEmail } = await import("./worker/index.js");
+  const { makeCode, isCode, normCode, canClass, normEmail } = await import("./worker/index.js");
   const { buildSnapshot, parseSnapshot } = await import("./logic.js");
   assert.equal(makeCode(new Uint8Array([0, 1, 31, 32, 255, 8])), "AB9A9J", "fixed bytes map to the 32-char alphabet");
   const codes = new Set(Array.from({ length: 2000 }, () => makeCode()));
@@ -857,11 +938,11 @@ console.log("school field filter check passed");
   assert.ok(![...codes].join("").match(/[01IO]/), "no look-alike characters");
   assert.equal(normCode(" ab2-cd3 "), "AB2CD3");
   assert.ok(!isCode("AB2CD") && !isCode("AB0CD3") && !isCode("AB2CD34"));
-  assert.ok(isFileId("1AbC_d-EfGhIj") && !isFileId("a/b") && !isFileId("short") && !isFileId(5));
   assert.equal(normEmail(" A@B.org "), "a@b.org");
   assert.equal(normEmail("nope"), null);
   const own = { owner: "C" };
   assert.ok(canClass("invite", own, { sub: "C" }) && !canClass("invite", own, { sub: "S" }), "only the owner invites");
+  assert.ok(canClass("read", own, { sub: "C" }) && !canClass("read", own, { sub: "S" }, true), "only the owner reads copies");
   assert.ok(canClass("join", own, { sub: "S" }) && canClass("lookup", own, { sub: "S" }), "anyone with the code can join");
   assert.ok(canClass("leave", own, { sub: "S" }, true) && !canClass("leave", own, { sub: "S" }, false), "only members leave");
   assert.ok(!canClass("join", null, { sub: "S" }) && !canClass("invite", null, { sub: "C" }), "no class, no access");
@@ -901,15 +982,14 @@ console.log("school field filter check passed");
 
   const app = fs.readFileSync(new URL("./app.js", import.meta.url), "utf8");
   for (const k of new Set([...app.matchAll(/t\("(cl_[a-z_]+)"\)/g)].map((m) => m[1]))) assert.ok(STR.ko[k] && STR.en[k], `i18n ${k}`);
-  assert.ok(app.includes("sendNotificationEmail=false") && app.includes('role: "reader"'), "shared read-only");
-  assert.ok(app.includes("setFileIds") && app.includes("drive.file"), "picker grant step with drive.file");
+  assert.ok(app.includes('op: "read"') && !app.includes("setFileIds") && !app.includes("PICKER"), "counselor reads copies from the server, no Picker");
   const html = fs.readFileSync(new URL("./index.html", import.meta.url), "utf8");
   for (const k of [...html.matchAll(/data-t="(cl_[a-z_]+|tab_class)"/g)].map((m) => m[1])) assert.ok(STR.ko[k] && STR.en[k], `i18n ${k}`);
   for (const f of ["privacy.html", "terms.html"]) {
     const page = fs.readFileSync(new URL(`./${f}`, import.meta.url), "utf8");
     assert.ok(page.includes("카운슬러 공유") && page.includes("Counselor sharing"), `${f} covers counselor sharing`);
   }
-  assert.ok(fs.readFileSync(new URL("./privacy.html", import.meta.url), "utf8").includes("drive.file"));
+  assert.ok(!fs.readFileSync(new URL("./privacy.html", import.meta.url), "utf8").includes("drive.file"), "privacy no longer claims drive.file");
   console.log("counselor mode check passed");
 }
 

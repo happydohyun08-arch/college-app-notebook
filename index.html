@@ -279,7 +279,7 @@ dialog { border:1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
     <p class="eyebrow" data-t="land_eyebrow"></p>
     <h2 data-t="land_h_html"></h2>
     <p class="sub" data-t="land_sub"></p>
-    <div class="cta"><button class="btn" data-signup data-role="student" data-t="land_student"></button><button class="btn ghost" data-signup data-role="counselor" data-t="land_counselor"></button><a href="#how" data-t="land_how_link"></a></div>
+    <div class="cta"><button class="btn" data-signup data-role="student" data-t="land_student"></button><button class="btn ghost" data-signup data-role="counselor" data-t="land_counselor"></button><button class="btn ghost" data-try data-t="land_try"></button><a href="#how" data-t="land_how_link"></a></div>
   </section>
   <div class="preview" aria-hidden="true"><div class="frame">
     <p class="tagline" data-t="land_demo"></p>
@@ -317,7 +317,7 @@ dialog { border:1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
   </section>
   <section class="closing">
     <h2 data-t="land_end_h"></h2>
-    <div class="cta"><button class="btn" data-signup data-role="student" data-t="land_student"></button><button class="btn ghost" data-signup data-role="counselor" data-t="land_counselor"></button></div>
+    <div class="cta"><button class="btn" data-signup data-role="student" data-t="land_student"></button><button class="btn ghost" data-signup data-role="counselor" data-t="land_counselor"></button><button class="btn ghost" data-try data-t="land_try"></button></div>
     <p class="muted" data-t="land_end_note"></p>
   </section>
 </div>
@@ -450,16 +450,19 @@ dialog { border:1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
       <p class="muted" id="backupMsg"></p>
     </div>
     <div class="card">
+      <h3 data-t="cloud_h"></h3>
+      <p data-t="cloud_p_html"></p>
+      <div class="row">
+        <button class="btn" id="cloudNow" data-t="cloud_now"></button>
+        <button class="btn ghost" id="outBtn" data-t="sign_out" hidden></button>
+        <button class="btn ghost" id="cloudDel" data-t="cloud_del"></button>
+      </div>
+      <p class="muted" id="cloudMsg"></p>
+    </div>
+    <div class="card">
       <h3 data-t="gd_h"></h3>
       <p data-t="gd_p_html"></p>
-      <div class="row">
-        <button class="btn" id="gdSave" data-t="gd_save"></button>
-        <button class="btn ghost" id="gdLoad" data-t="gd_load"></button>
-        <button class="btn ghost" id="gdOut" data-t="gd_out" hidden></button>
-        <button class="btn ghost" id="outBtn" data-t="sign_out" hidden></button>
-      </div>
-      <label class="check"><input type="checkbox" id="gdAuto"> <span data-t="gd_auto"></span></label>
-      <p class="muted" id="gdMsg"></p>
+      <div class="row"><button class="btn ghost" id="gdLoad" data-t="gd_load"></button></div>
     </div>
   </section>
 </main>

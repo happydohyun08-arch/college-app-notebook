@@ -25,13 +25,13 @@ try {
 let lang = data.lang || (navigator.language?.startsWith("ko") ? "ko" : "en");
 const t = (k) => STR[lang][k] ?? k;
 
-// stamp=false: 드라이브에서 받은 자료를 그대로 적을 때 (저장 시각을 바꾸지 않고 다시 올리지 않는다)
+// stamp=false: 서버에서 받은 자료를 그대로 적을 때 (저장 시각을 바꾸지 않고 다시 올리지 않는다)
 function save(stamp = true) {
   try {
     if (stamp) data.savedAt = new Date().toISOString();
     localStorage.setItem(KEY, JSON.stringify(data));
     $("#storeWarn").hidden = true;
-    if (stamp) gdQueue();
+    if (stamp) cloudQueue();
   } catch {
     $("#storeWarn").hidden = false;
   }
@@ -90,7 +90,7 @@ function showTab(id) {
   if (id === "schools") renderSchools();
   if (id === "apps") renderApps();
   if (id === "class") { gdScript(); renderClass(); }
-  if (id === "backup") gdScript(); // 버튼을 누를 때 팝업이 막히지 않도록 미리 불러 둔다
+  if (id === "backup") gdScript(); // 드라이브 가져오기 버튼을 누를 때 팝업이 막히지 않도록 미리 불러 둔다
 }
 $("#tabs").addEventListener("click", (e) => e.target.dataset.tab && showTab(e.target.dataset.tab));
 
@@ -109,6 +109,7 @@ function paintSignup() {
     b.textContent = t(signedIn() && b.dataset.role === "student" ? "land_back" : b.dataset.t);
     b.toggleAttribute("data-role-off", signedIn() && b.dataset.role === "counselor");
   }
+  for (const b of document.querySelectorAll("[data-try]")) b.toggleAttribute("data-role-off", signedIn());
 }
 const goHome = () => { setView(true); scrollTo(0, 0); };
 $("#brand").addEventListener("click", goHome);
@@ -143,7 +144,8 @@ async function finishSignin(sub) {
   const role = roleAfterSignin(pickedRole, data);
   pickedRole = null;
   $("#signAs").close();
-  if (sub && !(sub === gdSub && gdLive())) await driveConnect(sub); // 드라이브 자료를 먼저 불러온 뒤에
+  if (sub && sub !== cloudSub) await cloudConnect(sub); // 서버 자료를 먼저 불러온 뒤에
+  else cloudQueue(true); // 같은 계정으로 다시 로그인: 멈춰 있던 저장을 보낸다
   openAs(role); // 누른 역할을 적용한다 (숨기기만, 지우지 않는다)
 }
 function openAs(role) {
@@ -155,14 +157,24 @@ function openAs(role) {
 $("#signAsLater").addEventListener("click", () => { const r = pickedRole; pickedRole = null; $("#signAs").close(); openAs(roleAfterSignin(r, data)); });
 $("#signAsCancel").addEventListener("click", () => $("#signAs").close());
 $("#signAs").addEventListener("close", () => { if (!signedIn()) pickedRole = null; });
-$("#gateCancel").addEventListener("click", () => { pickedRole = null; gate.close(); });
+// '로그인 없이 써 보기': 동의만 받고 Google 로그인 없이 이 브라우저 노트로 연다 (서버에 저장하지 않는다).
+let tryOnly = false;
+for (const b of document.querySelectorAll("[data-try]")) b.addEventListener("click", () => {
+  if (signedUp(data)) return openAs(roleOf(data));
+  tryOnly = true;
+  pickedRole = "student";
+  $("#gateMsg").textContent = "";
+  gate.showModal();
+});
+$("#gateCancel").addEventListener("click", () => { pickedRole = null; tryOnly = false; gate.close(); });
 $("#gateOk").addEventListener("click", () => {
   data.ageOk = true;
   data.consent = { version: TERMS_VERSION, at: new Date().toISOString() };
   data.lang = lang;
   save();
   gate.close();
-  askGoogle(); // 역할은 드라이브를 불러온 뒤에 적용한다
+  if (tryOnly) { tryOnly = false; const r = pickedRole; pickedRole = null; return openAs(roleAfterSignin(r, data)); }
+  askGoogle(); // 역할은 서버 자료를 불러온 뒤에 적용한다
 });
 $("#gateNo").addEventListener("click", () => {
   $("#gateMsg").textContent = t("gate_under");
@@ -310,7 +322,8 @@ function onCredential(r) {
   gdHint = email;
   loadMine();
   if (pickedRole) finishSignin(sub); // 역할을 고르고 로그인했다
-  else if (signedUp(data) && sub && !(sub === gdSub && gdLive())) driveConnect(sub); // 자동 로그인: 저장된 역할 그대로, 드라이브 연결까지 한 번에
+  else if (signedUp(data) && sub && sub !== cloudSub) cloudConnect(sub); // 자동 로그인: 저장된 역할 그대로, 서버 연결까지 한 번에
+  else if (sub === cloudSub) cloudQueue(true);
   headLogin();
   if ($("#send").open) showLogin();
   sendState();
@@ -331,10 +344,10 @@ function acctBtn() {
 }
 async function renderLogin(box, compact = false, note = "") {
   if (signedIn()) {
-    const status = el(compact ? "span" : "p", { className: "muted", textContent: (aiLeft == null ? t("ai_daily") : t("ai_left").replace("{n}", aiLeft)) + (compact && gdSub && gdLive() ? ` · ${t("gd_on")}` : "") });
+    const status = el(compact ? "span" : "p", { className: "muted", textContent: (aiLeft == null ? t("ai_daily") : t("ai_left").replace("{n}", aiLeft)) + (compact && cloudSub ? ` · ${t(data.savedAt === sync.savedAt ? "cloud_on" : "cloud_pending")}` : "") });
     if (!compact) return void box.replaceChildren(status);
     return void box.replaceChildren(...[status,
-      needClick && el("button", { className: "btn ghost", textContent: t("gd_connect"), onclick: () => driveConnect(jwt(idToken).sub) }),
+      needClick && el("button", { className: "btn ghost", textContent: t("cloud_connect"), onclick: () => cloudConnect(jwt(idToken).sub) }),
       acctBtn()].filter(Boolean));
   }
   if (compact) { // 상단 바: 로그인 전에는 역할 두 개 중 하나를 고르면 Google 로그인으로 간다
@@ -729,132 +742,67 @@ async function applyBackup(text) {
   return true;
 }
 
-// ---------- 구글 드라이브 백업 ----------
-// 학생 본인 드라이브의 앱 전용 숨김 폴더(appDataFolder)에만 쓴다. 운영자 서버를 거치지 않는다.
-// 토큰은 메모리에만 둔다 (저장 안 함). 클라이언트 ID는 공개 값이다. 보안 비밀번호는 쓰지 않는다.
+// ---------- 서버 저장 (Cloudflare D1) ----------
+// 로그인하면 내 노트를 서버에서 불러오고, 고칠 때마다 묶어서 서버에 저장한다. 이 브라우저(localStorage)에도 그대로 남는다.
+// 서버는 Google 로그인 토큰으로 본인만 읽고 쓰게 한다. rev = 서버 쪽 고친 횟수. 다른 기기가 먼저 고쳤으면 덮어쓰지 않는다.
 const GOOGLE_CLIENT_ID = "401240295166-diputek84ej3rfmap47n040jfmvoc6gn.apps.googleusercontent.com";
-const GD_FILE = "college-app-backup.json";
-const GD_API = "https://www.googleapis.com";
-let gdToken = null, gdLoading = null, gdHint;
-const gdLive = () => !!gdToken && gdToken.exp > Date.now();
+const SYNC_DELAY = 15000; // 마지막 수정 뒤 15초 동안 더 고치지 않으면 저장 (하루 저장 횟수 아끼기)
+let gdLoading = null, gdHint;
 const gdScript = () => (gdLoading ??= new Promise((ok, no) => {
   document.head.append(el("script", { src: "https://accounts.google.com/gsi/client", onload: ok, onerror: () => { gdLoading = null; no(new Error(t("gd_noscript"))); } }));
 }));
-const gdMsg = (m) => ($("#gdMsg").textContent = m);
+const cloudMsg = (m) => ($("#cloudMsg").textContent = m);
 // 무엇이 저장/로드됐는지 보이게: 활동·수상·지원 학교·에세이 개수
 const gdCount = (d) => t("gd_n").replace("{a}", d.activities.length).replace("{h}", d.honors.length).replace("{p}", d.apps.length).replace("{e}", d.essays.length);
-// wantFile = 카운슬러 공유용 drive.file 권한도 필요 (이 앱이 만든 파일만). 백업만 쓰는 사람에게는 묻지 않는다.
-const FILE_SCOPE = `${GD_API}/auth/drive.file`;
-async function gdAuth(wantFile = false) {
-  if (gdLive() && (!wantFile || gdToken.file)) return gdToken.v;
-  await gdScript();
-  return new Promise((ok, no) => {
-    google.accounts.oauth2.initTokenClient({
-      client_id: GOOGLE_CLIENT_ID,
-      scope: `${GD_API}/auth/drive.appdata${wantFile ? ` ${FILE_SCOPE}` : ""}`,
-      ...(gdHint && { login_hint: gdHint }),
-      callback: (r) => {
-        if (r.error) return no(new Error(r.error));
-        // 예전에 허락한 권한도 같이 온다 (include_granted_scopes). 공유 파일 권한이 있는지 기록한다.
-        gdToken = { v: r.access_token, exp: Date.now() + (r.expires_in - 60) * 1000, file: google.accounts.oauth2.hasGrantedAllScopes(r, FILE_SCOPE) };
-        if (wantFile && !gdToken.file) return no(new Error(t("cl_need_file")));
-        $("#gdOut").hidden = false;
-        ok(gdToken.v);
-      },
-      error_callback: (e) => no(new Error(e.type === "popup_closed" ? t("gd_cancel") : e.type === "popup_failed_to_open" ? t("gd_blocked") : e.message || e.type)),
-    }).requestAccessToken({ prompt: "" }); // 처음 한 번만 동의 창, 그다음은 바로 닫힌다
-  });
-}
-async function gdFetch(url, opt = {}) {
-  const r = await fetch(GD_API + url, { ...opt, headers: { ...opt.headers, Authorization: `Bearer ${await gdAuth(opt.file)}` } });
-  if (!r.ok) throw Object.assign(new Error(`Google ${r.status}`), { status: r.status });
-  return r;
-}
-const gdFind = async () =>
-  (await (await gdFetch(`/drive/v3/files?spaces=appDataFolder&orderBy=modifiedTime desc&fields=files(id,modifiedTime)&q=${encodeURIComponent(`name='${GD_FILE}'`)}`)).json()).files[0];
-async function gdRun(fn) {
-  for (const b of document.querySelectorAll("#gdSave, #gdLoad")) b.disabled = true;
-  try { await fn(); } catch (err) { gdMsg(`${t("gd_fail")}: ${err.message}`); }
-  for (const b of document.querySelectorAll("#gdSave, #gdLoad")) b.disabled = false;
-}
-// 자동 동기화 설정과 마지막으로 맞춘 드라이브 파일 시각. 백업 파일에는 넣지 않는다.
-const SYNC_KEY = "college-app.gdsync";
-// sub = 이 브라우저 자료를 마지막으로 맞춘 Google 계정 번호, savedAt = 그때 자료의 저장 시각
-let sync = { auto: false, last: "", sub: "", savedAt: "" };
+// sub = 이 브라우저 자료를 마지막으로 맞춘 Google 계정 번호, rev = 그때 서버 rev, savedAt = 그때 자료의 저장 시각
+const SYNC_KEY = "college-app.sync";
+let sync = { sub: "", rev: 0, savedAt: "" };
 try { sync = { ...sync, ...JSON.parse(localStorage.getItem(SYNC_KEY)) }; } catch {}
 const saveSync = () => { try { localStorage.setItem(SYNC_KEY, JSON.stringify(sync)); } catch {} };
-$("#gdAuto").checked = sync.auto;
+try { localStorage.removeItem("college-app.gdsync"); } catch {} // 예전 드라이브 동기화 설정
 
-async function gdPush(auto) {
-  gdMsg(t("gd_working"));
+async function dataCall(body) {
+  if (!signedIn()) throw Object.assign(new Error(t("cloud_login")), { code: "login_required" });
+  const res = await fetch(WORKER_URL, { method: "POST", headers: { "content-type": "application/json", Authorization: `Bearer ${idToken}` }, body: JSON.stringify({ kind: "data", lang, ...body }) });
+  const out = await res.json().catch(() => ({}));
+  if (!res.ok) throw Object.assign(new Error(out.error || `${t("server_err")} (${res.status})`), { code: out.code, status: res.status, out });
+  return out;
+}
+// 공유 중인 클래스가 있으면 저장할 때 카운슬러 사본도 같이 보낸다 (서버가 멤버십을 다시 확인한다).
+async function cloudPush() {
   if (!data.savedAt) { data.savedAt = new Date().toISOString(); save(false); }
-  const body = JSON.stringify(data);
-  const f = await gdFind();
-  // 다른 기기가 더 나중에 저장했으면 자동으로 덮어쓰지 않는다 (자료 손실 방지)
-  if (auto && f && f.modifiedTime > sync.last) {
-    sync.auto = $("#gdAuto").checked = false;
-    saveSync();
-    return gdMsg(t("gd_conflict"));
-  }
-  let r;
-  if (f) r = await gdFetch(`/upload/drive/v3/files/${f.id}?uploadType=media&fields=modifiedTime`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body });
-  else {
-    const form = new FormData();
-    form.append("metadata", new Blob([JSON.stringify({ name: GD_FILE, parents: ["appDataFolder"] })], { type: "application/json" }));
-    form.append("file", new Blob([body], { type: "application/json" }));
-    r = await gdFetch("/upload/drive/v3/files?uploadType=multipart&fields=modifiedTime", { method: "POST", body: form });
-  }
-  sync.last = (await r.json()).modifiedTime;
-  sync.savedAt = data.savedAt;
+  const savedAt = data.savedAt;
+  const share = myClasses.length ? { snapshot: await snapshot(), codes: myClasses.map((c) => c.code) } : {};
+  const r = await dataCall({ op: "put", rev: sync.rev, doc: data, ...share });
+  sync.rev = r.rev;
+  sync.savedAt = savedAt;
   saveSync();
-  await pushShares();
-  gdMsg(`${t(auto ? "gd_auto_saved" : "gd_saved")}: ${gdCount(data)} (${new Date().toLocaleString(lang)})`);
-}
-// ponytail: 4초 묶음 전송. 마지막 수정 후 4초 안에 탭을 닫으면 그 수정은 브라우저에만 남고 다음 저장 때 올라간다.
-let gdTimer, gdBusy = false, gdPending = false;
-function gdQueue() {
-  if (!sync.auto) return;
-  clearTimeout(gdTimer);
-  gdPending = true;
-  gdTimer = setTimeout(async () => {
-    gdPending = false;
-    if (connecting) return gdQueue(); // 연결하며 무엇을 남길지 정하는 중에는 올리지 않는다
-    // 로그인은 클릭 없이 다시 할 수 없다 (팝업 차단). 토큰이 끝나면 멈추고 알린다.
-    if (!gdLive()) return gdMsg(t("gd_auto_paused"));
-    if (gdBusy) return gdQueue();
-    gdBusy = true;
-    try { await gdPush(true); } catch (err) { gdMsg(`${t("gd_fail")}: ${err.message}`); }
-    gdBusy = false;
-  }, 4000);
-}
-$("#gdSave").addEventListener("click", () => gdRun(() => gdPush(false)));
-$("#gdAuto").addEventListener("change", (e) => {
-  sync.auto = e.target.checked;
-  saveSync();
-  // 켤 때 바로 로그인하고 한 번 맞춘다 (클릭 안이라 로그인 창이 막히지 않는다)
-  if (sync.auto) gdRun(() => gdPush(true));
-});
-$("#gdLoad").addEventListener("click", () => gdRun(async () => {
-  gdMsg(t("gd_working"));
-  const f = await gdFind();
-  if (!f) return gdMsg(t("gd_none"));
-  const text = await (await gdFetch(`/drive/v3/files/${f.id}?alt=media`)).text();
-  const ok = await applyBackup(text);
-  if (ok) { sync.last = f.modifiedTime; sync.savedAt = data.savedAt; saveSync(); }
-  gdMsg(ok ? `${t("imported").replace(/\.$/, "")}: ${gdCount(data)} (${t("gd_when")} ${new Date(f.modifiedTime).toLocaleString(lang)})` : t("gd_kept"));
-}));
-$("#gdOut").addEventListener("click", () => {
-  if (gdToken) google.accounts.oauth2.revoke(gdToken.v, () => {});
-  gdToken = null;
-  gdSub = "";
-  needClick = signedIn(); // 상단 바에 'Drive 연결' 버튼을 다시 보인다
-  $("#gdOut").hidden = true;
-  gdMsg(t("gd_outed"));
+  cloudMsg(`${t("cloud_saved")}: ${gdCount(data)} (${new Date(r.updatedAt).toLocaleString(lang)})`);
   headLogin();
-});
+}
+// 묶음 전송. 탭을 숨기거나 닫으면 바로 보낸다.
+let cloudTimer, cloudBusy = false;
+function cloudQueue(now = false) {
+  if (!cloudSub || data.savedAt === sync.savedAt) return;
+  clearTimeout(cloudTimer);
+  cloudTimer = setTimeout(async () => {
+    if (connecting) return cloudQueue();
+    if (!signedIn()) { cloudMsg(t("cloud_paused")); return headLogin(); } // 로그인은 클릭 없이 다시 못 한다
+    if (cloudBusy) return cloudQueue();
+    cloudBusy = true;
+    try { await cloudPush(); }
+    catch (err) {
+      if (err.code === "conflict") { cloudSub = ""; needClick = true; cloudMsg(t("cloud_conflict")); headLogin(); }
+      else cloudMsg(`${t("gd_fail")}: ${err.message}`);
+    }
+    cloudBusy = false;
+    if (data.savedAt !== sync.savedAt) cloudQueue(); // 보내는 동안 또 고쳤다
+  }, now ? 0 : SYNC_DELAY);
+}
+addEventListener("visibilitychange", () => document.visibilityState === "hidden" && cloudQueue(true));
 
-// ---------- 로그인하면 드라이브와 맞추기 ----------
-let gdSub = "", connecting = false, needClick = false;
+// ---------- 로그인하면 서버와 맞추기 ----------
+let cloudSub = "", connecting = false, needClick = false;
 const when = (iso) => (iso ? new Date(iso).toLocaleString(lang) : t("sync_unknown"));
 // 두 버튼 중 하나를 고르게 한다. 0 / 1, 닫으면 null. h = 제목 ("" 이면 숨김)
 function choose(q, lines, a, b, h = t("sync_h")) {
@@ -874,7 +822,7 @@ function choose(q, lines, a, b, h = t("sync_h")) {
 }
 // confirm() 대신: 같은 창으로 '확인 / 취소'를 묻는다
 const ask = async (q, ok) => (await choose(q, [], ok, t("cancel"), "")) === 0;
-function takeDrive(next) {
+function takeRemote(next) {
   const was = roleOf(data);
   data = { ...next, ageOk: true, consent: data.consent, lang };
   lastOrder = null;
@@ -882,55 +830,104 @@ function takeDrive(next) {
   renderAll();
   if (roleOf(data) !== was) showTab(homeTab(roleOf(data))); // 다른 기기에서 고른 역할로 연다
 }
-async function driveConnect(sub) {
+// 서버 자료와 이 기기 자료를 비교해 무엇을 할지 정한다 (syncPlan: 묻지 않고 덮어쓰지 않는다).
+async function cloudConnect(sub) {
   if (connecting) return;
   connecting = true;
   needClick = false;
   headLogin();
   try {
-    await gdAuth();
-    gdMsg(t("gd_working"));
-    // 드라이브 토큰이 로그인한 계정과 같은 계정인지 확인한다 (다른 계정의 드라이브에 섞이지 않게)
-    const me = await gdFetch("/drive/v3/about?fields=user(emailAddress)").then((r) => r.json()).catch(() => ({}));
-    if (gdHint && me.user?.emailAddress && me.user.emailAddress.toLowerCase() !== gdHint.toLowerCase()) throw new Error(t("gd_wrong_acct"));
-    const f = await gdFind();
-    const drive = f ? loadData(await (await gdFetch(`/drive/v3/files/${f.id}?alt=media`)).text()) : null;
-    let plan = syncPlan({ local: data, drive, localSub: sync.sub, sub, syncedAt: sync.savedAt });
+    cloudMsg(t("gd_working"));
+    const r = await dataCall({ op: "get" });
+    const remote = r.doc ? loadData(JSON.stringify(r.doc)) : null;
+    let plan = syncPlan({ local: data, drive: remote, localSub: sync.sub, sub, syncedAt: sync.savedAt });
     const here = `${t("sync_here")}: ${gdCount(data)} · ${when(data.savedAt)}`;
-    const there = drive && `${t("sync_drive")}: ${gdCount(drive)} · ${when(drive.savedAt || f.modifiedTime)}`;
+    const there = remote && `${t("sync_drive")}: ${gdCount(remote)} · ${when(remote.savedAt || r.updatedAt)}`;
     if (plan === "switch") {
-      const c = await choose(t("sync_switch_q"), [here, there ?? `${t("sync_drive")}: ${t("gd_none")}`], t("sync_switch_load"), t("sync_switch_keep"));
-      if (c !== 0) { gdToken = null; needClick = true; return gdMsg(t("sync_kept_sep")); }
-      plan = drive ? "load" : "fresh";
+      const c = await choose(t("sync_switch_q"), [here, there ?? `${t("sync_drive")}: ${t("cloud_none")}`], t("sync_switch_load"), t("sync_switch_keep"));
+      if (c !== 0) { needClick = true; return cloudMsg(t("sync_kept_sep")); }
+      plan = remote ? "load" : "fresh";
     }
     if (plan === "ask") {
       const c = await choose(t("sync_ask_q"), [here, there], t("sync_keep_drive"), t("sync_keep_here"));
-      if (c === null) { gdToken = null; needClick = true; return gdMsg(t("sync_later")); }
+      if (c === null) { needClick = true; return cloudMsg(t("sync_later")); }
       plan = c === 0 ? "load" : "upload";
     }
-    if (plan === "load" || plan === "same") { takeDrive(drive); sync.last = f.modifiedTime; sync.savedAt = data.savedAt; }
-    if (plan === "fresh") { takeDrive(loadData(null)); sync.last = ""; sync.savedAt = ""; }
-    sync.sub = gdSub = sub;
-    sync.auto = $("#gdAuto").checked = true;
+    if (plan === "load" || plan === "same") takeRemote(remote);
+    if (plan === "fresh") takeRemote(loadData(null));
+    // upload: 서버의 지금 rev 위에 이 기기 자료를 올린다. 그 밖에는 이 기기와 서버가 같아졌다.
+    sync = { sub, rev: r.rev, savedAt: plan === "upload" ? "" : data.savedAt };
     saveSync();
-    if (plan === "upload") await gdPush(false);
-    gdMsg(`${t(plan === "upload" ? "gd_saved" : plan === "load" ? "sync_loaded" : "sync_on")}: ${gdCount(data)}`);
+    cloudSub = sub;
+    if (plan === "upload") await cloudPush();
+    else cloudMsg(`${t(plan === "load" ? "sync_loaded" : "sync_on")}: ${gdCount(data)}`);
   } catch (err) {
-    needClick = true; // 팝업이 막혔거나 실패: 한 번 눌러 다시 연결하는 버튼을 보인다
-    gdMsg(`${t("gd_fail")}: ${err.message}`);
+    needClick = true; // 실패: 위쪽에 '다시 연결' 버튼을 보인다
+    cloudMsg(`${t("gd_fail")}: ${err.message}`);
   } finally {
     connecting = false;
     headLogin();
   }
 }
+$("#cloudNow").addEventListener("click", async () => {
+  if (!signedIn()) return cloudMsg(t("cloud_login"));
+  if (!cloudSub) return cloudConnect(jwt(idToken).sub);
+  try { await cloudPush(); } catch (err) { if (err.code === "conflict") { cloudSub = ""; return cloudConnect(jwt(idToken).sub); } cloudMsg(`${t("gd_fail")}: ${err.message}`); }
+});
+// 서버에 있는 내 자료(노트, 카운슬러 공유 사본, 클래스 멤버십)를 모두 지운다. 이 기기 자료는 남긴다.
+$("#cloudDel").addEventListener("click", async () => {
+  if (!signedIn()) return cloudMsg(t("cloud_login"));
+  if (!(await ask(t("cloud_del_q"), t("cloud_del")))) return;
+  try {
+    clearTimeout(cloudTimer);
+    await dataCall({ op: "delete" });
+    cloudSub = "";
+    needClick = true; // 다시 누르기 전에는 올리지 않는다
+    sync = { sub: "", rev: 0, savedAt: "" };
+    saveSync();
+    myClasses = [];
+    renderClass();
+    cloudMsg(t("cloud_deleted"));
+  } catch (err) { cloudMsg(`${t("gd_fail")}: ${err.message}`); }
+  headLogin();
+});
+
+// ---------- 예전 구글 드라이브 백업 가져오기 (한 번만) ----------
+// 예전 버전은 내 드라이브의 앱 전용 숨김 폴더(appDataFolder)에 백업했다. 그 파일을 한 번 읽어 와 이 노트에 넣는다. 쓰지 않는다.
+const GD_FILE = "college-app-backup.json";
+const GD_API = "https://www.googleapis.com";
+function gdAuth() {
+  return new Promise((ok, no) => {
+    google.accounts.oauth2.initTokenClient({
+      client_id: GOOGLE_CLIENT_ID,
+      scope: `${GD_API}/auth/drive.appdata`,
+      ...(gdHint && { login_hint: gdHint }),
+      callback: (r) => (r.error ? no(new Error(r.error)) : ok(r.access_token)),
+      error_callback: (e) => no(new Error(e.type === "popup_closed" ? t("gd_cancel") : e.type === "popup_failed_to_open" ? t("gd_blocked") : e.message || e.type)),
+    }).requestAccessToken({ prompt: "" });
+  });
+}
+$("#gdLoad").addEventListener("click", async () => {
+  const b = $("#gdLoad");
+  b.disabled = true;
+  try {
+    await gdScript();
+    const tok = await gdAuth();
+    const get = async (u) => { const r = await fetch(GD_API + u, { headers: { Authorization: `Bearer ${tok}` } }); if (!r.ok) throw new Error(`Google ${r.status}`); return r; };
+    cloudMsg(t("gd_working"));
+    const f = (await (await get(`/drive/v3/files?spaces=appDataFolder&orderBy=modifiedTime desc&fields=files(id,modifiedTime)&q=${encodeURIComponent(`name='${GD_FILE}'`)}`)).json()).files[0];
+    if (!f) cloudMsg(t("gd_none"));
+    else if (await applyBackup(await (await get(`/drive/v3/files/${f.id}?alt=media`)).text())) cloudMsg(`${t("imported").replace(/\.$/, "")}: ${gdCount(data)} (${t("gd_when")} ${when(f.modifiedTime)})`);
+    else cloudMsg(t("gd_kept"));
+    google.accounts.oauth2.revoke(tok, () => {}); // 한 번 읽고 드라이브 권한을 바로 돌려준다
+  } catch (err) { cloudMsg(`${t("gd_fail")}: ${err.message}`); }
+  b.disabled = false;
+});
 // ---------- 카운슬러 클래스 ----------
-// Worker에는 멤버십(코드·이메일·드라이브 파일 id)만 있다. 학생 자료는 학생 드라이브의 공유 파일(클래스마다 하나)에만 있고,
-// 학생 브라우저가 쓰고(drive.file), 카운슬러 브라우저가 Google에서 직접 읽는다. 운영자 서버를 거치지 않는다.
-// drive.file 권한으로는 남이 공유한 파일을 바로 못 읽는다: 카운슬러가 Google Picker에서 한 번 골라(허락해) 줘야 한다.
-const PICKER_API_KEY = "AIzaSyDj41LxNEBNvaBKXNuKgf4CPPTEDF25rGg"; // Google Cloud 콘솔 → API 키 (Picker API만, 사이트 주소로 제한). 공개 값이다. 비어 있으면 '허락' 단계가 안내만 한다.
-const GOOGLE_PROJECT_NUMBER = GOOGLE_CLIENT_ID.split("-")[0]; // OAuth 클라이언트 ID 앞부분 = 프로젝트 번호
+// Worker KV에는 멤버십(코드·이메일)만 있다. 학생 공유 사본(동의 화면에 적은 것만)은 서버 D1에 클래스마다 하나 있고,
+// 학생이 서버에 저장할 때마다 같이 바뀐다. 카운슬러는 자기 클래스 학생의 사본만 서버에서 읽는다.
 let myClasses = [], myInvites = [], coClasses = null;
-const roster = {}; // fileId → 사본 | { error }
+const roster = {}; // 학생 이메일 → 사본 | { error }
 const clMsg = (m) => ($("#clMsg").textContent = m);
 const coMsg = (m) => ($("#coMsg").textContent = m);
 const CL_ERR = { not_found: "cl_not_found", too_many: "cl_too_many", email_required: "cl_email_req", forbidden: "cl_forbidden", login_required: "cl_login" };
@@ -948,16 +945,7 @@ async function loadMine() {
   renderClass();
 }
 // 사본의 서류 요건은 학교 목록으로 계산한다. 목록을 못 받으면 기본 목록으로 보낸다.
-const snapshot = async () => { await loadSchools().catch(() => {}); return JSON.stringify(buildSnapshot(data, jwt(idToken).email, new Date(), schools)); };
-// 드라이브 동기화 때마다 공유 사본도 고친다. 공유 권한(drive.file)이 없는 토큰이면 건너뛴다 (창을 띄우지 않는다).
-async function pushShares() {
-  if (!myClasses.length || !gdToken?.file || !signedIn()) return;
-  const body = await snapshot();
-  for (const c of myClasses) {
-    try { await gdFetch(`/upload/drive/v3/files/${c.fileId}?uploadType=media`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body, file: true }); }
-    catch (e) { clMsg(`${t("cl_push_fail")} (${c.name}): ${e.message}`); }
-  }
-}
+const snapshot = async () => { await loadSchools().catch(() => {}); return buildSnapshot(data, jwt(idToken).email, new Date(), schools); };
 function askJoin(c) {
   $("#clWho").textContent = t("cl_consent").replace("{e}", c.counselor).replace("{c}", c.name);
   $("#clOk").checked = false;
@@ -967,34 +955,22 @@ function askJoin(c) {
 }
 $("#clOk").addEventListener("change", (e) => ($("#clGo").disabled = !e.target.checked));
 $("#clCancel").addEventListener("click", () => $("#joinAsk").close());
-// 가입: 내 드라이브에 사본 파일을 만들고 → 카운슬러 이메일에 읽기 전용 공유 → Worker에 파일 id 등록. 중간에 실패하면 파일을 지운다.
+// 가입: 동의한 뒤 첫 사본을 같이 보낸다. 그다음부터는 서버에 저장할 때마다 사본도 바뀐다.
 async function joinClass(c) {
-  let fileId;
   try {
-    await gdAuth(true); // 클릭 바로 다음이라 Google 창이 막히지 않는다
     clMsg(t("gd_working"));
-    const form = new FormData();
-    form.append("metadata", new Blob([JSON.stringify({ name: `College App Manager - ${c.name} (${c.counselor}).json`, mimeType: "application/json", description: t("cl_file_desc") })], { type: "application/json" }));
-    form.append("file", new Blob([await snapshot()], { type: "application/json" }));
-    fileId = (await (await gdFetch("/upload/drive/v3/files?uploadType=multipart&fields=id", { method: "POST", body: form, file: true })).json()).id;
-    await gdFetch(`/drive/v3/files/${fileId}/permissions?sendNotificationEmail=false`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ role: "reader", type: "user", emailAddress: c.counselor }), file: true });
-    await classCall({ op: "join", code: c.code, fileId });
-    myClasses = [...myClasses.filter((x) => x.code !== c.code), { ...c, fileId }];
+    await classCall({ op: "join", code: c.code, snapshot: await snapshot() });
+    myClasses = [...myClasses.filter((x) => x.code !== c.code), c];
     myInvites = myInvites.filter((x) => x.code !== c.code);
     clMsg(t("cl_joined").replace("{c}", c.name));
-  } catch (e) {
-    if (fileId) gdFetch(`/drive/v3/files/${fileId}`, { method: "DELETE", file: true }).catch(() => {});
-    clMsg(`${t("gd_fail")}: ${e.message}`);
-  }
+  } catch (e) { clMsg(`${t("gd_fail")}: ${e.message}`); }
   renderClass();
 }
-// 나가기: 파일을 먼저 지워 카운슬러의 접근을 바로 끊고, 그다음 멤버십을 지운다.
+// 나가기: 서버가 사본을 먼저 지워 카운슬러의 접근을 바로 끊고, 그다음 멤버십을 지운다.
 async function leaveClass(c) {
   if (!(await ask(t("cl_leave_q").replace("{c}", c.name), t("cl_leave")))) return;
   try {
-    await gdAuth(true);
     clMsg(t("gd_working"));
-    await gdFetch(`/drive/v3/files/${c.fileId}`, { method: "DELETE", file: true }).catch((e) => { if (e.status !== 404) throw e; });
     await classCall({ op: "leave", code: c.code });
     myClasses = myClasses.filter((x) => x.code !== c.code);
     clMsg(t("cl_left").replace("{c}", c.name));
@@ -1024,45 +1000,24 @@ async function loadCounselor() {
   try { coClasses = (await classCall({ op: "classes" })).classes; } catch (e) { coMsg(e.message); }
   renderClass();
 }
-// 학생 사본 읽기. 아직 허락하지 않은 파일은 404/403으로 온다 → '접근 허락' 단계.
+// 학생 사본 읽기 (클래스 주인만). 아직 새 방식으로 저장하지 않은 학생은 'none'.
 async function readStudents(c) {
   try {
-    await gdAuth(true);
     coMsg(t("gd_working"));
-    await Promise.all(c.members.map(async (m) => {
-      try { roster[m.fileId] = parseSnapshot(await (await gdFetch(`/drive/v3/files/${m.fileId}?alt=media`, { file: true })).text()); }
-      catch (e) { roster[m.fileId] = { error: e.status === 404 || e.status === 403 ? "grant" : e.message }; }
-    }));
+    for (const st of (await classCall({ op: "read", code: c.code })).students) {
+      try { roster[st.email] = st.snapshot ? parseSnapshot(st.snapshot) : { error: "none" }; }
+      catch (e) { roster[st.email] = { error: e.message }; }
+    }
     coMsg("");
   } catch (e) { coMsg(`${t("gd_fail")}: ${e.message}`); }
   renderClass();
 }
-let pickerLoading = null;
-const pickerScript = () => (pickerLoading ??= new Promise((ok, no) => {
-  document.head.append(el("script", { src: "https://apis.google.com/js/api.js", onload: () => gapi.load("picker", { callback: ok, onerror: () => no(new Error(t("gd_noscript"))) }), onerror: () => { pickerLoading = null; no(new Error(t("gd_noscript"))); } }));
-}));
-// 한 번 클릭으로 공유받은 학생 파일들을 이 앱이 읽도록 허락한다 (Picker에 그 파일들만 미리 골라 보여 준다).
-async function grantAccess(c) {
-  if (!PICKER_API_KEY) return coMsg(t("cl_no_picker"));
-  const ids = c.members.filter((m) => roster[m.fileId]?.error === "grant").map((m) => m.fileId);
-  try {
-    const token = await gdAuth(true);
-    await pickerScript();
-    const P = google.picker;
-    new P.PickerBuilder()
-      .addView(new P.DocsView(P.ViewId.DOCS).setFileIds(ids.join(",")).setMode(P.DocsViewMode.LIST))
-      .enableFeature(P.Feature.MULTISELECT_ENABLED)
-      .setOAuthToken(token).setDeveloperKey(PICKER_API_KEY).setAppId(GOOGLE_PROJECT_NUMBER).setLocale(lang).setTitle(t("cl_pick_title"))
-      .setCallback((r) => { if (r[P.Response.ACTION] === P.Action.PICKED) readStudents(c); })
-      .build().setVisible(true);
-  } catch (e) { coMsg(`${t("gd_fail")}: ${e.message}`); }
-}
 const byDeadline = (a, b) => (a.deadline || "9999").localeCompare(b.deadline || "9999");
 function studentView(m) {
-  const s = roster[m.fileId];
+  const s = roster[m.email];
   const head = el("h4", { textContent: m.email });
   if (!s) return el("div", { className: "card" }, head, el("p", { className: "muted", textContent: t("cl_not_loaded") }));
-  if (s.error) return el("div", { className: "card" }, head, el("p", { className: "muted", textContent: s.error === "grant" ? t("cl_need_grant") : `${t("gd_fail")}: ${s.error}` }));
+  if (s.error) return el("div", { className: "card" }, head, el("p", { className: "muted", textContent: s.error === "none" ? t("cl_no_share") : `${t("gd_fail")}: ${s.error}` }));
   // 학교마다: 남은 필수(빨강) → 남은 선택 → 끝남. '필수가 남은 것만'이면 다 끝낸 학교는 숨긴다.
   const names = (list) => list.map((i) => t(`ck_${i.k}`) + (i.state === "na" ? ` (${t("cs_na")})` : "")).join(", ") || t("co_none");
   const shown = [...s.apps].sort(byDeadline).map((a) => ({ a, g: itemGroups(a.items) })).filter(({ g }) => !coView.only || g.missing.length);
@@ -1087,7 +1042,7 @@ const coView = { only: false, sort: "name" }; // 카운슬러 화면: 필수가 
 const SORTS = ["name", "missing", "next"];
 // 반 전체 표: 학생마다 학교 수, 필수 서류 완료/전체, 다음 마감, 필수가 남은 학교 수(빨강). 불러온 학생만 계산한다.
 function classOverview(members) {
-  const rows = members.map((m) => ({ m, s: roster[m.fileId] })).filter(({ s }) => s && !s.error).map(({ m, s }) => ({ m, sum: studentSummary(s) }));
+  const rows = members.map((m) => ({ m, s: roster[m.email] })).filter(({ s }) => s && !s.error).map(({ m, s }) => ({ m, sum: studentSummary(s) }));
   if (!rows.length) return null;
   return el("div", {}, el("h4", { textContent: t("co_ov_h") }),
     el("div", { className: "row" },
@@ -1103,7 +1058,7 @@ function classOverview(members) {
 }
 // 정렬: 이름 / 필수가 남은 학교 많은 순 / 다음 마감 빠른 순. 아직 못 불러온 학생은 맨 뒤.
 function sortMembers(members) {
-  const sum = (m) => (roster[m.fileId] && !roster[m.fileId].error ? studentSummary(roster[m.fileId]) : null);
+  const sum = (m) => (roster[m.email] && !roster[m.email].error ? studentSummary(roster[m.email]) : null);
   const key = (m) => { const x = sum(m); return coView.sort === "missing" ? -(x?.missingSchools ?? -1) : coView.sort === "next" ? x?.next || "9999" : 0; };
   return [...members].sort((a, b) => { const ka = key(a), kb = key(b); return (ka < kb ? -1 : ka > kb ? 1 : 0) || a.email.localeCompare(b.email); });
 }
@@ -1119,28 +1074,25 @@ function renderClass() {
     const invite = el("button", { className: "btn ghost mini", textContent: t("cl_invite"), onclick: async () => {
       try { await classCall({ op: "invite", code: c.code, emails: emails.value.split(/[\s,;]+/).filter(Boolean) }); coMsg(t("cl_invited")); await loadCounselor(); } catch (e) { coMsg(e.message); }
     } });
-    const needGrant = c.members.some((m) => roster[m.fileId]?.error === "grant");
     return el("div", { className: "track" },
       el("div", { className: "row tr-head" }, el("b", { textContent: c.name }), el("span", { className: "tag", textContent: `${t("cl_code")} ${c.code}` }), el("span", { className: "muted", textContent: t("cl_n").replace("{n}", c.members.length) })),
       el("div", { className: "row" }, emails, invite),
       c.invites.length > 0 && el("p", { className: "muted", textContent: `${t("cl_pending")}: ${c.invites.join(", ")}` }),
       el("div", { className: "row" },
-        c.members.length > 0 && el("button", { className: "btn mini", textContent: t("cl_read"), onclick: () => readStudents(c) }),
-        needGrant && el("button", { className: "btn mini", textContent: t("cl_grant"), onclick: () => grantAccess(c) })),
+        c.members.length > 0 && el("button", { className: "btn mini", textContent: t("cl_read"), onclick: () => readStudents(c) })),
       classOverview(c.members),
-      ...sortMembers(c.members).filter((m) => !coView.only || !roster[m.fileId] || roster[m.fileId].error || studentSummary(roster[m.fileId]).missingSchools).map(studentView));
+      ...sortMembers(c.members).filter((m) => !coView.only || !roster[m.email] || roster[m.email].error || studentSummary(roster[m.email]).missingSchools).map(studentView));
   }));
 }
 
-// 로그아웃 창: 계정과 역할을 보이고, 아직 안 올라간 수정을 먼저 드라이브에 올린 뒤 결과를 알린다.
+// 로그아웃 창: 계정과 역할을 보이고, 아직 안 올라간 수정을 먼저 서버에 올린 뒤 결과를 알린다.
 // 돌려주는 값 = 실패 이유 ("" 이면 문제없음)
-async function flushDrive() {
-  while (gdBusy) await new Promise((r) => setTimeout(r, 200)); // 이미 올리는 중이면 끝나길 기다린다
-  if (!(gdLive() && sync.auto && data.savedAt !== sync.savedAt)) return "";
-  clearTimeout(gdTimer);
-  gdPending = false;
-  try { await gdPush(true); } catch (err) { return err.message; } // 자동 저장과 같이: 더 새 드라이브 백업은 덮어쓰지 않는다
-  return data.savedAt === sync.savedAt ? "" : $("#gdMsg").textContent;
+async function flushCloud() {
+  while (cloudBusy) await new Promise((r) => setTimeout(r, 200)); // 이미 올리는 중이면 끝나길 기다린다
+  if (!(cloudSub && signedIn() && data.savedAt !== sync.savedAt)) return "";
+  clearTimeout(cloudTimer);
+  try { await cloudPush(); } catch (err) { return err.code === "conflict" ? t("cloud_conflict") : err.message; } // 더 새 서버 자료는 덮어쓰지 않는다
+  return "";
 }
 async function askSignOut() {
   const d = $("#outAsk"), st = $("#outSave"), btns = [$("#outKeep"), $("#outErase")];
@@ -1152,7 +1104,7 @@ async function askSignOut() {
   st.textContent = t("out_checking");
   for (const b of btns) b.disabled = true;
   d.showModal();
-  const err = await flushDrive();
+  const err = await flushCloud();
   const s = outSaveState({ savedAt: data.savedAt, syncedAt: sync.savedAt, err });
   st.className = s === "saved" ? "muted" : "note";
   st.textContent = t(`out_${s}`).replace("{e}", err);
@@ -1162,27 +1114,23 @@ $("#outKeep").addEventListener("click", () => signOut(false));
 $("#outErase").addEventListener("click", () => signOut(true));
 $("#outCancel").addEventListener("click", () => $("#outAsk").close());
 $("#outBtn").addEventListener("click", askSignOut);
-// erase=true 일 때만 이 기기의 자료를 지운다. 드라이브 사본은 그대로 둔다.
+// erase=true 일 때만 이 기기의 자료를 지운다. 서버 자료는 그대로 둔다 (다시 로그인하면 불러온다).
 function signOut(erase) {
   $("#outAsk").close();
-  clearTimeout(gdTimer);
-  gdPending = false;
-  idToken = gdToken = null;
-  gdSub = "";
+  clearTimeout(cloudTimer);
+  idToken = null;
+  cloudSub = "";
   myClasses = [];
   renderClass();
   aiLeft = null;
   needClick = false;
-  sync.auto = $("#gdAuto").checked = false;
-  saveSync();
-  $("#gdOut").hidden = true;
   try { localStorage.removeItem(GSI_KEY); } catch {}
   try { google.accounts.id.disableAutoSelect(); } catch {}
   if (erase) {
     try { for (const k of [KEY, SYNC_KEY, THEME_KEY]) localStorage.removeItem(k); } catch {}
     return location.reload();
   }
-  gdMsg(t("signed_out"));
+  cloudMsg(t("signed_out"));
   headLogin();
   sendState();
   goHome(); // 학생/카운슬러 로그인 버튼이 있는 시작 페이지로

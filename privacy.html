@@ -23,14 +23,14 @@ code { background:var(--bg-2); padding:1px 5px; border-radius:4px; font-size:.9e
 <body>
 <main>
 <h1>개인정보처리방침 · Privacy Policy</h1>
-<p class="muted">College App Manager · 시행일 / Effective: 2026-11-11</p>
+<p class="muted">College App Manager · 시행일 / Effective: 2026-12-01</p>
 <p class="toc"><a href="#ko">한국어</a> · <a href="#en">English</a> · <a href="./">서비스로 돌아가기 / Back to the app</a> · <a href="terms.html">서비스 약관 / Terms</a></p>
 
 <section id="ko" lang="ko">
 <h2>한국어</h2>
 
-<h3>1. 내 자료는 내 브라우저에만 저장돼요</h3>
-<p>성적, 활동, 에세이, 지원 목록은 이 기기의 브라우저 저장소(localStorage)에만 있어요. 운영자 서버에는 저장하지 않아요. 운영자는 이용자 자료를 갖고 있지 않아 복구해 드릴 수도 없어요.</p>
+<h3>1. 내 자료는 어디에 저장되나요</h3>
+<p>성적, 활동, 에세이, 지원 목록은 이 기기의 브라우저 저장소(localStorage)에 저장돼요. Google로 로그인하면 같은 자료가 운영자 서버(4번)에도 저장돼서 다른 기기에서 이어 쓸 수 있어요. 로그인하지 않으면 브라우저에만 있고, 운영자는 그 자료를 갖고 있지 않아 복구해 드릴 수 없어요.</p>
 
 <h3>2. 외부로 나가는 경우: AI 평가</h3>
 <p>'AI 평가' 또는 'AI 순서 추천'을 누르고 매번 동의했을 때만, 그때 보낸 글(에세이·질문·학교 이름, 또는 활동·수상 목록과 전공)이 평가 서버(Cloudflare Workers)를 거쳐 Anthropic(Claude를 만든 회사)의 API로 전달돼요. 평가 서버는 그 내용을 저장하거나 기록하지 않고, 결과만 돌려줘요. Anthropic의 처리 방식은 <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic 개인정보 처리방침</a>을 따라요. 보내기 전에 이름·연락처·학교 같은 개인정보는 지워 주세요.</p>
@@ -45,45 +45,57 @@ code { background:var(--bg-2); padding:1px 5px; border-radius:4px; font-size:.9e
 <li>로그인 토큰은 열려 있는 페이지의 메모리에만 있고, 페이지를 새로 고치면 사라져요.</li>
 </ul>
 
-<h3 id="ko-4">4. Google 드라이브 동기화 (선택)</h3>
-<p>Google로 로그인하면 내 자료를 내 Google 드라이브에서 불러오고, 고칠 때마다 다시 저장해요. 그래서 어느 기기에서 로그인해도 같은 자료가 보여요. 자료는 운영자 서버에 저장하지 않아요. 이때 요청하는 권한은 <code>https://www.googleapis.com/auth/drive.appdata</code> 하나뿐이에요. (5번 카운슬러 공유를 쓸 때만 <code>drive.file</code> 권한을 추가로 요청해요.)</p>
+<h3 id="ko-4">4. 서버 저장 (Google 로그인 시)</h3>
+<p>Google로 로그인하면 내 노트를 운영자 서버에 저장하고, 고칠 때마다(마지막 수정 후 약 15초 묶어서) 다시 저장해요. 그래서 어느 기기에서 로그인해도 같은 자료가 보여요.</p>
 <ul>
-<li><b>접근 범위:</b> 내 드라이브의 앱 전용 숨김 폴더(appDataFolder)만 볼 수 있어요. 드라이브의 다른 파일은 보거나 읽거나 바꿀 수 없어요.</li>
-<li><b>하는 일:</b> 그 폴더에 <code>college-app-backup.json</code> 백업 파일 하나를 둬요. 로그인하면 그 파일을 읽어요. 이 기기가 비어 있으면 드라이브 자료를 불러오고, 드라이브가 비어 있으면 이 기기 자료를 올려요. 둘 다 있고 내용이 다르면 묻지 않고 덮어쓰지 않아요: 양쪽의 저장 시각과 개수를 보여 주고 내가 고르게 해요. 연결된 동안은 자동 동기화가 켜져서 고칠 때마다(약 4초 묶어서) 같은 파일에 저장해요. 다른 Google 계정으로 로그인하면 자료를 섞지 않고 그 계정 자료로 바꿀지 따로 둘지 물어요. '드라이브에서 불러오기'·'드라이브에 저장'으로 직접 할 수도 있어요.</li>
-<li><b>전달:</b> 백업은 브라우저에서 Google로 바로 가요. 운영자 서버를 거치지 않고, 운영자는 볼 수 없어요. 드라이브 데이터를 Anthropic이나 다른 곳으로 자동으로 보내지 않아요. 불러온 자료는 1번처럼 내 브라우저에만 있고, 내가 'AI 평가'를 눌러 동의한 글만 2번처럼 전달돼요.</li>
-<li><b>브라우저에 남는 것:</b> 로그인 토큰과 드라이브 접근 토큰은 페이지 메모리에만 있고(약 1시간 유효) 저장하지 않아요. 브라우저에는 '로그인했었음' 표시, 자동 동기화 켜짐 여부, 마지막 동기화 시각, 이 기기 자료를 마지막으로 맞춘 Google 계정 번호(sub, 이메일 아님)만 저장해요. 드라이브가 로그인한 계정과 같은 계정인지 확인하려고 두 이메일을 페이지 안에서 비교하지만 저장하지 않아요. 다음에 열면 Google의 자동 로그인으로 다시 연결해요. 브라우저가 Google 창을 막으면 'Drive 연결'을 한 번 누르면 돼요.</li>
-<li><b>삭제와 연결 해제:</b> 위쪽의 '로그아웃'은 토큰을 지우고 동기화를 멈추며, 공용 컴퓨터라면 이 기기의 자료도 지울 수 있게 해요(드라이브 백업은 남아요). '백업' 화면의 '구글 연결 끊기'를 누르면 접근 권한을 취소해요. 드라이브 백업을 지우려면 Google 드라이브 → 설정 → 앱 관리에서 이 앱의 '숨겨진 앱 데이터 삭제'를 누르세요. <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google 계정 권한 페이지</a>에서도 언제든 접근을 취소할 수 있어요.</li>
+<li><b>저장하는 것:</b> 내 노트 전체(내 정보·성적·시험 점수·활동·수상·지원 목록·에세이·AI 결과·언어와 역할 설정), Google 계정 식별자(<code>sub</code>), 저장 시각, 고친 횟수(충돌 확인용), 하루 저장 횟수. 이메일과 이름은 노트와 함께 저장하지 않아요.</li>
+<li><b>누가 볼 수 있나:</b> 서버는 Google 로그인 토큰을 확인한 본인에게만 노트를 돌려줘요. 카운슬러는 5번의 공유 사본만 봐요. 운영자는 서비스 운영과 이용자의 요청(복구·삭제) 처리 외에는 자료를 열람하지 않아요. 서버 요청 로그는 꺼져 있어요.</li>
+<li><b>어디에:</b> Cloudflare, Inc.(미국)의 D1 데이터베이스. 아래 '국외 이전' 참고.</li>
+<li><b>충돌:</b> 다른 기기에서 먼저 고쳤으면 덮어쓰지 않고, 양쪽의 저장 시각과 개수를 보여 주고 내가 고르게 해요. 다른 Google 계정으로 로그인하면 자료를 섞지 않아요.</li>
+<li><b>브라우저에 남는 것:</b> 로그인 토큰은 페이지 메모리에만 있고(약 1시간 유효) 저장하지 않아요. 브라우저에는 '로그인했었음' 표시, 이 기기 자료를 마지막으로 맞춘 Google 계정 번호(sub)와 그때의 저장 시각·고친 횟수만 저장해요.</li>
+<li><b>보관 기간과 삭제:</b> '서버 자료 지우기'를 눌러 탈퇴할 때까지 보관해요. '백업' 화면의 '서버 자료 지우기'를 누르면 서버의 노트, 카운슬러 공유 사본, 클래스 참여 기록이 바로 지워져요. 로그아웃이나 이 기기 자료 지우기만으로는 서버 자료가 지워지지 않아요.</li>
+<li><b>예전 구글 드라이브 백업:</b> 예전 버전은 내 드라이브의 앱 전용 숨김 폴더에 백업했어요. '드라이브에서 가져오기'를 누를 때만 <code>https://www.googleapis.com/auth/drive.appdata</code> 권한으로 그 파일을 한 번 읽고, 바로 권한을 돌려줘요. 드라이브에는 쓰지 않아요. 드라이브 백업을 지우려면 Google 드라이브 → 설정 → 앱 관리에서 '숨겨진 앱 데이터 삭제'를 누르세요.</li>
 </ul>
+<p><b>국외 이전:</b> 서버 저장을 위해 위 자료를 Cloudflare, Inc.(미국, 개인정보 문의: <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare 개인정보처리방침</a>)에 맡겨요. 이전 시기: 로그인 후 저장할 때마다 네트워크로. 이전 국가: Cloudflare 데이터센터(아시아·태평양 지역을 요청하지만 정확한 국가는 Cloudflare가 정해요). 보유 기간: 위와 같아요. 국외 이전을 원하지 않으면 로그인하지 않고 이 브라우저에만 저장해 쓸 수 있어요(이때 AI 기능과 카운슬러 공유는 쓸 수 없어요).</p>
 
 <h3>5. 카운슬러 공유 (선택)</h3>
 <p>카운슬러(Google로 로그인한 누구나)가 '카운슬러' 탭에서 클래스를 만들면 6자리 코드가 나와요. 학생이 코드를 넣거나 이메일 초대를 받아 들어갈 때, 무엇이 누구에게 공유되는지 보여 주는 동의 화면에서 동의해야만 공유가 시작돼요.</p>
 <ul>
 <li><b>공유되는 것:</b> 지원 학교 목록(학교·전형·마감일·상태), 준비 체크리스트, 에세이(제목·학교·질문·본문·완료 표시·단어 수), AI 총점과 항목별 점수. 성적·시험 점수·활동·수상·AI 설명 글은 공유하지 않아요.</li>
-<li><b>어디에 있나:</b> 이 내용의 사본이 <b>학생 본인 Google 드라이브</b>에 파일 하나(클래스마다)로 만들어지고, 그 카운슬러의 이메일에만 읽기 전용으로 공유돼요. 학생이 고칠 때마다(드라이브 동기화 때) 사본도 바뀌어요. 카운슬러 브라우저는 그 파일을 Google에서 직접 읽고, 운영자 서버를 거치지 않아요.</li>
-<li><b>추가 권한:</b> 이 기능을 쓸 때만 <code>https://www.googleapis.com/auth/drive.file</code> 권한을 요청해요. 이 권한으로는 이 앱이 만든 파일과 이용자가 직접 고른 파일만 다룰 수 있고, 드라이브의 다른 파일은 볼 수 없어요. 카운슬러는 처음 한 번 Google 파일 선택 창(Picker)에서 공유받은 학생 파일을 골라 읽기를 허락해요.</li>
-<li><b>운영자 서버에 저장하는 것:</b> 클래스 코드와 이름, 카운슬러의 Google 계정 번호(sub)와 이메일, 학생의 Google 계정 번호와 이메일, 공유 파일 번호(Drive file id), 초대한 이메일, 가입 시각. 학생 자료나 에세이는 저장하지 않아요. 틀린 코드 입력 횟수를 세려고 계정 번호의 해시를 이틀 동안 저장해요.</li>
-<li><b>나가기:</b> 학생은 언제든 '나가기'를 누를 수 있어요. 공유 파일을 지워 카운슬러의 접근이 바로 끝나고, 서버의 멤버십 기록도 지워요. 드라이브에서 그 파일을 직접 지워도 공유가 끝나요.</li>
+<li><b>어디에 있나:</b> 이 내용의 사본이 운영자 서버(4번과 같은 곳)에 클래스마다 하나 저장되고, 그 클래스를 만든 카운슬러만 읽을 수 있어요. 학생이 서버에 저장할 때마다 사본도 바뀌어요. 서버는 사본을 받을 때 위 항목만 남기고 나머지는 버려요.</li>
+<li><b>운영자 서버에 저장하는 것:</b> 위 공유 사본, 클래스 코드와 이름, 카운슬러의 Google 계정 번호(sub)와 이메일, 학생의 Google 계정 번호와 이메일, 초대한 이메일, 가입 시각. 카운슬러에게는 학생 계정 번호를 보여 주지 않아요. 틀린 코드 입력 횟수를 세려고 계정 번호의 해시를 이틀 동안 저장해요.</li>
+<li><b>나가기:</b> 학생은 언제든 '나가기'를 누를 수 있어요. 서버가 공유 사본을 먼저 지워 카운슬러의 접근이 바로 끝나고, 멤버십 기록도 지워요.</li>
 <li><b>카운슬러의 의무:</b> 카운슬러는 학생 자료를 그 학생의 진학 지도에만 쓰고 다른 사람에게 넘기면 안 돼요.</li>
 </ul>
 
 <h3>6. Google 사용자 데이터 정책 준수 (Limited Use)</h3>
-<p>College App Manager가 Google API에서 받은 정보를 쓰고 다른 곳으로 옮기는 방식은 Limited Use(제한적 사용) 요구 사항을 포함한 <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API 서비스 사용자 데이터 정책</a>을 따릅니다. Google 사용자 데이터는 위에 적은 기능(로그인 확인·횟수 세기, 내 드라이브 백업)에만 쓰고, 팔지 않으며, 광고에 쓰지 않고, AI 모델 학습에 쓰지 않으며, 사람이 읽지 않아요(이용자 요청·보안·법적 의무가 있을 때 제외).</p>
+<p>College App Manager가 Google API에서 받은 정보를 쓰고 다른 곳으로 옮기는 방식은 Limited Use(제한적 사용) 요구 사항을 포함한 <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API 서비스 사용자 데이터 정책</a>을 따릅니다. Google 사용자 데이터는 위에 적은 기능(로그인 확인·횟수 세기·내 노트 저장, 예전 드라이브 백업 가져오기)에만 쓰고, 팔지 않으며, 광고에 쓰지 않고, AI 모델 학습에 쓰지 않으며, 사람이 읽지 않아요(이용자 요청·보안·법적 의무가 있을 때 제외).</p>
 
 <h3>7. 자료 삭제</h3>
-<p>'백업' 화면에서 '모든 자료 지우기'를 누르거나 브라우저 기록(사이트 데이터)을 지우면 이 기기의 자료가 지워져요. 드라이브 백업은 4번 방법으로 지워요. 평가 서버의 횟수 해시는 이틀 뒤 자동으로 지워져요.</p>
+<p>서버 자료는 '백업' 화면의 '서버 자료 지우기'로 바로 지워져요. 이 기기의 자료는 '모든 자료 지우기'나 브라우저 기록(사이트 데이터) 삭제로 지워져요. 예전 드라이브 백업은 4번 방법으로 지워요. 평가 서버의 횟수 해시는 이틀 뒤 자동으로 지워져요. 직접 지울 수 없는 상황이면 아래 문의처로 연락하세요.</p>
 
 <h3>8. 이용 연령</h3>
 <p>만 14세 이상만 쓸 수 있어요. 만 14세 미만은 보호자 동의가 필요해서(한국 개인정보보호법) 지금은 쓸 수 없어요.</p>
 
 <h3>9. 변경과 문의</h3>
 <p>방침이 바뀌면 이 페이지를 고치고, 서비스에서 다음 방문 때 다시 동의를 받아요. 개인정보 문의: <a href="mailto:dlehgus080310@gmail.com">dlehgus080310@gmail.com</a></p>
+
+<h3 id="ko-10">10. 미성년자 보호, AI 사용 고지, 미국 이용자</h3>
+<ul>
+<li><b>AI 사용 고지:</b> 에세이 피드백과 활동 순서 추천은 사람이 아니라 AI(Anthropic의 Claude)가 만들어요. 결과 화면에도 그렇게 적어요. AI 결과는 입학 결정이나 합격 예측이 아니에요.</li>
+<li><b>미성년자 보호:</b> 이용자 대부분이 18세 미만이라 AI에 미성년자 안전 규칙(성적·폭력적 내용 금지, 학대·위험 신호가 보이면 믿을 만한 어른과 이야기하도록 안내)을 함께 보내요. 이 서비스는 Anthropic의 미성년자 대상 서비스 지침과 사용 정책을 따라요.</li>
+<li><b>하지 않는 것:</b> 개인정보를 팔지 않고, 맞춤 광고를 하지 않고, 광고·마케팅용 프로필을 만들지 않고, 데이터 중개업자에게 넘기지 않아요. 학생 자료를 AI 모델 학습에 쓰지 않아요.</li>
+<li><b>나이:</b> 만 14세 미만은 쓸 수 없어요(미국의 13세 미만 아동 포함). 만 14세 미만이 가입한 것을 알게 되면 그 자료를 지워요. 보호자는 아래 문의처로 삭제를 요청할 수 있어요.</li>
+<li><b>내 권리:</b> 내 자료를 보고(사이트 화면, '파일로 내보내기'), 고치고, 지울 수 있어요('서버 자료 지우기'). 직접 할 수 없으면 아래 문의처로 요청하세요. 10일 안에 답해요.</li>
+<li><b>문제 신고:</b> 다른 사람을 위험하게 하는 사용, 미성년자를 해치는 내용, 개인정보 침해를 발견하면 아래 문의처로 알려 주세요.</li>
+</ul>
 </section>
 
 <section id="en" lang="en">
 <h2>English</h2>
 
-<h3>1. Your data is stored only in your browser</h3>
-<p>Your scores, activities, essays and college list live only in this device's browser storage (localStorage). The operator's server never stores them. The operator does not hold your data and cannot restore it.</p>
+<h3>1. Where your data is stored</h3>
+<p>Your scores, activities, essays and college list are stored in this device's browser storage (localStorage). When you sign in with Google, the same data is also stored on the operator's server (section 4) so you can continue on another device. Without signing in it stays only in your browser, and the operator does not hold it and cannot restore it.</p>
 
 <h3>2. When data leaves your browser: AI feedback</h3>
 <p>Only when you press 'AI feedback' or 'AI order' and agree each time, the content you send (the essay, prompt and college name, or your activity and honors list with your major) goes through the feedback server (Cloudflare Workers) to the Anthropic API (Anthropic makes Claude). The server does not store or log it; it only returns the result. Anthropic handles it under the <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic privacy policy</a>. Remove personal details such as your name, contact details or school before sending.</p>
@@ -98,38 +110,50 @@ code { background:var(--bg-2); padding:1px 5px; border-radius:4px; font-size:.9e
 <li>The sign-in token stays only in the open page's memory and is gone when you reload.</li>
 </ul>
 
-<h3 id="en-4">4. Google Drive sync (optional)</h3>
-<p>When you sign in with Google, your data loads from your own Google Drive and is saved back on every change, so the same data appears on any device where you sign in. Your data is never stored on the operator's server. The only permission requested is <code>https://www.googleapis.com/auth/drive.appdata</code> (counselor sharing, section 5, additionally asks for <code>drive.file</code> only when used).</p>
+<h3 id="en-4">4. Server storage (when signed in with Google)</h3>
+<p>When you sign in with Google, your notebook is stored on the operator's server and saved again whenever you edit (batched about 15 seconds after your last change), so the same data appears on any device where you sign in.</p>
 <ul>
-<li><b>Access:</b> only the hidden app-only folder in your Drive (appDataFolder). The site cannot see, read or change any other file in your Drive.</li>
-<li><b>What it does:</b> keeps one backup file, <code>college-app-backup.json</code>, in that folder and reads it when you sign in. If this device is empty, it loads the Drive data; if Drive is empty, it uploads this device's data. If both have data and they differ, nothing is overwritten silently: you see the last-saved time and item counts for each and choose. While connected, auto-sync is on and saves to the same file on every change (batched about 4 seconds). If a different Google account signs in, the data is not mixed: you choose whether to switch to that account's data or keep it separate. You can also use 'Load from Drive' and 'Save to Drive' by hand.</li>
-<li><b>Sharing:</b> the backup goes straight from your browser to Google. It never passes through the operator's server, and the operator cannot see it. Drive data is never sent automatically to Anthropic or anywhere else. Loaded data stays only in your browser (section 1); only text you choose to send with 'AI feedback' and agree to is shared (section 2).</li>
-<li><b>What stays in the browser:</b> the sign-in token and the Drive access token are kept only in page memory (valid about one hour) and are not saved. The browser stores only a 'was signed in' flag, whether auto-sync is on, the time of the last sync, and the Google account number (sub, not your email) this device's data was last synced with. To make sure Drive belongs to the account you signed in with, the page compares the two email addresses in memory; neither is saved. Next time you open the site, Google's automatic sign-in reconnects you; if the browser blocks the Google window, press 'Connect Drive' once.</li>
-<li><b>Deletion and disconnect:</b> 'Sign out' at the top clears the tokens, stops sync and, for shared computers, offers to remove your data from this device (the Drive backup stays). Press 'Disconnect Google' on the Backup screen to revoke access. To delete the Drive backup, open Google Drive → Settings → Manage apps and choose 'Delete hidden app data' for this app. You can also revoke access at any time on your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account permissions page</a>.</li>
+<li><b>What is stored:</b> your whole notebook (profile, grades, test scores, activities, honors, college list, essays, AI results, language and role settings), your Google account identifier (<code>sub</code>), the save time, a revision number (to detect conflicts), and a daily save count. Your email and name are not stored with the notebook.</li>
+<li><b>Who can see it:</b> the server returns your notebook only to you, after checking your Google sign-in token. A counselor sees only the shared copy in section 5. The operator does not look at your data except to run the service or to handle your request to restore or delete it. Server request logs are turned off.</li>
+<li><b>Where:</b> a D1 database run by Cloudflare, Inc. (USA). See 'Transfer abroad' below.</li>
+<li><b>Conflicts:</b> if another device saved first, nothing is overwritten; you see the last-saved time and item counts for each and choose. If a different Google account signs in, the data is not mixed.</li>
+<li><b>What stays in the browser:</b> the sign-in token is kept only in page memory (valid about one hour) and is not saved. The browser stores only a 'was signed in' flag and the Google account number (sub) this device's data was last synced with, with that save time and revision.</li>
+<li><b>Retention and deletion:</b> kept until you delete it with 'Delete server data' (this is how you close your account). Press 'Delete server data' on the Backup screen to delete your notebook, counselor copies and class memberships from the server at once. Signing out or erasing this device does not delete the server copy.</li>
+<li><b>Old Google Drive backups:</b> older versions backed up to a hidden app-only folder in your Drive. Only when you press 'Import from Drive', the site uses <code>https://www.googleapis.com/auth/drive.appdata</code> to read that file once and then gives the permission back. It never writes to Drive. To delete the Drive backup, open Google Drive → Settings → Manage apps and choose 'Delete hidden app data'.</li>
 </ul>
+<p><b>Transfer abroad:</b> to provide server storage, the data above is entrusted to Cloudflare, Inc. (USA; see the <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare privacy policy</a>). When: over the network each time you save while signed in. Where: Cloudflare data centers (we request the Asia-Pacific region, but Cloudflare decides the exact country). How long: as above. If you do not want this transfer, use the site without signing in and keep your data only in this browser (AI features and counselor sharing are then unavailable).</p>
 
 <h3>5. Counselor sharing (optional)</h3>
 <p>A counselor (anyone signed in with Google) can create a class on the 'Counselor' tab and gets a 6-character code. When a student enters the code or accepts an email invite, sharing starts only after the student agrees on a consent screen that shows what is shared and with whom.</p>
 <ul>
 <li><b>What is shared:</b> the school list (school, round, deadline, status), the progress checklist, essays (title, college, prompt, full text, done flag, word count), and the AI total and per-criterion scores. Grades, test scores, activities, honors and AI feedback text are not shared.</li>
-<li><b>Where it lives:</b> a copy is saved as one file per class in the <b>student's own Google Drive</b> and shared read-only with that counselor's email only. It updates whenever the student edits (on Drive sync). The counselor's browser reads the file directly from Google; it never passes through the operator's server.</li>
-<li><b>Extra permission:</b> only when this feature is used, the site asks for <code>https://www.googleapis.com/auth/drive.file</code>. It covers only files this app created and files the user picks; it cannot see any other file in Drive. The first time, the counselor picks the shared student files in Google's file picker to allow reading them.</li>
-<li><b>What the operator's server stores:</b> the class code and name, the counselor's Google account number (sub) and email, each student's Google account number and email, the shared file id, invited emails, and join time. No student data or essays. To limit wrong-code guesses it keeps a hash of the account number for two days.</li>
-<li><b>Leaving:</b> students can press 'Leave' at any time. This deletes the shared file, so the counselor's access ends at once, and removes the membership record. Deleting the file in Drive also ends sharing.</li>
+<li><b>Where it lives:</b> one copy per class is stored on the operator's server (the same place as section 4), and only the counselor who created that class can read it. It updates whenever the student saves to the server. When the server receives a copy, it keeps only the items above and drops everything else.</li>
+<li><b>What the operator's server stores:</b> the shared copy above, the class code and name, the counselor's Google account number (sub) and email, each student's Google account number and email, invited emails, and join time. Counselors never see a student's account number. To limit wrong-code guesses it keeps a hash of the account number for two days.</li>
+<li><b>Leaving:</b> students can press 'Leave' at any time. The server deletes the shared copy first, so the counselor's access ends at once, and then removes the membership record.</li>
 <li><b>Counselor duties:</b> counselors may use student data only to advise that student and must not pass it on.</li>
 </ul>
 
 <h3>6. Google API Services User Data Policy (Limited Use)</h3>
-<p>College App Manager's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements. Google user data is used only for the features above (verifying sign-in and counting uses, backing up to your own Drive). It is not sold, not used for advertising, not used to train AI models, and not read by humans (except with your request, for security, or as required by law).</p>
+<p>College App Manager's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements. Google user data is used only for the features above (verifying sign-in, counting uses, storing your notebook, importing an old Drive backup). It is not sold, not used for advertising, not used to train AI models, and not read by humans (except with your request, for security, or as required by law).</p>
 
 <h3>7. Deleting your data</h3>
-<p>Use 'Delete all data' on the Backup screen or clear your browser's site data to erase data on this device. Delete the Drive backup as described in section 4. Usage-count hashes on the server are deleted automatically after two days.</p>
+<p>Press 'Delete server data' on the Backup screen to delete server data at once. Use 'Delete all data' or clear your browser's site data to erase data on this device. Delete an old Drive backup as described in section 4. Usage-count hashes on the server are deleted automatically after two days. If you cannot delete something yourself, contact us below.</p>
 
 <h3>8. Age</h3>
 <p>For ages 14 and up. Under Korean privacy law, users under 14 need a parent's consent, so they cannot use the site for now.</p>
 
 <h3>9. Changes and contact</h3>
 <p>If this policy changes, we update this page and ask you to agree again on your next visit. Privacy contact: <a href="mailto:dlehgus080310@gmail.com">dlehgus080310@gmail.com</a></p>
+
+<h3 id="en-10">10. Minors, AI disclosure, and users in the United States</h3>
+<ul>
+<li><b>AI disclosure:</b> essay feedback and activity ordering are produced by AI (Anthropic's Claude), not by a person, and the result screens say so. AI results are not admission decisions or predictions.</li>
+<li><b>Protecting minors:</b> most users are under 18, so every AI request carries child-safety rules (no sexual or graphic content; if the text shows signs of abuse or danger, a gentle suggestion to talk to a trusted adult). The service follows Anthropic's guidelines for organizations serving minors and its Usage Policy.</li>
+<li><b>What we never do:</b> we do not sell personal information, do not show targeted advertising, do not build advertising or marketing profiles, and do not pass data to data brokers. Student data is not used to train AI models.</li>
+<li><b>Age:</b> the service is not for anyone under 14, including children under 13 in the United States. If we learn that someone under 14 has signed up, we delete their data. A parent or guardian can ask us to delete it using the contact below.</li>
+<li><b>Your rights:</b> you can see your data (on screen and with 'Export file'), correct it, and delete it ('Delete server data'). If you cannot do it yourself, contact us below; we reply within 10 days. Residents of U.S. states with privacy laws can use the same contact to exercise their rights.</li>
+<li><b>Reporting a problem:</b> tell us at the contact below about any use that puts someone at risk, content that harms a minor, or a privacy problem.</li>
+</ul>
 </section>
 </main>
 </body>
