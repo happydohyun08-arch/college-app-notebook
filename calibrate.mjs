@@ -8,8 +8,13 @@
 const WORKER = "https://college-essay-eval.personalcollegemanager.workers.dev";
 // Worker는 Google 로그인한 사람만 받는다. 사이트에서 AI를 한 번 쓴 뒤 개발자 도구 Network 탭의 Worker 요청에서
 // Authorization 헤더의 토큰을 복사해 GOOGLE_ID_TOKEN=... node calibrate.mjs 로 실행 (토큰은 1시간 유효).
-const TOKEN = process.env.GOOGLE_ID_TOKEN;
+// 'Bearer '까지 같이 복사했으면 떼어 낸다. 예시 글자(여기에토큰 등)를 그대로 넣었으면 알려 주고 멈춘다.
+const TOKEN = String(process.env.GOOGLE_ID_TOKEN ?? "").trim().replace(/^Bearer\s+/i, "");
 if (!TOKEN) { console.log("GOOGLE_ID_TOKEN 환경 변수가 필요합니다 (calibrate.mjs 위쪽 주석 참고)."); process.exit(1); }
+if (!/^eyJ[\w-]+\.[\w-]+\.[\w-]+$/.test(TOKEN)) {
+  console.log("토큰 모양이 아니에요. '여기에토큰' 자리에 개발자 도구에서 복사한 eyJ...로 시작하는 긴 글자를 넣어 주세요 (작은따옴표 안에).");
+  process.exit(1);
+}
 const ORIGIN = "http://localhost:8000"; // wrangler.toml의 ALLOWED_ORIGIN과 같아야 한다
 
 const CASES = [
