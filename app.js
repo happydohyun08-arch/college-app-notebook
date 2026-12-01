@@ -84,6 +84,9 @@ function showTab(id) {
   for (const b of document.querySelectorAll("#tabs button")) b.toggleAttribute("data-role-off", !tabVisible(role, b.dataset.tab));
   $("#clStudent").toggleAttribute("data-role-off", role === "counselor"); // 클래스 참여는 학생만
   $("#roleNow").textContent = t(`role_now_${role}`);
+  $("#roleSwitch").textContent = t(role === "counselor" ? "role_to_student" : "role_to_counselor");
+  $("#modeBtn").textContent = t(role === "counselor" ? "mode_student" : "mode_counselor");
+  $("#modeBtn").title = t(role === "counselor" ? "role_to_student" : "role_to_counselor");
   for (const b of document.querySelectorAll("#tabs button")) b.setAttribute("aria-current", String(b.dataset.tab === id));
   for (const s of document.querySelectorAll("main > section")) s.hidden = s.id !== id;
   if (id === "schools") renderSchools();
@@ -158,19 +161,19 @@ async function autoSignin(sub) {
   await cloudConnect(sub);
   if (role === "student") loadMine();
 }
-// 한 Google 계정은 학생이나 카운슬러 중 하나로만 쓴다 (서버가 정한다). 다른 역할로 정해진 계정이면 알리고 로그인을 거절한다.
-async function bindAccount(want) {
-  let msg;
-  try {
-    const r = await dataCall({ op: "role", want });
-    if (!r.conflict) return r.role;
-    msg = t("role_conflict").replace("{r}", t(`role_name_${r.role}`)).replace("{w}", t(`role_name_${want}`));
-  } catch (err) { msg = `${t("role_check_fail")} (${err.message})`; }
-  dropSignin();
-  goHome();
-  if (await choose(msg, [], t("role_other_acct"), t("cancel"), t("role_conflict_h")) === 0) pickRole(want); // 다른 계정 고르기
-  return null;
+// 학생·카운슬러는 모드라서 계정에 묶지 않는다. 고른 모드로 그대로 연다.
+async function bindAccount(want) { return want; }
+// 학생 모드 ↔ 카운슬러 모드. 같은 계정, 자료는 지우지 않고 화면만 바꾼다.
+function switchMode() {
+  data.role = roleOf(data) === "counselor" ? "student" : "counselor";
+  save();
+  if (data.role === "student" && signedIn()) loadMine();
+  showTab(homeTab(data.role));
 }
+$("#roleSwitch").addEventListener("click", switchMode);
+$("#modeBtn").addEventListener("click", switchMode);
+// 카운슬러 전용 주소: ?mode=counselor (counselor.html이 여기로 보낸다)
+if (new URLSearchParams(location.search).get("mode") === "counselor" && roleOf(data) !== "counselor") { data.role = "counselor"; if (data.ageOk) save(); }
 // 로그인만 되돌린다 (이 기기 자료는 그대로). 자동 로그인도 끈다.
 function dropSignin() {
   idToken = null;

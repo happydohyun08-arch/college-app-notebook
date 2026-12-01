@@ -92,8 +92,8 @@ export async function dataOp(body, claims, env) {
     // 로그인 직후 사이트가 고른 역할로 부른다. 이미 다른 역할이면 conflict (사이트는 로그인을 거절한다).
     const want = String(body.want ?? "");
     if (!ROLES.includes(want)) return [400, { error: "want must be student or counselor", code: "bad_role" }];
-    const role = await bindRole(env, sub, want);
-    return [200, { role, conflict: role !== want }];
+    // 모드 전환 방식: 역할을 계정에 묶지 않는다. 예전 사이트 호환용으로 고른 역할을 그대로 돌려준다.
+    return [200, { role: want, conflict: false }];
   }
   if (op === "get") {
     const row = await env.DB.prepare("SELECT doc, rev, updated_at FROM notes WHERE sub = ?1").bind(sub).first();

@@ -14,14 +14,18 @@ export const RECOGNITION = ["School", "State/Regional", "National", "Internation
 
 export const STR = {
   ko: {
-    cl_wrong_role: "이 계정의 역할로는 할 수 없는 일이에요. 한 계정은 학생이나 카운슬러 중 하나로만 쓸 수 있어요.",
-    role_name_counselor: "카운슬러",
-    role_name_student: "학생",
+    mode_counselor: "카운슬러 모드",
+    mode_student: "학생 모드",
+    role_to_counselor: "카운슬러 모드로 바꾸기",
+    role_to_student: "학생 모드로 바꾸기",
+    
+    
+    
     role_check_fail: "계정 역할을 확인하지 못해서 로그인을 멈췄어요. 잠시 뒤 다시 해 주세요",
-    role_other_acct: "다른 계정으로 로그인",
-    role_conflict: "이 Google 계정은 이미 {r} 계정이에요. 한 계정은 학생이나 카운슬러 중 하나로만 쓸 수 있어요. {w}로 쓰려면 다른 Google 계정으로 로그인하세요.",
-    role_conflict_h: "이 계정은 다른 역할로 쓰이고 있어요",
-    role_fixed: "한 Google 계정은 학생이나 카운슬러 중 하나로만 쓸 수 있어요. 다른 역할로 쓰려면 다른 Google 계정으로 로그인하세요.",
+    
+    
+    
+    
     land_try: "로그인 없이 써 보기",
     cl_no_share: "이 학생은 아직 공유 사본이 없어요. 학생이 새 버전에서 로그인하고 한 번 저장하면 보여요.",
     cloud_pending: "저장 대기",
@@ -192,14 +196,18 @@ export const STR = {
     footer: "College App Manager · 입시 결과를 보장하지 않는 참고용 도구예요.", lang_btn: "English",
   },
   en: {
-    cl_wrong_role: "This account's role can't do that. One account can be either a student or a counselor, not both.",
-    role_name_counselor: "counselor",
-    role_name_student: "student",
+    mode_counselor: "Counselor mode",
+    mode_student: "Student mode",
+    role_to_counselor: "Switch to counselor mode",
+    role_to_student: "Switch to student mode",
+    
+    
+    
     role_check_fail: "Could not check this account's role, so sign-in stopped. Please try again shortly",
-    role_other_acct: "Use another account",
-    role_conflict: "This Google account is already a {r} account. One account can be either a student or a counselor, not both. To use it as a {w}, sign in with a different Google account.",
-    role_conflict_h: "This account already has a different role",
-    role_fixed: "One Google account can be either a student or a counselor, not both. To use the other role, sign in with a different Google account.",
+    
+    
+    
+    
     land_try: "Try without signing in",
     cl_no_share: "No shared copy yet. It appears once the student signs in with the new version and saves.",
     cloud_pending: "Saving soon",

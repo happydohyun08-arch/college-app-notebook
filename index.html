@@ -30,6 +30,8 @@ nav::-webkit-scrollbar { display:none; }
 nav button { flex:none; border:0; background:none; color:var(--fg); opacity:.8; padding:16px 0; font:inherit; font-size:12px; letter-spacing:-0.01em; cursor:pointer; }
 nav button:hover { opacity:1; color:var(--link); }
 nav button[aria-current="true"] { opacity:1; color:var(--faint); cursor:default; }
+#modeBtn { order:3; border:1px solid var(--line); background:none; color:var(--fg); border-radius:980px; padding:4px 11px; font:inherit; font-size:12px; cursor:pointer; }
+body.out #modeBtn { display:none; }
 #langBtn { order:3; border:0; background:var(--accent); color:var(--accent-ink); border-radius:980px; padding:4px 11px; font:inherit; font-size:12px; cursor:pointer; }
 .ribbon { background:var(--bg-2); text-align:center; font-size:14px; color:var(--fg); padding:12px 22px; }
 
@@ -270,7 +272,7 @@ dialog { border:1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
   <button class="btn ghost" id="headStartCo" data-signup data-role="counselor" data-t="head_counselor"></button>
   <div id="headLogin"></div>
   <button id="themeBtn" type="button"></button>
-  <button id="langBtn" data-t="lang_btn"></button>
+  <button id="modeBtn" class="mode-btn"></button><button id="langBtn" data-t="lang_btn"></button>
  </div>
  <div class="ribbon" data-t="tagline_long"></div>
 </header>
@@ -438,7 +440,7 @@ dialog { border:1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
     <div class="card">
       <h3 data-t="role_h"></h3>
       <p id="roleNow"></p>
-      <p class="muted" data-t="role_fixed"></p>
+      <button class="btn ghost" id="roleSwitch"></button>
     </div>
     <div class="card">
       <p data-t="backup_p"></p>

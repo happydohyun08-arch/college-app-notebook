@@ -369,12 +369,9 @@ async function classOp(body, claims, env) {
   if (!me.email) return [403, { error: "verified Google email required", code: "email_required" }];
   const op = String(body.op ?? "");
   const code = normCode(body.code);
-  // 한 계정은 한 역할만: 카운슬러 일은 카운슬러 계정만, 학생 일은 학생 계정만. 목록 보기(mine·invites)는 역할을 정하지 않는다.
   const need = COUNSELOR_OPS.includes(op) ? "counselor" : STUDENT_OPS.includes(op) ? "student" : null;
-  if (need) {
-    const role = LIST_OPS.includes(op) ? await accountRole(env, me.sub) : await bindRole(env, me.sub, need);
-    if (role && role !== need) return [403, { error: `this account is a ${role} account`, code: "wrong_role", role }];
-  }
+  // 학생·카운슬러는 계정이 아니라 모드다: 한 계정이 둘 다 쓸 수 있다. (need는 문서용으로만 남긴다)
+  void need;
   const list = async (prefix) => (await kv.list({ prefix })).keys; // ponytail: 1000개까지 (한 페이지). 넘으면 cursor로.
   const day = new Date().toISOString().slice(0, 10);
   const failKey = `cf:${day}:${await sha(day + me.sub)}`;
