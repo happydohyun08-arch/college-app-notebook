@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>관리자 통계 · College App Manager</title>
+<style>
+:root{--bg:#fff;--bg2:#f5f5f7;--fg:#1d1d1f;--muted:#6e6e73;--line:#e8e8ed;--accent:#0071e3}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--bg2:#1c1c1e;--fg:#f5f5f7;--muted:#a1a1a6;--line:#2c2c2e;--accent:#2997ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",sans-serif}
+main{max-width:960px;margin:auto;padding:24px 20px 60px}h1{font-size:28px;letter-spacing:-.03em;margin:8px 0 4px}h2{font-size:17px;margin:32px 0 12px}
+.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{background:var(--bg2);border-radius:16px;padding:16px 18px}.card b{display:block;font-size:28px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.card span{color:var(--muted);font-size:13px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:140px;padding:8px 0;border-bottom:1px solid var(--line)}.bars div{flex:1;background:var(--accent);border-radius:3px 3px 0 0;min-height:2px;opacity:.85}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:4px}
+button{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:980px;padding:8px 16px;cursor:pointer}
+#msg{margin:16px 0}#msg.err{color:#c9341f}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><div><a href="./">← 사이트로</a><h1>관리자 통계</h1><p class="muted">열람 전용 · 집계 숫자만 보여 줘요. 개인별 노트·에세이·이메일은 서버에서 내보내지 않아요.</p></div>
+<div><div id="signin"></div><button id="reload" hidden>새로 고침</button></div></div>
+<p id="msg" class="muted">관리자 Google 계정으로 로그인해 주세요.</p>
+<section id="out" hidden>
+  <h2>이용자</h2>
+  <div class="grid">
+    <div class="card"><b id="u_total">–</b><span>서버 저장 이용자 (Google 로그인)</span></div>
+    <div class="card"><b id="u_1">–</b><span>최근 24시간 활동</span></div>
+    <div class="card"><b id="u_7">–</b><span>최근 7일 활동</span></div>
+    <div class="card"><b id="u_30">–</b><span>최근 30일 활동</span></div>
+    <div class="card"><b id="m_student">–</b><span>학생 모드</span></div>
+    <div class="card"><b id="m_counselor">–</b><span>카운슬러 모드</span></div>
+  </div>
+  <h2>최근 30일 · 날짜별 마지막 활동 이용자 수</h2>
+  <div class="bars" id="bars"></div><div class="axis"><span id="ax0"></span><span id="ax1"></span></div>
+  <p class="muted">각 이용자를 마지막으로 저장한 날짜에 한 번만 셉니다. 로그인하지 않고 브라우저에만 저장하는 이용자는 서버에 기록이 없어 포함되지 않아요.</p>
+  <h2>사용량</h2>
+  <div class="grid">
+    <div class="card"><b id="ai_today">–</b><span>오늘 AI 요청 <span id="ai_cap"></span></span></div>
+    <div class="card"><b id="ai_yday">–</b><span>어제 AI 요청</span></div>
+    <div class="card"><b id="c_essays">–</b><span>저장된 에세이 (합계)</span></div>
+    <div class="card"><b id="c_apps">–</b><span>지원 목록 학교 (합계)</span></div>
+    <div class="card"><b id="c_acts">–</b><span>활동 (합계)</span></div>
+  </div>
+  <h2>카운슬러 클래스</h2>
+  <div class="grid">
+    <div class="card"><b id="k_classes">–</b><span>클래스</span></div>
+    <div class="card"><b id="k_members">–</b><span>참여 학생 (연결 수)</span></div>
+    <div class="card"><b id="k_invites">–</b><span>대기 중 초대</span></div>
+    <div class="card"><b id="k_shares">–</b><span>공유 사본</span></div>
+  </div>
+  <p class="muted" id="gen"></p>
+</section>
+</main>
+<script>
+const WORKER_URL = "https://college-essay-eval.personalcollegemanager.workers.dev";
+const GOOGLE_CLIENT_ID = "401240295166-diputek84ej3rfmap47n040jfmvoc6gn.apps.googleusercontent.com";
+const $ = (id) => document.getElementById(id);
+let token = null; // 메모리에만 (저장하지 않음)
+const fmt = (n) => Number(n ?? 0).toLocaleString("ko-KR");
+const set = (id, v) => { $(id).textContent = fmt(v); };
+function say(text, err = false) { $("msg").textContent = text; $("msg").className = err ? "err" : "muted"; }
+
+async function load() {
+  say("불러오는 중…");
+  let res, out;
+  try {
+    res = await fetch(WORKER_URL, { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${token}` }, body: JSON.stringify({ kind: "admin", op: "stats" }) });
+    out = await res.json().catch(() => ({}));
+  } catch { return say("서버에 연결하지 못했어요. 잠시 뒤 다시 해 주세요.", true); }
+  if (res.status === 401) return say("로그인이 만료됐어요. 다시 로그인해 주세요.", true);
+  if (out.code === "not_admin") return say("이 계정은 관리자가 아니에요.", true);
+  if (!res.ok) return say(out.error || `오류 (${res.status})`, true);
+  render(out);
+  say("");
+  $("reload").hidden = false;
+}
+
+function render(s) {
+  set("u_total", s.users.total); set("u_1", s.users.active1d); set("u_7", s.users.active7d); set("u_30", s.users.active30d);
+  set("m_student", s.users.modes.student); set("m_counselor", s.users.modes.counselor);
+  set("ai_today", s.ai.today); set("ai_yday", s.ai.yesterday); $("ai_cap").textContent = s.ai.dailyCap ? `(하루 한도 ${fmt(s.ai.dailyCap)})` : "";
+  set("c_essays", s.content.essays); set("c_apps", s.content.apps); set("c_acts", s.content.activities);
+  set("k_classes", s.classes.classes); set("k_members", s.classes.members); set("k_invites", s.classes.pendingInvites); set("k_shares", s.classes.sharedCopies);
+  // 최근 30일 막대 (빈 날은 0)
+  const by = new Map(s.lastActiveByDay.map((x) => [x.day, x.n]));
+  const end = new Date(s.generatedAt), days = [];
+  for (let i = 29; i >= 0; i--) days.push(new Date(end - i * 864e5).toISOString().slice(0, 10));
+  const max = Math.max(1, ...days.map((d) => by.get(d) ?? 0));
+  $("bars").replaceChildren(...days.map((d) => { const b = document.createElement("div"); const n = by.get(d) ?? 0; b.style.height = `${(n / max) * 100}%`; b.title = `${d}: ${n}명`; return b; }));
+  $("ax0").textContent = days[0]; $("ax1").textContent = days.at(-1);
+  $("gen").textContent = `집계 시각 ${new Date(s.generatedAt).toLocaleString("ko-KR")}`;
+  $("out").hidden = false;
+}
+
+$("reload").onclick = load;
+const gsi = document.createElement("script");
+gsi.src = "https://accounts.google.com/gsi/client";
+gsi.onload = () => {
+  google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: (r) => { token = r.credential; $("signin").hidden = true; load(); } });
+  google.accounts.id.renderButton($("signin"), { theme: "outline", text: "signin_with", locale: "ko" });
+};
+gsi.onerror = () => say("Google 로그인 스크립트를 불러오지 못했어요.", true);
+document.head.append(gsi);
+</script>
+</body>
+</html>

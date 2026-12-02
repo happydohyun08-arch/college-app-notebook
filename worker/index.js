@@ -5,12 +5,14 @@
 // - AI 요청 내용은 저장하거나 로그로 남기지 않는다. Claude에 넘기고 결과만 돌려준다.
 //   kind "class": 카운슬러 클래스 멤버십 (KV) + 카운슬러가 학생 공유 사본 읽기 (D1, 클래스 주인만)
 //   kind "data": 학생 노트 저장·불러오기·삭제 (D1, 본인 것만). store.js
+//   kind "admin": 운영자 통계 (집계 숫자만, ADMIN_EMAILS만). admin.js
 // - 서버 로그는 꺼져 있다 (wrangler.toml observability). 학생 글은 오류 응답에도 넣지 않는다.
 // - Google 로그인한 사람만 쓴다. 하루 횟수 제한: 계정별 + IP별(공유 와이파이 남용 방지) + 전체 (두 기능 합산).
 //   진짜 비용 상한은 Anthropic 콘솔의 월 지출 한도다.
 // 방식은 indie-guild/scripts/evaluate.mjs에서 가져왔다 (주입 방어, JSON 검증).
 import RUBRIC from "./rubric.md";
 import { dataOp, writeShares, readShares, deleteShare, bindRole, accountRole } from "./store.js";
+import { adminOp } from "./admin.js";
 
 export const MODEL = "claude-sonnet-5-5"; // 모델 바꾸기: 이 한 줄
 const MAX_TOKENS = 16000; // 응답 상한(생각 토큰 포함) = 1회 출력 비용 상한 약 $0.16. ko·en 두 벌 + line_notes 5개로 보이는 출력만 약 5,500토큰이라 8000에서 올렸다.
@@ -506,7 +508,7 @@ export default {
     if (!body) return fail(400, "요청 형식이 잘못되었습니다.", "Malformed request.");
 
     // 카운슬러 클래스와 노트 저장: 모든 요청에 Google 로그인 필요. AI 횟수와 따로 센다.
-    if (body.kind === "class" || body.kind === "data") {
+    if (body.kind === "class" || body.kind === "data" || body.kind === "admin") {
       let claims;
       try {
         claims = await verifyGoogleClaims((req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, ""), env.GOOGLE_CLIENT_ID);
@@ -515,7 +517,8 @@ export default {
       }
       if (!claims) return fail(401, "Google 로그인이 필요해요.", "Please sign in with Google.", { code: "login_required" });
       try {
-        const [status, out] = await (body.kind === "class" ? classOp : dataOp)(body, claims, env);
+        const [status, out] = body.kind === "admin" ? await adminOp(body, claims, env, { cap: GLOBAL_DAILY })
+          : await (body.kind === "class" ? classOp : dataOp)(body, claims, env);
         return json(out, status, cors);
       } catch {
         // 학생 글은 응답·로그에 넣지 않는다. 종류만 알린다.

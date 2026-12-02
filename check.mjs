@@ -1234,3 +1234,41 @@ for (const id of ["ko-4", "en-4"]) assert.ok(fs.readFileSync(new URL("./privacy.
   assert.ok(page.includes("./calibrate-cases.js") && !/localStorage/.test(page), "page reuses the cases and never stores the token");
   console.log("calibration cases check passed");
 }
+
+// 관리자 통계: 확인된 이메일이 ADMIN_EMAILS에 있어야 하고, 개인별 자료를 돌려주지 않는다.
+{
+  const { isAdmin, adminOp } = await import("./worker/admin.js");
+  const env0 = { ADMIN_EMAILS: " Boss@Example.com , other@x.org" };
+  assert.ok(isAdmin({ email: "boss@example.com", email_verified: true }, env0));
+  assert.ok(!isAdmin({ email: "boss@example.com", email_verified: false }, env0), "unverified email is not admin");
+  assert.ok(!isAdmin({ email: "kid@example.com", email_verified: true }, env0));
+  assert.ok(!isAdmin({ email: "boss@example.com", email_verified: true }, {}), "empty list means nobody");
+  const stmt = (first, all) => ({ bind: () => stmt(first, all), first: async () => first, all: async () => ({ results: all ?? [] }) });
+  const answers = [
+    [{ total: 5, d1: 1, d7: 3, d30: 5, essays: 9, apps: 12, activities: 20 }],
+    [null, [{ d: "2026-12-01", n: 2 }]],
+    [null, [{ role: "student", n: 4 }, { role: "counselor", n: 1 }]],
+    [null, []],
+    [{ classes: 1, n: 3 }],
+  ];
+  let q = 0;
+  const kvKeys = { "c:": 1, "m:": 3, "i:": 2 };
+  const env = { ...env0,
+    DB: { prepare: () => { const [f, a] = answers[q++]; return stmt(f, a); } },
+    LIMITS: { list: async ({ prefix }) => ({ keys: Array.from({ length: kvKeys[prefix] ?? 0 }, (_, i) => ({ name: `${prefix}${i}` })), list_complete: true }),
+      get: async (k) => (k.startsWith("all:") ? "7" : null) } };
+  const boss = { email: "boss@example.com", email_verified: true, sub: "1" };
+  assert.equal((await adminOp({}, { ...boss, email: "kid@example.com" }, env))[0], 403);
+  assert.equal((await adminOp({ op: "delete" }, boss, env))[0], 400, "no write ops");
+  const [st, out] = await adminOp({ op: "stats" }, boss, env, { now: Date.parse("2026-12-02T00:00:00Z"), cap: 300 });
+  assert.equal(st, 200);
+  assert.equal(out.users.total, 5);
+  assert.deepEqual(out.users.modes, { student: 4, counselor: 1 });
+  assert.deepEqual(out.classes, { classes: 1, members: 3, pendingInvites: 2, sharedCopies: 3 });
+  assert.deepEqual(out.ai, { today: 7, yesterday: 7, dailyCap: 300 });
+  assert.deepEqual(out.lastActiveByDay, [{ day: "2026-12-01", n: 2 }]);
+  assert.ok(!/sub|email|doc|essay"|snapshot/i.test(JSON.stringify(out).replace(/"essays"/g, "")), "no personal fields in stats");
+  const page = fs.readFileSync(new URL("./admin.html", import.meta.url), "utf8");
+  assert.ok(/noindex/.test(page) && !/localStorage|sessionStorage/.test(page), "admin page is not indexed and keeps the token in memory");
+  console.log("admin stats check passed");
+}
