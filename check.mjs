@@ -1101,7 +1101,7 @@ console.log("school field filter check passed");
   assert.equal(loadData(JSON.stringify({ role: "admin" })).role, "student", "unknown role -> student");
   assert.equal(loadData(JSON.stringify({ role: "counselor" })).role, "counselor");
   assert.equal(roleOf(undefined), "student");
-  const tabs = ["about", "profile", "activities", "schools", "apps", "essays", "class", "backup"];
+  const tabs = ["about", "profile", "activities", "schools", "recommend", "apps", "essays", "class", "backup"];
   assert.deepEqual(tabs.filter((x) => tabVisible("student", x)), tabs, "students see every tab");
   assert.deepEqual(tabs.filter((x) => tabVisible("counselor", x)), ["about", "class", "backup"], "counselors see no student tabs");
   assert.deepEqual(ROLES.map(homeTab), ["profile", "class"]);
@@ -1233,4 +1233,57 @@ for (const id of ["ko-4", "en-4"]) assert.ok(fs.readFileSync(new URL("./privacy.
   const page = fs.readFileSync(new URL("./calibrate.html", import.meta.url), "utf8");
   assert.ok(page.includes("./calibrate-cases.js") && !/localStorage/.test(page), "page reuses the cases and never stores the token");
   console.log("calibration cases check passed");
+}
+
+// 대학 추천 탭: 설문 응답 모양, 전공·지역 판정, 추천 구성, recommend.json 범위
+{
+  const { QUESTIONS, MAJORS, MAJOR_KEYS, REGIONS, cleanPrefs, majorsOfCip, regionOf, sizeOf, prefScore, recommend } = await import("./recommend.js");
+  const { addEstimates } = await import("./logic.js");
+  for (const l of ["ko", "en"]) {
+    for (const q of QUESTIONS) {
+      assert.ok(STR[l][`rq_${q.id}`], `${l} rq_${q.id}`);
+      for (const v of q.options) assert.ok(STR[l][`ro_${q.id}_${v || "any"}`], `${l} ro_${q.id}_${v || "any"}`);
+    }
+    for (const r of [...REGIONS, "other"]) assert.ok(STR[l][`ro_regions_${r}`]);
+  }
+  assert.deepEqual(cleanPrefs({ majors: ["cs", "nope", "bio", "econ", "math"], size: "huge", aid: "need" }).majors, ["cs", "bio", "econ"], "max 3 known majors");
+  assert.equal(cleanPrefs({ size: "huge" }).size, "", "unknown answer means no preference");
+  assert.equal(cleanPrefs(null).mix, "balanced");
+  assert.deepEqual(loadData(JSON.stringify({ prefs: { regions: ["west", "mars"] } })).prefs.regions, ["west"], "backup files go through cleanPrefs");
+  assert.deepEqual(majorsOfCip("14.1901"), ["eng_mech", "eng_other"]);
+  assert.deepEqual(majorsOfCip("51.3801"), ["nursing", "health"]);
+  assert.deepEqual(majorsOfCip("11.0701"), ["cs"]);
+  assert.equal(regionOf("MA"), "northeast"); assert.equal(regionOf("TX"), "south"); assert.equal(regionOf("PR"), "other");
+  assert.equal(sizeOf(4999), "small"); assert.equal(sizeOf(15000), "medium"); assert.equal(sizeOf(15001), "large");
+  const p = cleanPrefs({ majors: ["cs"], aid: "need", budget: "60000" });
+  const sc = { id: "1", state: "MA", kind: "research", control: "private", admit_rate: 0.3, aid: { intl_aid: false } };
+  assert.equal(prefScore(p, sc, { m: { bio: 5 }, b: 100 }), null, "no CS program, not suggested");
+  assert.equal(prefScore(p, sc, undefined), null, "no program data, not suggested when a major is chosen");
+  const s1 = prefScore(p, sc, { m: { cs: 10 }, b: 100, tf: 50000, rb: 20000 });
+  assert.ok(s1.warn.some((w) => w.k === "rw_no_intl_aid") && s1.warn.some((w) => w.k === "rw_over_budget"));
+  const s2 = prefScore(p, { ...sc, aid: { intl_aid: true } }, { m: { cs: 10 }, b: 100, tf: 50000, rb: 20000 });
+  assert.ok(s2.score > s1.score && s2.warn.some((w) => w.k === "rw_over_budget_aid"), "aid offsets the sticker price");
+  const extra = JSON.parse(fs.readFileSync(new URL("./recommend.json", import.meta.url), "utf8"));
+  assert.deepEqual(extra.meta.majors, MAJOR_KEYS, "recommend.json built with the current major list");
+  for (const k of ["m", "b", "set", "ug", "tf", "rb"]) assert.ok(extra.meta.sources[k], `source for ${k}`);
+  const vals = Object.values(extra.s);
+  assert.equal(vals.length, schools.length, "one row per school");
+  assert.ok(vals.filter((o) => o.m).length > 2000 && vals.filter((o) => o.ug != null).length > 2000, "majors and size for most schools");
+  for (const o of vals) for (const k of Object.keys(o.m ?? {})) assert.ok(MAJORS[k], `known major ${k}`);
+  const all = addEstimates(JSON.parse(fs.readFileSync(new URL("./schools.json", import.meta.url), "utf8")));
+  const prefs = { majors: ["cs", "econ"], regions: ["northeast"], mix: "balanced" };
+  const r = recommend({ gpa: "3.7", sat: "1400" }, prefs, all, extra.s, classify);
+  assert.ok(r.hasSpec && r.pool > 100);
+  assert.deepEqual(Object.keys(r.picks), ["Reach", "Target", "Safety"]);
+  assert.ok(r.picks.Reach.length <= 4 && r.picks.Target.length <= 5 && r.picks.Safety.length <= 3);
+  for (const [label, list] of Object.entries(r.picks)) for (const it of list) {
+    assert.equal(it.label, label);
+    assert.ok(!it.sc.open_admission && it.sc.admit_rate < 1);
+    assert.ok(["cs", "econ"].some((k) => extra.s[it.sc.id].m[k] > 0), `${it.sc.name} offers a chosen major`);
+  }
+  const noSpec = recommend({}, prefs, all, extra.s, classify);
+  assert.deepEqual(Object.keys(noSpec.picks), ["Unknown"]);
+  assert.equal(noSpec.picks.Unknown.length, 12);
+  assert.ok(!tabVisible("counselor", "recommend") && tabVisible("student", "recommend"), "students only");
+  console.log(`recommend check passed (${r.pool} schools for the sample survey)`);
 }

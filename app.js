@@ -1,5 +1,6 @@
 import { buildSnapshot, parseSnapshot, localizeEval, localizeOrder, SCHOOL_FIELDS, matchesSchoolField, classify, addEstimates, dday, loadData, signedUp, syncPlan, TERMS_VERSION, roleOf, outSaveState, signinSteps, roleAfterSignin, tabVisible, homeTab, wordCheck, essayKind, ESSAY_KINDS, newApp, addAppOnce, STATUSES, CHECK_ITEMS, CHECK_STATES, appProgress, readyCount, findSchool, itemGroups, studentSummary, totalHours, MAX_ACTIVITIES, MAX_HONORS } from "./logic.js";
 import { STR, ACTIVITY_TYPES, GRADES, RECOGNITION } from "./i18n.js";
+import { QUESTIONS, cleanPrefs, recommend } from "./recommend.js";
 
 // Worker 주소. 바꾸면 worker/wrangler.toml의 ALLOWED_ORIGIN도 사이트 주소와 맞아야 한다.
 const WORKER_URL = "https://college-essay-eval.personalcollegemanager.workers.dev";
@@ -90,6 +91,7 @@ function showTab(id) {
   for (const b of document.querySelectorAll("#tabs button")) b.setAttribute("aria-current", String(b.dataset.tab === id));
   for (const s of document.querySelectorAll("main > section")) s.hidden = s.id !== id;
   if (id === "schools") renderSchools();
+  if (id === "recommend") renderRecommend();
   if (id === "apps") renderApps();
   if (id === "class") { gdScript(); renderClass(); }
   if (id === "backup") gdScript(); // 드라이브 가져오기 버튼을 누를 때 팝업이 막히지 않도록 미리 불러 둔다
@@ -576,6 +578,71 @@ async function renderSchools() {
     el("td", {}, el("span", { className: `tag ${r.label}`, textContent: t(r.label) }), el("div", { className: "muted", textContent: r.reasons.map(t).join(" · ") })),
     el("td", {}, sc.source ? el("a", { href: sc.source, target: "_blank", rel: "noopener", textContent: sc.year ?? t("source") }) : el("span", { className: "muted", textContent: t("no_data") })),
     el("td", {}, el("button", { className: "btn ghost mini", textContent: t("add_to_list"), onclick: () => addApp(sc.name, sc.id) })))));
+}
+
+// ---------- 대학 추천 (설문) ----------
+let recData = null; // recommend.json: 전공·규모·환경·학비 (IPEDS). 추천 탭을 열 때만 받는다.
+let recShown = false; // '추천 보기'를 누른 뒤에는 답을 바꾸면 결과도 바로 바뀐다
+const loadRec = () => (recData ? Promise.resolve(recData) : fetch("recommend.json").then((r) => r.json()).then((j) => (recData = j)));
+const optKey = (q, v) => `ro_${q}_${v || "any"}`;
+function renderRecForm() {
+  const prefs = (data.prefs = cleanPrefs(data.prefs));
+  $("#recForm").replaceChildren(...QUESTIONS.map((q) => {
+    const multi = q.type === "multi";
+    const box = el("div", { className: "chips" }, ...q.options.map((v) => el("label", {},
+      el("input", { type: multi ? "checkbox" : "radio", name: `rq-${q.id}`, value: v, checked: multi ? prefs[q.id].includes(v) : prefs[q.id] === v }),
+      t(optKey(q.id, v)))));
+    return el("fieldset", {}, el("legend", { textContent: t(`rq_${q.id}`) }), box);
+  }));
+}
+$("#recForm").addEventListener("change", (e) => {
+  const q = QUESTIONS.find((x) => `rq-${x.id}` === e.target.name);
+  if (!q) return;
+  if (q.type === "multi") {
+    const on = [...$("#recForm").querySelectorAll(`[name="rq-${q.id}"]:checked`)].map((i) => i.value);
+    if (on.length > q.max) { e.target.checked = false; alert(t("rec_max").replace("{n}", q.max)); return; }
+    data.prefs[q.id] = on;
+  } else data.prefs[q.id] = e.target.value;
+  save();
+  if (recShown) showRec();
+});
+$("#recGo").addEventListener("click", () => { recShown = true; showRec(); });
+function renderRecommend() {
+  renderRecForm();
+  if (recShown) showRec(); else $("#recOut").replaceChildren();
+}
+async function showRec() {
+  const out = $("#recOut");
+  try {
+    await Promise.all([schools ? null : loadSchools(), loadRec()]);
+  } catch {
+    out.replaceChildren(el("p", { className: "muted", textContent: t("load_fail") }));
+    return;
+  }
+  const res = recommend(data.profile, data.prefs, schools, recData.s, classify);
+  const usd = (v) => `$${Math.round(v).toLocaleString("en-US")}`;
+  const say = (r) => {
+    const q = { rr_region: "regions", rr_size: "size", rr_type: "type", rr_setting: "setting", rr_control: "control" }[r.k];
+    const v = r.k === "rr_major" ? r.majors.map((m) => t(`ro_majors_${m}`)).join(" · ") : q ? t(optKey(q, r.v)) : typeof r.v === "number" ? usd(r.v) : "";
+    return t(r.k).replace("{v}", v);
+  };
+  const spec = ["gpa", "sat", "act"].filter((k) => Number(data.profile[k]) > 0).map((k) => `${k.toUpperCase()} ${data.profile[k]}`).join(" · ");
+  const head = res.hasSpec ? el("p", { className: "muted", textContent: t("rec_spec_on").replace("{spec}", spec) })
+    : el("p", { className: "muted" }, t("rec_need_spec"), " ", el("button", { className: "btn ghost mini", textContent: t("rec_go_profile"), onclick: () => showTab("profile") }));
+  if (!res.pool) { out.replaceChildren(head, el("p", { textContent: t("rec_none") })); return; }
+  const pct = (v) => `${Math.round(v * 1000) / 10}%`;
+  const card = (it) => el("div", { className: "reccard" },
+    el("h4", {}, it.sc.web ? el("a", { href: it.sc.web, target: "_blank", rel: "noopener", textContent: it.sc.name }) : it.sc.name, " ",
+      it.label !== "Unknown" ? el("span", { className: `tag ${it.label}`, textContent: t(it.label) }) : null),
+    el("div", { className: "muted", textContent: [it.sc.city && `${it.sc.city}, ${it.sc.state}`, t(it.sc.control), t(`k_${it.sc.kind}`), `${t("th_rate")} ${pct(it.sc.admit_rate)}`,
+      it.sc.sat25 && it.sc.sat75 && `SAT ${it.sc.sat_approx ? "≈ " : ""}${it.sc.sat25}–${it.sc.sat75}`, it.coa && t("rec_cost").replace("{v}", usd(it.coa))].filter(Boolean).join(" · ") }),
+    it.why.length ? el("div", { className: "why", textContent: `${t("rec_why")}: ${it.why.map(say).join(" · ")}` }) : null,
+    it.warn.length ? el("div", { className: "warn", textContent: it.warn.map(say).join(" · ") }) : null,
+    el("button", { className: "btn ghost mini", textContent: t("add_to_list"), onclick: () => addApp(it.sc.name, it.sc.id) }));
+  out.replaceChildren(head, el("p", { className: "muted", textContent: t("rec_pool").replace("{n}", res.pool.toLocaleString()) }),
+    ...Object.entries(res.picks).map(([label, list]) => el("div", { className: "recgroup" },
+      el("h3", {}, el("span", { className: `tag ${label}`, textContent: t(`rec_${label}`) })),
+      ...(list.length ? list.map(card) : [el("p", { className: "muted", textContent: t("rec_empty_label") })]))));
 }
 
 // ---------- 지원 목록 ----------

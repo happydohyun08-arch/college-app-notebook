@@ -100,6 +100,11 @@ blockquote { margin:10px 0; padding:0 0 0 14px; border-left:2px solid var(--line
 .chips label { display:inline-flex; align-items:center; gap:6px; margin:0; padding:6px 14px; border:1px solid var(--line); border-radius:980px; font-size:14px; color:var(--fg); cursor:pointer; }
 .chips label:has(input:checked) { border-color:var(--fg); background:var(--fg); color:var(--bg); }
 .chips input { position:absolute; opacity:0; pointer-events:none; }
+.recform fieldset { border:0; padding:0; margin:0 0 20px; }
+.recform legend { font-weight:600; margin-bottom:8px; padding:0; }
+.recgroup { margin-top:28px; }
+.reccard { padding:14px 0; border-top:1px solid var(--hair); }
+.reccard h4 { margin:0 0 4px; font-size:16px; } .reccard .why { font-size:14px; margin-top:4px; } .reccard .warn { font-size:13px; color:var(--reach); }
 .track { border-top:1px solid var(--hair); padding:18px 0; }
 .track .tr-head { margin:0; gap:12px; } .track .meter { max-width:none; }
 .track summary { cursor:pointer; color:var(--link); font-size:14px; margin-top:8px; }
@@ -264,6 +269,7 @@ dialog { border:1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
     <button data-tab="profile" data-t="tab_profile"></button>
     <button data-tab="activities" data-t="tab_activities"></button>
     <button data-tab="schools" data-t="tab_schools"></button>
+    <button data-tab="recommend" data-t="tab_recommend"></button>
     <button data-tab="apps" data-t="tab_apps"></button>
     <button data-tab="essays" data-t="tab_essays"></button>
     <button data-tab="class" data-t="tab_class"></button>
@@ -397,6 +403,14 @@ dialog { border:1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
     <div class="row"><button class="btn ghost" id="schoolMore" data-t="show_more"></button></div>
   </section>
 
+  <section id="recommend" hidden>
+    <h2 data-t="rec_h"></h2><p class="lead" data-t="rec_lead"></p>
+    <div class="note" data-t="rec_note_html"></div>
+    <form id="recForm" class="recform" onsubmit="return false"></form>
+    <div class="row"><button class="btn" id="recGo" type="button" data-t="rec_go"></button></div>
+    <div id="recOut" aria-live="polite"></div>
+  </section>
+
   <section id="apps" hidden>
     <h2 data-t="apps_h"></h2><p class="lead" data-t="apps_lead"></p>
     <div class="card scroll"><table>
@@ -520,6 +534,6 @@ dialog { border:1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
 </dialog>
 
 <footer><span data-t="footer"></span> · <a href="privacy.html">개인정보처리방침 · Privacy</a> · <a href="terms.html">서비스 약관 · Terms</a></footer>
-<script type="module" src="app.js?v=20261202"></script>
+<script type="module" src="app.js?v=20261202b"></script>
 </body>
 </html>

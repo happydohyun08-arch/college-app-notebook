@@ -75,6 +75,13 @@ npx wrangler deploy
 일부만: `node calibrate.mjs 1 strong-why-us,thesaurus`. 흔들림을 보려면 `node calibrate.mjs 2 <id들>` (id 수 x 2회 호출, 하루 10회 안에서).
 채점 근거 조사: `research/essay-patterns-2026-11-11.md` (공개 합격 에세이·사정관 해설 패턴, 원문은 복사하지 않음), Supplement 유형별 기준: `research/essay-patterns-2026-12-01-supplements.md`.
 
+## 대학 추천 탭 (recommend.js)
+
+관심 전공(최대 3개)·지역·규모·학교 유형·캠퍼스 환경·공립/사립·예산·유학생 장학금·추천 구성을 묻고, 학교 분류(Reach/Target/Safety)와 합쳐 12곳을 추천합니다. 응답은 `data.prefs`에 저장됩니다.
+- 전공이 있는 학교 = 2023-24년에 그 CIP 분야 학사 졸업생을 낸 학교 (IPEDS Completions). 전공을 고르면 그 과정이 없는 학교는 빠집니다.
+- `recommend.json`(전공별 학사 졸업생 수, 학부생 수, 캠퍼스 환경, 타주 등록금·기숙사비)은 `node build-recommend.mjs <IPEDS csv 폴더>`로 다시 만듭니다. 필요한 파일은 스크립트 맨 위에 있습니다.
+- 유학생 장학금은 `schools.json`의 `aid.intl_aid`가 있는 151곳만 판단하고, 나머지는 '정보 없음'으로 표시합니다.
+
 ## CDS 일괄 조사 (2026-12-02)
 
 CDS 값이 없던 선별 학교 1,527곳을 조사했습니다. 2024-25 이후 CDS를 찾아 값을 뽑은 곳은 441곳이고, 그중 193곳을 `schools.json`에 반영했습니다(CDS 행 합계 315개).
