@@ -444,6 +444,30 @@ for (const entry of evidence) {
 }
 console.log("CDS evidence check passed");
 
+// 2026-12-02 CDS 일괄 조사: C1 지원·합격 수는 학교 원문 추출값과 Quadfile 추출값이 같을 때만 반영한다.
+// SAT·ACT·GPA·등록자 수도 두 추출값이 같을 때만 바꾸고, 아니면 기존 값을 둔다.
+const batch1202 = JSON.parse(fs.readFileSync(new URL("./research/cds-evidence-2026-12-02.json", import.meta.url), "utf8"));
+assert.equal(new Set(batch1202.map((e) => e.id)).size, batch1202.length, "one 2026-12-02 evidence row per school");
+for (const entry of batch1202) {
+  const school = schools.find((s) => s.id === entry.id);
+  assert.ok(school && school.name === entry.name, `${entry.name} exists`);
+  assert.ok(!evidence.some((e) => e.id === entry.id), `${entry.name} not in an earlier CDS batch`);
+  assert.equal(school.source, entry.source);
+  assert.equal(school.year, entry.year);
+  assert.match(school.year, /^CDS 20\d\d-\d\d$/);
+  assert.equal(school.cds_checked, "2026-12-02");
+  assert.equal(entry.field_status.applicants, "verified", `${school.name}: applicants verified twice`);
+  assert.equal(entry.field_status.admitted, "verified", `${school.name}: admitted verified twice`);
+  for (const [field, value] of Object.entries(entry.verified)) assert.equal(school[field], value, `${school.name}: ${field}`);
+  assert.ok(school.applicants >= school.admitted && (school.enrolled == null || school.admitted >= school.enrolled));
+  assert.ok(Math.abs(school.admit_rate - school.admitted / school.applicants) < 1e-10);
+  assert.ok(school.cds_sections.admit_rate && school.cds_sections.sat && school.cds_sections.act && school.cds_sections.gpa);
+  if (school.gpa_status === "review_pending" || school.gpa_status === "not_reported") assert.equal(school.gpa_avg, null);
+  if ("sat25" in entry.verified) assert.equal(school.sat_approx, false);
+  assert.ok(!/drive\.google|docs\.google|boxcloud|sharepoint/.test(school.source), `${school.name}: school-hosted source`);
+}
+console.log(`CDS 2026-12-02 batch check passed (${batch1202.length} schools)`);
+
 const ucSchools = schools.filter((s) => s.test_policy === "not_considered");
 assert.equal(ucSchools.length, 9);
 for (const school of ucSchools) {

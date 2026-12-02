@@ -75,6 +75,14 @@ npx wrangler deploy
 일부만: `node calibrate.mjs 1 strong-why-us,thesaurus`. 흔들림을 보려면 `node calibrate.mjs 2 <id들>` (id 수 x 2회 호출, 하루 10회 안에서).
 채점 근거 조사: `research/essay-patterns-2026-11-11.md` (공개 합격 에세이·사정관 해설 패턴, 원문은 복사하지 않음), Supplement 유형별 기준: `research/essay-patterns-2026-12-01-supplements.md`.
 
+## CDS 일괄 조사 (2026-12-02)
+
+CDS 값이 없던 선별 학교 1,527곳을 조사했습니다. 2024-25 이후 CDS를 찾아 값을 뽑은 곳은 441곳이고, 그중 193곳을 `schools.json`에 반영했습니다(CDS 행 합계 315개).
+- 반영 기준: C1 지원·합격 수가 학교 원문에서 직접 뽑은 값과 Quadfile(https://www.quadfile.org, CC BY 4.0) 추출값이 같을 때. 학교가 직접 올린 파일만 쓰고(Google Drive 사본, 만료되는 Box·SharePoint 링크 제외), 분교 캠퍼스 행은 범위 확인 전까지 반영하지 않습니다.
+- SAT·ACT·GPA·등록자 수도 두 추출값이 같을 때만 바꿨습니다. 아니면 기존 IPEDS 값을 두고 `note`에 적었습니다. GPA를 확인하지 못한 행은 `gpa_status=review_pending`입니다.
+- `research/cds-evidence-2026-12-02.json`: 반영한 193곳의 변경 전 값, 원문 URL·연도·위치, 반영 값, 항목별 검증 상태.
+- `research/cds-candidates-2026-12-02.json`: 값을 뽑은 441곳 전체(`applied`로 반영 여부 표시). `research/cds-review-2026-12-02.json`: 값 불일치·이상값·캠퍼스 범위 확인 목록. `research/cds-coverage-2026-12-02.json`: 1,527곳의 조사 결과(찾지 못함, 2023-24 이전만 있음 등).
+
 ## CDS 조사 현황 (2026-11-11)
 
 전체 2,370개 대학 중 CDS 자료를 반영한 행은 61개입니다. 전체 조사 완료를 뜻하지 않습니다.

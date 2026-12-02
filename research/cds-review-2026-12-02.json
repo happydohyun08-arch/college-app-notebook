@@ -1,0 +1,1527 @@
+[
+ {
+  "id": "219602",
+  "name": "Austin Peay State University",
+  "field": "applicants",
+  "mine": 9093.0,
+  "quadfile": 0.0,
+  "source": "https://www.apsu.edu/institutional-research/files/common-data-set-2025-2026.pdf"
+ },
+ {
+  "id": "219602",
+  "name": "Austin Peay State University",
+  "field": "admitted",
+  "mine": 8812.0,
+  "quadfile": 0.0,
+  "source": "https://www.apsu.edu/institutional-research/files/common-data-set-2025-2026.pdf"
+ },
+ {
+  "id": "219602",
+  "name": "Austin Peay State University",
+  "field": "enrolled",
+  "mine": 1847.0,
+  "quadfile": 0.0,
+  "source": "https://www.apsu.edu/institutional-research/files/common-data-set-2025-2026.pdf"
+ },
+ {
+  "id": "197911",
+  "name": "Barton College",
+  "field": "sanity",
+  "problems": [
+   "applicants < 30"
+  ],
+  "values": {
+   "applicants": 0,
+   "admitted": 0,
+   "enrolled": 273,
+   "gpa_avg": 3.28
+  },
+  "source": "https://www.barton.edu/wp-content/uploads/2026/05/updated-5.26.26_barton-college_cdspdf20252026_02052026.pdf"
+ },
+ {
+  "id": "156286",
+  "name": "Bellarmine University",
+  "field": "sanity",
+  "problems": [
+   "applicants < 30"
+  ],
+  "values": {
+   "applicants": 0,
+   "admitted": 0,
+   "enrolled": 0,
+   "sat25": 1076,
+   "sat50": 1175,
+   "sat75": 1300,
+   "act25": 19,
+   "act50": 22,
+   "act75": 26,
+   "gpa_avg": 3.49
+  },
+  "source": "https://bellarmine.edu/institutional-research-and-effectiveness/docs/common-data-sets/CDS-PDF-2025-2026_For_Publication.pdf"
+ },
+ {
+  "id": "164739",
+  "name": "Bentley University",
+  "field": "sanity",
+  "problems": [
+   "gpa out of range"
+  ],
+  "values": {
+   "applicants": 11012,
+   "admitted": 4961,
+   "enrolled": 1056,
+   "sat25": 1290,
+   "sat50": 1340,
+   "sat75": 1403,
+   "act25": 28,
+   "act50": 30,
+   "act75": 31,
+   "gpa_avg": null
+  },
+  "source": "https://drive.usercontent.google.com/download?id=10et1a0IuSwyI57Me-zG7gMPoKAPc26k-&export=download"
+ },
+ {
+  "id": "132602",
+  "name": "Bethune-Cookman University",
+  "field": "campus_scope",
+  "source": "https://bcutemp.omniweb.cloud/ie/_files/cds-2024-2025.pdf"
+ },
+ {
+  "id": "230038",
+  "name": "Brigham Young University",
+  "field": "enrolled",
+  "mine": 6743.0,
+  "quadfile": 2026.0,
+  "source": "https://data.byu.edu/0000019d-e4b4-df27-a1df-eef579b00001/cds-2025-2026-pdf"
+ },
+ {
+  "id": "110422",
+  "name": "California Polytechnic State University-San Luis Obispo",
+  "field": "campus_scope",
+  "source": "https://content-calpoly-edu.s3.amazonaws.com/ir/1/images/CDS-PDF-2025-2026_final_web_0.pdf"
+ },
+ {
+  "id": "115755",
+  "name": "California State Polytechnic University-Humboldt",
+  "field": "campus_scope",
+  "source": "https://www.humboldt.edu/sites/default/files/irar/2025-12/cds-2025-26-cal-poly-humboldt.pdf"
+ },
+ {
+  "id": "110529",
+  "name": "California State Polytechnic University-Pomona",
+  "field": "campus_scope",
+  "source": "https://www.cpp.edu/data/documents/common-data-sets/cds2025.pdf"
+ },
+ {
+  "id": "110486",
+  "name": "California State University-Bakersfield",
+  "field": "campus_scope",
+  "source": "https://public.boxcloud.com/d/1/b1!86oOrPMCRr-vdq7zVh8BiNVWekU0if0zE1sBut28040NxKEAITXeMfW5pOTb061nGb7LO6uO5DPR5V8nHxDqxMORMy6wAW1V22qRP6uM2C1fVMYlBIEsyH56Tn_mbG9z8FIeqc3EvMkLr4mAd6fmrRdEonFlOjsRRidpxxWe3hc-GXdpIjIeM2dHs8mnH_-eE3eManKqcltF27sPds5WKLtP2Zsc0U7OKn4Tx-5aucxw2psjh1b7SINESuxWBn2B0debQdihm4VXWJX5eoBeEUNbgTqod8fi-WmsZm4PF4ACER9pfbA2y5Ce0Lrhm1VJ3bHF31v1noY_GDEG1oZsO_6d5qAqpcHWc7p0L1b3UKIak2_7T6KoFIK8ubCYuGs0gog3aaoMoms0eW3SQZvVBIzffbrvNFSvv3xQ2I9WaSTW_sQhQK5c11jBW3TP9rfgGkMbkjO8E7lXfr1QvMxxTQn_Rn2k0MF3rBu1oAOlf0cSdUyi10nwxPTmT6VBcnjJ3dUERuSUthRyLBqZnIu42KhiTminVwjsn-LIrxZYZC5xo69BQj4fRcc_yzF94I2vsKFFi_tky4PcnVpndcyPpZp9W3LqMET6JoRf1xBsqFOPQzURwDkudIUe-rO5FFqZQDCCPJXWgBZKylthEFONGF_FXzcdCeX5Iy4KwWZDC0XWQezMC6e4ABbWLiyyWXUSrZicUipi2nQJnVKW4YaqZ3ZL_kKimDkjfB70d9-gWDLjxxazNnOT8AmsLqBaFbI3vjaORKiytUfYjgWGfHEMcLEHzUfohuf_O3TYehkH-kqzt75EiiSLVdgC70Eu8UKqQpLh4qcc5bmrPGheKnBkLupdS0WudHapgjqpZqNofb5K-sZJme19ZPWt8ce5qnN5mE7OKiq9GLY1rg1C8D0KlXKDFjmY1zAkC3cp8V0sruC10MAFpTjvd1ZwCaajJStQ3gtyHlLR87b1LTEPjEFX3-gFNDPXr2WE66cbKUr3sAoSxrfAZMraK2e3WwT6LHq2n5Vs6MeCbwsQpKpUy0acotLrRl2uXg2lCpjiqIH9dl_kWb42CUqGe6wgcKATAnWe6s7fX4_8dFoMGIRzbD8WO8SdzhDE7r2sQ9etnZgjwufGm6KjTakfzM2-D6iKDYwYVqkU-gi57QUEbORudDV0yPE90Lyy0A308lVWwoOWrlTKJz6GxqvCz_w0A0GgbAsZnAoSD1qv9NgzFFxbQGujYeMYlnW4HfRF5dmuQO1QyvdsWihCuoh11TGvd42cIAx7ZGalH_asdVedM5CX3Q7a9exgnj507qFcvB1BcX_WGq08_4uOFZGULSEQ3TqUzwzT4pdxkP3s9lrGmr_RNnNW0TN2OvjCoUq0BNn6LQMHyruFUhvsX8VH-D7zCKnaLccIzzJ2UJ204492CTBxBFU1l6sGK5zEVlFylI41Yc6kZYGt80mPGEPEV2WH5k5nOXwsPC1IFRbiqltN2zWL3gT09BVejXy05mvLj3ldUZ6PXpz0WVEBnGcAscmd6Zw7T8l4mYgrS2dM6iRDLQa48ZpRht7RmlhFiP2flsXQPDdY3nHiYcS7-85VzaRjjAglBu8Q8hv-/download"
+ },
+ {
+  "id": "110538",
+  "name": "California State University-Chico",
+  "field": "campus_scope",
+  "source": "https://www.csuchico.edu/ir/_assets/documents/cds-2026.pdf"
+ },
+ {
+  "id": "110565",
+  "name": "California State University-Fullerton",
+  "field": "campus_scope",
+  "source": "https://www.fullerton.edu/data/_resources/pdfs/institutional-research/cds/CDS-2025-2026.xlsx"
+ },
+ {
+  "id": "110583",
+  "name": "California State University-Long Beach",
+  "field": "campus_scope",
+  "source": "https://www.csulb.edu/sites/default/files/2026/documents/CDS%202025%20-%202026%20%28PDF%29_0.pdf"
+ },
+ {
+  "id": "110592",
+  "name": "California State University-Los Angeles",
+  "field": "campus_scope",
+  "source": "https://www.calstatela.edu/sites/default/files/CDS2526_CalStateLA.pdf"
+ },
+ {
+  "id": "110608",
+  "name": "California State University-Northridge",
+  "field": "campus_scope",
+  "source": "https://live-csu-northridge.pantheonsite.io/sites/default/files/2026-04/CDS%202025%20v2.pdf"
+ },
+ {
+  "id": "110617",
+  "name": "California State University-Sacramento",
+  "field": "campus_scope",
+  "source": "https://www.csus.edu/information-resources-technology/institutional-research/common-data-set/cds_2025-2026-final1.pdf"
+ },
+ {
+  "id": "110510",
+  "name": "California State University-San Bernardino",
+  "field": "campus_scope",
+  "source": "https://www.csusb.edu/sites/default/files/upload/file/2026/CDS_2025-2026_NEW.pdf"
+ },
+ {
+  "id": "366711",
+  "name": "California State University-San Marcos",
+  "field": "campus_scope",
+  "source": "https://www.csusm.edu/ipa/cds-files/cds-doc/cds_2025-2026.xlsx"
+ },
+ {
+  "id": "169248",
+  "name": "Central Michigan University",
+  "field": "sanity",
+  "problems": [
+   "applicants < 30"
+  ],
+  "values": {
+   "applicants": 0,
+   "admitted": 0,
+   "enrolled": 0,
+   "sat25": 970,
+   "sat50": 1100,
+   "sat75": 1210,
+   "act25": 20,
+   "act50": 24,
+   "act75": 28,
+   "gpa_avg": 3.48
+  },
+  "source": "https://www.cmich.edu/docs/default-source/academic-affairs-division/academic-administration/academic-planning-analysis/reports-(public)/common-data-sets/cds-2024-2025.pdf?sfvrsn=b0421437_16"
+ },
+ {
+  "id": "217864",
+  "name": "Citadel Military College of South Carolina",
+  "field": "sanity",
+  "problems": [
+   "admit rate 0.285 far from IPEDS 0.981"
+  ],
+  "values": {
+   "applicants": 2989,
+   "admitted": 851,
+   "enrolled": 713,
+   "sat25": 1010,
+   "sat50": 1130,
+   "sat75": 1220,
+   "act25": 21,
+   "act50": 23,
+   "act75": 26,
+   "gpa_avg": 3.75
+  },
+  "source": "https://www.citadel.edu/institutional-research/wp-content/uploads/sites/75/CDS-2025-26-Excel_For-Website.xlsx"
+ },
+ {
+  "id": "144351",
+  "name": "Concordia University-Chicago",
+  "field": "campus_scope",
+  "source": "https://www.cuchicago.edu/contentassets/93f2ca3c48f74ff084ea1bee21364e9a/concordiauniversitychicago-commondataset24-25-allsections.pdf"
+ },
+ {
+  "id": "139393",
+  "name": "Covenant College",
+  "field": "sanity",
+  "problems": [
+   "applicants < 30"
+  ],
+  "values": {
+   "applicants": 0,
+   "admitted": 0,
+   "enrolled": 324,
+   "sat25": 1150,
+   "sat50": 1270,
+   "sat75": 1360,
+   "act25": 24,
+   "act50": 28,
+   "act75": 30,
+   "gpa_avg": 3.76
+  },
+  "source": "https://covenant.edu/pdf/IR/common-dataset.pdf"
+ },
+ {
+  "id": "130934",
+  "name": "Delaware State University",
+  "field": "sanity",
+  "problems": [
+   "admit rate 0.313 far from IPEDS 0.617"
+  ],
+  "values": {
+   "applicants": 21209,
+   "admitted": 6648,
+   "enrolled": 1322,
+   "act25": 18,
+   "act50": 20,
+   "act75": 23,
+   "gpa_avg": 3.16
+  },
+  "source": "https://www.desu.edu/sites/flagship/files/common-data-set.pdf"
+ },
+ {
+  "id": "184694",
+  "name": "Fairleigh Dickinson University-Florham Campus",
+  "field": "campus_scope",
+  "source": "https://www.fdu.edu/wp-content/uploads/2025/04/2024-25-Common-Data-Set-University.pdf"
+ },
+ {
+  "id": "184603",
+  "name": "Fairleigh Dickinson University-Metropolitan Campus",
+  "field": "campus_scope",
+  "source": "https://www.fdu.edu/wp-content/uploads/2025/04/2024-25-Common-Data-Set-University.pdf"
+ },
+ {
+  "id": "133650",
+  "name": "Florida Agricultural and Mechanical University",
+  "field": "act25",
+  "mine": 17.0,
+  "quadfile": 19.5,
+  "source": "https://www.famu.edu/administration/strategic-planning-analysis-and-institutional-effectiveness/institutional-research/surveys/pdf/cds/CDS_2025-2026.pdf"
+ },
+ {
+  "id": "133650",
+  "name": "Florida Agricultural and Mechanical University",
+  "field": "act50",
+  "mine": 20.0,
+  "quadfile": 21.5,
+  "source": "https://www.famu.edu/administration/strategic-planning-analysis-and-institutional-effectiveness/institutional-research/surveys/pdf/cds/CDS_2025-2026.pdf"
+ },
+ {
+  "id": "133650",
+  "name": "Florida Agricultural and Mechanical University",
+  "field": "act75",
+  "mine": 23.0,
+  "quadfile": 24.0,
+  "source": "https://www.famu.edu/administration/strategic-planning-analysis-and-institutional-effectiveness/institutional-research/surveys/pdf/cds/CDS_2025-2026.pdf"
+ },
+ {
+  "id": "482936",
+  "name": "Florida Polytechnic University",
+  "field": "enrolled",
+  "mine": 511.0,
+  "quadfile": 513.0,
+  "source": "https://floridapoly.edu/wp-content/uploads/2026/10/CDS-2025-26-Final-Draft.pdf"
+ },
+ {
+  "id": "162584",
+  "name": "Frostburg State University",
+  "field": "sanity",
+  "problems": [
+   "applicants < 30"
+  ],
+  "values": {
+   "applicants": 0,
+   "admitted": 0,
+   "enrolled": 0
+  },
+  "source": "https://www.frostburg.edu/archive/_files/pdf/air/ipeds/2025-2026/cds-2025-26.pdf"
+ },
+ {
+  "id": "139940",
+  "name": "Georgia State University",
+  "field": "sanity",
+  "problems": [
+   "gpa out of range"
+  ],
+  "values": {
+   "applicants": 33455,
+   "admitted": 18545,
+   "enrolled": 4208,
+   "gpa_avg": null
+  },
+  "source": "https://drive.usercontent.google.com/download?id=1Ap8NU-yVvU59DFPiAZjkIhQ0ldcLS6oB&export=download"
+ },
+ {
+  "id": "162654",
+  "name": "Goucher College",
+  "field": "act25",
+  "mine": 25.0,
+  "quadfile": 25.75,
+  "source": "https://www.goucher.edu/institutional-effectiveness/documents/Common-Data-Set-2025-2026.pdf"
+ },
+ {
+  "id": "162654",
+  "name": "Goucher College",
+  "field": "sanity",
+  "problems": [
+   "applicants < 30"
+  ],
+  "values": {
+   "applicants": 0,
+   "admitted": 0,
+   "enrolled": 265,
+   "sat25": 1100,
+   "sat50": 1230,
+   "sat75": 1320,
+   "act25": null,
+   "act50": 30,
+   "act75": 32,
+   "gpa_avg": 3.22
+  },
+  "source": "https://www.goucher.edu/institutional-effectiveness/documents/Common-Data-Set-2025-2026.pdf"
+ },
+ {
+  "id": "225247",
+  "name": "Hardin-Simmons University",
+  "field": "campus_scope",
+  "source": "https://www.hsutx.edu/wp-content/uploads/2025/08/CDS-2024-2025.xlsx"
+ },
+ {
+  "id": "203128",
+  "name": "Hiram College",
+  "field": "act50",
+  "mine": 19.0,
+  "quadfile": 19.5,
+  "source": "https://www.hiram.edu/wp-content/uploads/2025/12/Hiram-College-CDS_2025-2026-5.4.pdf"
+ },
+ {
+  "id": "232308",
+  "name": "Hollins University",
+  "field": "act25",
+  "mine": 24.0,
+  "quadfile": 24.5,
+  "source": "https://www.hollins.edu/wp-content/uploads/2026/07/CDS-2025-2026-Hollins-University.pdf"
+ },
+ {
+  "id": "232308",
+  "name": "Hollins University",
+  "field": "act75",
+  "mine": 27.0,
+  "quadfile": 27.75,
+  "source": "https://www.hollins.edu/wp-content/uploads/2026/07/CDS-2025-2026-Hollins-University.pdf"
+ },
+ {
+  "id": "151351",
+  "name": "Indiana University-Bloomington",
+  "field": "campus_scope",
+  "source": "https://drive.usercontent.google.com/download?id=1XC4cMR7dtCX9EeDB2D8cCFD3C5m4XSer&export=download"
+ },
+ {
+  "id": "151111",
+  "name": "Indiana University-Indianapolis",
+  "field": "campus_scope",
+  "source": "https://docs.google.com/spreadsheets/d/1JL6q6WNmE3IrK8zK-wsmO76HHw8huNUI/export?format=xlsx"
+ },
+ {
+  "id": "101480",
+  "name": "Jacksonville State University",
+  "field": "sanity",
+  "problems": [
+   "applicants < 30"
+  ],
+  "values": {
+   "applicants": null,
+   "admitted": null,
+   "enrolled": null,
+   "sat25": 950,
+   "sat50": 1070,
+   "sat75": 1210,
+   "act25": 17,
+   "act50": 20,
+   "act75": 24
+  },
+  "source": "https://www.jsu.edu/ire/common-data-set/2025_2026-cds-jacksonville-state-university.pdf"
+ },
+ {
+  "id": "134945",
+  "name": "Jacksonville University",
+  "field": "sanity",
+  "problems": [
+   "applicants < 30"
+  ],
+  "values": {
+   "applicants": 0,
+   "admitted": 0,
+   "enrolled": 0,
+   "act25": 23,
+   "act50": 25,
+   "act75": 28,
+   "gpa_avg": 3.76
+  },
+  "source": "https://www.ju.edu/institutionalresearch/CDS-PDF-2025-2026_PDF_Template.pdf"
+ },
+ {
+  "id": "213349",
+  "name": "Kutztown University of Pennsylvania",
+  "field": "sanity",
+  "problems": [
+   "act25 out of range",
+   "act75 out of range"
+  ],
+  "values": {
+   "applicants": 7628,
+   "admitted": 6821,
+   "enrolled": 1391,
+   "sat25": 1070,
+   "sat50": 1180,
+   "sat75": 1280,
+   "act25": null,
+   "act50": null,
+   "act75": null,
+   "gpa_avg": 3.36
+  },
+  "source": "https://www.kutztown.edu/Departments-Offices/G-L/InstitutionalResearch/Documents/CDS_KU_2025%20COMMON%20DATA%20SET.pdf"
+ },
+ {
+  "id": "146481",
+  "name": "Lake Forest College",
+  "field": "sanity",
+  "problems": [
+   "applicants < 30"
+  ],
+  "values": {
+   "applicants": 0,
+   "admitted": 0,
+   "enrolled": 0,
+   "sat25": 1200,
+   "sat50": 1310,
+   "sat75": 1370,
+   "act25": 27,
+   "act50": 28,
+   "act75": 30,
+   "gpa_avg": 3.74
+  },
+  "source": "https://www.lakeforest.edu/Public/Administration/Institutional%20Research/2025-26%20CDS_Lake%20Forest%20College.pdf"
+ },
+ {
+  "id": "170639",
+  "name": "Lake Superior State University",
+  "field": "sanity",
+  "problems": [
+   "admit rate 1.000 far from IPEDS 0.680"
+  ],
+  "values": {
+   "applicants": null,
+   "admitted": null,
+   "enrolled": null,
+   "gpa_avg": 3.26
+  },
+  "source": "https://www.lssu.edu/wp-content/uploads/2026/06/CDS-2025-2026.pdf"
+ },
+ {
+  "id": "218229",
+  "name": "Lander University",
+  "field": "sanity",
+  "problems": [
+   "admit rate 0.145 far from IPEDS 0.679"
+  ],
+  "values": {
+   "applicants": null,
+   "admitted": null,
+   "enrolled": null,
+   "sat25": 1430,
+   "sat50": 1460,
+   "sat75": 1500,
+   "act25": 32,
+   "act50": 33,
+   "act75": 34
+  },
+  "source": "https://drive.usercontent.google.com/download?id=1g4OvGsa_0khtTzgqr777Zb0qg_5NUV-D&export=download&confirm=t"
+ },
+ {
+  "id": "198835",
+  "name": "Lenoir-Rhyne University",
+  "field": "campus_scope",
+  "source": "https://www.lr.edu/sites/default/files/2026-05/common-data-set-2024-2025.pdf"
+ },
+ {
+  "id": "142328",
+  "name": "Lewis-Clark State College",
+  "field": "campus_scope",
+  "source": "https://www.lcsc.edu/media/ccvnocvu/cds_2025-2026_final_060326.pdf"
+ },
+ {
+  "id": "159647",
+  "name": "Louisiana Tech University",
+  "field": "sanity",
+  "problems": [
+   "gpa out of range"
+  ],
+  "values": {
+   "applicants": 11805,
+   "admitted": 8477,
+   "enrolled": 2410,
+   "act25": 27,
+   "act50": 28,
+   "act75": 31,
+   "gpa_avg": null
+  },
+  "source": "https://api.quadfile.org/storage/v1/object/public/sources/louisiana-tech-university/2025-26/9785ee4ac7acf03cb819b144fa0c85b057a0c306938da911eb14d88fbd3b5d19.xlsx"
+ },
+ {
+  "id": "159656",
+  "name": "Loyola University New Orleans",
+  "field": "sat25",
+  "mine": 1092.0,
+  "quadfile": 1092.5,
+  "source": "https://academicaffairs.loyno.edu/sites/default/files/cds-pdf-2025-2026_2026.04.16.pdf"
+ },
+ {
+  "id": "159656",
+  "name": "Loyola University New Orleans",
+  "field": "sanity",
+  "problems": [
+   "applicants < 30"
+  ],
+  "values": {
+   "applicants": 0,
+   "admitted": 0,
+   "enrolled": 0,
+   "sat25": null,
+   "sat50": 1165,
+   "sat75": 1285,
+   "act25": 20,
+   "act50": 22,
+   "act75": 26,
+   "gpa_avg": 3.54
+  },
+  "source": "https://academicaffairs.loyno.edu/sites/default/files/cds-pdf-2025-2026_2026.04.16.pdf"
+ },
+ {
+  "id": "173902",
+  "name": "Macalester College",
+  "field": "act25",
+  "mine": 29.0,
+  "quadfile": 29.75,
+  "source": "https://www.macalester.edu/institutional-research/wp-content/uploads/sites/515/CDS_2025-2026_Macalester-College_completed-1.pdf"
+ },
+ {
+  "id": "192819",
+  "name": "Marist University",
+  "field": "gpa_avg",
+  "mine": 3.63,
+  "quadfile": 0.0,
+  "source": "https://www.marist.edu/documents/d/guest/cds_2025-2026"
+ },
+ {
+  "id": "127565",
+  "name": "Metropolitan State University of Denver",
+  "field": "sanity",
+  "problems": [
+   "gpa out of range"
+  ],
+  "values": {
+   "applicants": 11749,
+   "admitted": 11610,
+   "gpa_avg": null
+  },
+  "source": "https://www.msudenver.edu/wp-content/uploads/2026/06/CDS_2024-2025_Updated_06-29-26_jjb3.pdf"
+ },
+ {
+  "id": "204024",
+  "name": "Miami University-Oxford",
+  "field": "campus_scope",
+  "source": "https://miamioh.edu/analytics-institutional-research/_documents/cds/cds2024-25.xlsx"
+ },
+ {
+  "id": "214041",
+  "name": "Millersville University of Pennsylvania",
+  "field": "sanity",
+  "problems": [
+   "act25 out of range",
+   "act75 out of range"
+  ],
+  "values": {
+   "applicants": 7662,
+   "admitted": 6604,
+   "sat25": 1030,
+   "sat50": 1120,
+   "sat75": 1210,
+   "act25": null,
+   "act50": null,
+   "act75": null,
+   "gpa_avg": 3.45
+  },
+  "source": "https://api.quadfile.org/storage/v1/object/public/sources/millersville-university-of-pennsylvania/2024-25/71c470f909a0221c208c9acf1aaba470bfc2cf2f5784e4479f42d529e9bbc6f6.pdf"
+ },
+ {
+  "id": "180461",
+  "name": "Montana State University",
+  "field": "applicants",
+  "mine": 9425.0,
+  "quadfile": 19892.0,
+  "source": "https://www.montana.edu/data/common-data-set/cds25.pdf"
+ },
+ {
+  "id": "180461",
+  "name": "Montana State University",
+  "field": "admitted",
+  "mine": 11.0,
+  "quadfile": 19769.0,
+  "source": "https://www.montana.edu/data/common-data-set/cds25.pdf"
+ },
+ {
+  "id": "180461",
+  "name": "Montana State University",
+  "field": "enrolled",
+  "mine": 6.0,
+  "quadfile": 3743.0,
+  "source": "https://www.montana.edu/data/common-data-set/cds25.pdf"
+ },
+ {
+  "id": "219198",
+  "name": "Mount Marty University",
+  "field": "sanity",
+  "problems": [
+   "admit rate 0.860 far from IPEDS 0.481"
+  ],
+  "values": {
+   "applicants": null,
+   "admitted": null,
+   "act25": 21,
+   "act50": 23,
+   "act75": 25
+  },
+  "source": "https://www.mountmarty.edu/globalassets/backend-reconstruction/about-us/academic-excellence/institutional-effectiveness/insteffective.archived/common-data-set-report-2025-2026.pdf"
+ },
+ {
+  "id": "199157",
+  "name": "North Carolina Central University",
+  "field": "applicants",
+  "mine": 17830.0,
+  "quadfile": 17831.0,
+  "source": "https://myeol.nccu.edu/sites/default/files/2026-09/CDS-2025-2026.pdf"
+ },
+ {
+  "id": "199157",
+  "name": "North Carolina Central University",
+  "field": "admitted",
+  "mine": 15342.0,
+  "quadfile": 15343.0,
+  "source": "https://myeol.nccu.edu/sites/default/files/2026-09/CDS-2025-2026.pdf"
+ },
+ {
+  "id": "207263",
+  "name": "Northeastern State University",
+  "field": "sanity",
+  "problems": [
+   "admitted>applicants"
+  ],
+  "values": {
+   "applicants": 1891,
+   "admitted": 1896,
+   "enrolled": 576,
+   "act25": 17,
+   "act50": 20,
+   "act75": 23,
+   "gpa_avg": 3.44
+  },
+  "source": "https://offices.nsuok.edu/_resources/documents/CDS-PDF-2025-2026-Excel_Template.xlsx"
+ },
+ {
+  "id": "236133",
+  "name": "Northwest University",
+  "field": "sanity",
+  "problems": [
+   "applicants < 30"
+  ],
+  "values": {
+   "applicants": null,
+   "admitted": null,
+   "enrolled": null
+  },
+  "source": "https://www.northwestu.edu/assets/documents/about/Common_Data_Set_Northwest_University_COEE_2024-2025.pdf"
+ },
+ {
+  "id": "160038",
+  "name": "Northwestern State University of Louisiana",
+  "field": "sanity",
+  "problems": [
+   "applicants < 30"
+  ],
+  "values": {
+   "applicants": 0,
+   "admitted": 0,
+   "enrolled": 0,
+   "sat25": 910,
+   "sat50": 980,
+   "sat75": 1110,
+   "act25": 18,
+   "act50": 20,
+   "act75": 23,
+   "gpa_avg": 3.4
+  },
+  "source": "https://dps.apps.nsula.edu/view/17818/CDS-PDF-2025-2026_PDF_Template.pdf"
+ },
+ {
+  "id": "140696",
+  "name": "Oglethorpe University",
+  "field": "sanity",
+  "problems": [
+   "admit rate 0.898 far from IPEDS 0.601"
+  ],
+  "values": {
+   "applicants": 2736,
+   "admitted": 2457,
+   "enrolled": 395,
+   "sat25": 1120,
+   "sat50": 1210,
+   "sat75": 1280,
+   "act25": 24,
+   "act50": 25,
+   "act75": 27,
+   "gpa_avg": 3.69
+  },
+  "source": "https://oglethorpe.edu/wp-content/uploads/2026/04/Common-Data-Set-2025-2026.pdf"
+ },
+ {
+  "id": "204857",
+  "name": "Ohio University-Main Campus",
+  "field": "sanity",
+  "problems": [
+   "admit rate 0.001 far from IPEDS 0.848"
+  ],
+  "values": {
+   "applicants": null,
+   "admitted": null,
+   "sat25": 1100,
+   "sat50": 1200,
+   "sat75": 1280,
+   "act25": 22,
+   "act50": 25,
+   "act75": 28,
+   "gpa_avg": 3.64
+  },
+  "source": "https://drive.usercontent.google.com/download?id=1eF4wMAxLPfHoS-AB0ONJ1EkJvFVHnU1l&export=download&confirm=t"
+ },
+ {
+  "id": "194578",
+  "name": "Pratt Institute-Main",
+  "field": "sanity",
+  "problems": [
+   "admit rate 0.864 far from IPEDS 0.532"
+  ],
+  "values": {
+   "applicants": 7579,
+   "admitted": 6547,
+   "enrolled": 847,
+   "sat25": 1140,
+   "sat50": 1280,
+   "sat75": 1380,
+   "act25": 21.5,
+   "act50": 23,
+   "act75": 24.5,
+   "gpa_avg": 3.6403
+  },
+  "source": "https://www.pratt.edu/wp-content/uploads/2026/02/2025-2026-CDS.xlsx"
+ },
+ {
+  "id": "194578",
+  "name": "Pratt Institute-Main",
+  "field": "campus_scope",
+  "source": "https://www.pratt.edu/wp-content/uploads/2026/02/2025-2026-CDS.xlsx"
+ },
+ {
+  "id": "218539",
+  "name": "Presbyterian College",
+  "field": "sanity",
+  "problems": [
+   "applicants < 30"
+  ],
+  "values": {
+   "applicants": 0,
+   "admitted": 0,
+   "enrolled": 265,
+   "sat25": 1155,
+   "sat50": 1160,
+   "sat75": 1240,
+   "act25": 21,
+   "act50": 24,
+   "act75": 26,
+   "gpa_avg": 3.22
+  },
+  "source": "https://www.presby.edu/doc/IR/CDS-2025-2026.pdf"
+ },
+ {
+  "id": "152318",
+  "name": "Rose-Hulman Institute of Technology",
+  "field": "campus_scope",
+  "source": "https://www.rhit.edu/academics/academic-affairs/irpa/reports/2025-26-Academic-Year-CDS.pdf"
+ },
+ {
+  "id": "196200",
+  "name": "SUNY College at Potsdam",
+  "field": "sanity",
+  "problems": [
+   "gpa out of range"
+  ],
+  "values": {
+   "applicants": 4185,
+   "admitted": 3448,
+   "enrolled": 366,
+   "gpa_avg": null
+  },
+  "source": "https://www.potsdam.edu/sites/default/files/CDS_2025-2026.pdf"
+ },
+ {
+  "id": "195304",
+  "name": "Sarah Lawrence College",
+  "field": "sat25",
+  "mine": 1237.0,
+  "quadfile": 1237.5,
+  "source": "https://assets.sarahlawrence.io/pdf/cds-2025-26.final.pdf"
+ },
+ {
+  "id": "195304",
+  "name": "Sarah Lawrence College",
+  "field": "sat75",
+  "mine": 1377.0,
+  "quadfile": 1377.5,
+  "source": "https://assets.sarahlawrence.io/pdf/cds-2025-26.final.pdf"
+ },
+ {
+  "id": "195304",
+  "name": "Sarah Lawrence College",
+  "field": "act25",
+  "mine": 27.0,
+  "quadfile": 27.75,
+  "source": "https://assets.sarahlawrence.io/pdf/cds-2025-26.final.pdf"
+ },
+ {
+  "id": "195304",
+  "name": "Sarah Lawrence College",
+  "field": "act50",
+  "mine": 31.0,
+  "quadfile": 31.5,
+  "source": "https://assets.sarahlawrence.io/pdf/cds-2025-26.final.pdf"
+ },
+ {
+  "id": "195304",
+  "name": "Sarah Lawrence College",
+  "field": "act75",
+  "mine": 32.0,
+  "quadfile": 32.25,
+  "source": "https://assets.sarahlawrence.io/pdf/cds-2025-26.final.pdf"
+ },
+ {
+  "id": "130493",
+  "name": "Southern Connecticut State University",
+  "field": "sanity",
+  "problems": [
+   "gpa out of range"
+  ],
+  "values": {
+   "applicants": 9958,
+   "admitted": 8701,
+   "enrolled": 1308,
+   "sat25": 890,
+   "sat50": 1030,
+   "sat75": 1170,
+   "act25": 23,
+   "act50": 25,
+   "act75": 31,
+   "gpa_avg": null
+  },
+  "source": "https://go.southernct.edu/docs/drupal/CDS_2025-2026.xlsx"
+ },
+ {
+  "id": "172334",
+  "name": "Spring Arbor University",
+  "field": "sanity",
+  "problems": [
+   "admit rate 0.652 far from IPEDS 0.373"
+  ],
+  "values": {
+   "applicants": 1453,
+   "admitted": 947,
+   "enrolled": 218,
+   "gpa_avg": 3.6
+  },
+  "source": "https://springarbor.edu/_resources/images/reports/Spring_Arbor_University_2025-2026_Common_Data_Set.pdf"
+ },
+ {
+  "id": "216278",
+  "name": "Susquehanna University",
+  "field": "enrolled",
+  "mine": 535.0,
+  "quadfile": 534.0,
+  "source": "https://www.susqu.edu/wp-content/uploads/2025/05/Common-Data-Set.pdf"
+ },
+ {
+  "id": "228529",
+  "name": "Tarleton State University",
+  "field": "sanity",
+  "problems": [
+   "admit rate 0.526 far from IPEDS 0.942"
+  ],
+  "values": {
+   "applicants": null,
+   "admitted": null,
+   "enrolled": null,
+   "sat25": 500,
+   "sat50": 540,
+   "sat75": 590,
+   "act25": 19,
+   "act50": 21,
+   "act75": 24
+  },
+  "source": "https://www.tarleton.edu/institutional-data-analytics/wp-content/uploads/sites/397/2025/05/CDS-2024-2025.pdf"
+ },
+ {
+  "id": "221847",
+  "name": "Tennessee Technological University",
+  "field": "sanity",
+  "problems": [
+   "admit rate 0.368 far from IPEDS 0.832"
+  ],
+  "values": {
+   "applicants": null,
+   "admitted": null,
+   "enrolled": null,
+   "sat25": 1040,
+   "sat50": 1160,
+   "sat75": 1270,
+   "act25": 21,
+   "act50": 24,
+   "act75": 27,
+   "gpa_avg": 3.72
+  },
+  "source": "https://www.tntech.edu/iare/pdf/institutional_research/CDS-PDF-2025-2026_ADA.pdf"
+ },
+ {
+  "id": "228723",
+  "name": "Texas A&M University-College Station",
+  "field": "campus_scope",
+  "source": "https://abpa.tamu.edu/getattachment/3ef3380e-0c01-4ac3-bad5-185eb51fa208/CDS-PDF-2025-2026_TAMU_FINAL.pdf"
+ },
+ {
+  "id": "228705",
+  "name": "Texas A&M University-Kingsville",
+  "field": "campus_scope",
+  "source": "https://www.tamuk.edu/pes/_files_oir/CDS_reports/2024-2025_TAMUK_CDS.pdf"
+ },
+ {
+  "id": "459949",
+  "name": "Texas A&M University-San Antonio",
+  "field": "campus_scope",
+  "source": "https://www.tamusa.edu/office-institutional-research/documents/CDS-PDF-2025-2026-Excel_Template_updated_final_2.xlsx"
+ },
+ {
+  "id": "187134",
+  "name": "The College of New Jersey",
+  "field": "sanity",
+  "problems": [
+   "gpa out of range"
+  ],
+  "values": {
+   "applicants": 12793,
+   "admitted": 7865,
+   "enrolled": 1439,
+   "sat25": 1140,
+   "sat50": 1235,
+   "sat75": 1330,
+   "act25": 25,
+   "act50": 28,
+   "act75": 30,
+   "gpa_avg": null
+  },
+  "source": "https://api.quadfile.org/storage/v1/object/public/sources/the-college-of-new-jersey/2025-26/18cd33eae475ecd1812f25316d8bc9a45bcb8801ef283d9d7c30d7de92951bdb.pdf"
+ },
+ {
+  "id": "221740",
+  "name": "The University of Tennessee-Chattanooga",
+  "field": "campus_scope",
+  "source": "https://www.utc.edu/sites/default/files/2026-09/cds-2025-2026.pdf"
+ },
+ {
+  "id": "221759",
+  "name": "The University of Tennessee-Knoxville",
+  "field": "campus_scope",
+  "source": "https://irsa.utk.edu/wp-content/uploads/sites/5/2026/07/CDS_2025-26_All__-1.pdf"
+ },
+ {
+  "id": "228787",
+  "name": "The University of Texas at Dallas",
+  "field": "sanity",
+  "problems": [
+   "gpa out of range"
+  ],
+  "values": {
+   "applicants": 31789,
+   "admitted": 20704,
+   "enrolled": 4196,
+   "sat25": 1170,
+   "sat50": 1280,
+   "sat75": 1390,
+   "act25": 24,
+   "act50": 28,
+   "act75": 32,
+   "gpa_avg": null
+  },
+  "source": "https://drive.usercontent.google.com/download?id=1cigaguVyYb-5dDGoizNviBdvfunLmx4n&export=download"
+ },
+ {
+  "id": "200800",
+  "name": "University of Akron Main Campus",
+  "field": "sanity",
+  "problems": [
+   "applicants < 30"
+  ],
+  "values": {
+   "applicants": 0,
+   "admitted": 0,
+   "enrolled": 2169,
+   "sat25": 960,
+   "sat50": 1080,
+   "sat75": 1200,
+   "act25": 17,
+   "act50": 21,
+   "act75": 25,
+   "gpa_avg": 3.47
+  },
+  "source": "https://www.uakron.edu/ir/docs/CDS/CDS%202025-2026%20University%20of%20Akron%20Main%20Campus.pdf"
+ },
+ {
+  "id": "445188",
+  "name": "University of California-Merced",
+  "field": "sanity",
+  "problems": [
+   "admit rate 0.915 far from IPEDS 0.392"
+  ],
+  "values": {
+   "applicants": null,
+   "admitted": null,
+   "gpa_avg": 3.57
+  },
+  "source": "https://api.quadfile.org/storage/v1/object/public/sources/university-of-california-merced/2024-25/964189dbfb1c0962d7608f418ad292addf55963ecc721ff857f9f041e52d6e5f.xlsx"
+ },
+ {
+  "id": "224323",
+  "name": "University of Dallas",
+  "field": "sanity",
+  "problems": [
+   "applicants < 30"
+  ],
+  "values": {
+   "applicants": 0,
+   "admitted": 0,
+   "enrolled": 370,
+   "sat25": 1155,
+   "sat50": 1270,
+   "sat75": 1375,
+   "act25": 23,
+   "act50": 27,
+   "act75": 30,
+   "gpa_avg": 3.96
+  },
+  "source": "https://udallas.edu/offices-services/institutional-effectiveness/_documents/CDS_2025-26.pdf"
+ },
+ {
+  "id": "225414",
+  "name": "University of Houston-Clear Lake",
+  "field": "campus_scope",
+  "source": "https://www.uhcl.edu/about/administrative-offices/institutional-effectiveness/documents/documents-institutional-effectiveness/campus-facts-pdfs/cds-2024-2025-final.xlsx"
+ },
+ {
+  "id": "163268",
+  "name": "University of Maryland-Baltimore County",
+  "field": "campus_scope",
+  "source": "https://public.boxcloud.com/d/1/b1!qX9rFBISY3MneG5q_lrEsM1eIS-E4OnZ4BLOC9Gs1oyoULlrDr_G0g8i9VVQfSW-rsVY0uFZCVXTcZ8PcTlTfREOEQ9eV4jyU34_xK69mHvHpt3XU93pBGXd7FIUpunadxvJQwkfuuKKCAh-qfjkSrVb1TLZDPB9z3pB1PP8-zsiP5-hnbdntxyIvchCHHQ-DIm0_c-iN2YoFr54A3tOn5FSyYFUXV-jMJb3a0pLiNlKcuyBfr9mv--raBJ-JpkyhqohllmpXglhwiPT7vfoNHYHmcR4LVJrOnbCvotfuK2R3K6B9jYTM1LZ1OJDrdjJrEj0O0VemMSBd1jNWTA7xdMgqtqcSU5rJe-p8oRbzsSKEJMuK3NxX35IlWNztPL5pmoNTNr56SuQq1uT9RAJHVchqyB92RiR9ptwfS_fvumvHroaAwUaXuFU0CpU0g24vxmqW20RF26XOap8VgIj6MkHus_irproe4wvnRksfQ4nM93fijLgAIsLfmizznDsKduckMU5lKzYmpNu1QQkAksnxSoqa1wxcXyt1DoC8pzDpEovrsWMMr-aOGFEiEj9NBm8N8ljCnW2qDtd0Zb5gJxeW8BbYdQhTyNoSttMa_inhDHFreGhcHFiMBZBa0Q8ta5k1WEvqG_cyiwtAm5zqbrP9qMYG9ke2uCkjJ86I5PPabJol5H0hDYcPz9DeHeSuDT5Tb--qipiLkgxLOJRVeII66xr6G2Enf1yn5_o3j468yTzmtsAYo9rfEnpMKlWpWQkhzqBWTPkVXS0-B1t6GA79tyiaYJd-yU22RBV-aMSyxH3f5qcp7s-f681CCzAJot-h3T72btXvMlBHtoEE_rBXm3-uhTkwKf3IDfhG1ujDjUyWAoHBosm_i_fY92inBxP6wQAxx_vPbLGfQGNGQZC3PXiC0dxJJa48VfgZtqy7H3_pzzmvsQl-4QzhYTNL58DxO8A7RgBG1Yvio2pq5WGQpW8gEM9Eo3tNZHpepg-8JWGvR8SUBqs0fW2sBtPsx6-KuGeROw4M78sNlLoWy4ShmLxsQ-ny001pw3i02FAu3XMGeOKtJZ5iI1Hr-js6y1OXOkywXLyDpKVtvlFTDo3QdwIs0Kdvs0AzToiMRHlB0ntW5j4HE62NA1jNFNL4ho2aWnRloOnphoB3In4YVFMBgUfWUmxNDt6pQJq6z9McNCHOs7F3gGJfWKNB8e10me9LNuKKVRH5EDjWWKGZGQ-pKQwjrttSPtmgd74HdR_UHS4YhgH6FNKlQxoQ520WCYW6JMPaDPATP2gqGC6AswRvYoolzj3pzO4EDZclPz40nxHhmMnrnTiE7_a3xFnDgQj99mvvNIBNO9qaRHAW_1mL43rl4c54kjKxbRYtrbp006ZAmppBYgAqgfVDH-rvAe0tKjH64OLjzr2vZpXhRlQ225un_9NZ4XiVua51vJ7eg1wOQHPUivnjUyZsvfaLhSqnLG0sjtz0dclwk98HYTavgWFfv5itld1xOOYpmnuU44ILOogBCXum8MFIddkO2_-VmQAs4DC/download"
+ },
+ {
+  "id": "166629",
+  "name": "University of Massachusetts-Amherst",
+  "field": "campus_scope",
+  "source": "https://www.umass.edu/uair/media/1062/download"
+ },
+ {
+  "id": "167987",
+  "name": "University of Massachusetts-Dartmouth",
+  "field": "campus_scope",
+  "source": "https://www.umassd.edu/media/umassdartmouth/institutional-research/CDS-2024-2025-20250602.pdf"
+ },
+ {
+  "id": "166513",
+  "name": "University of Massachusetts-Lowell",
+  "field": "campus_scope",
+  "source": "https://www.uml.edu/docs/CDS-PDF-2025-2026_tcm18-425277.pdf"
+ },
+ {
+  "id": "171137",
+  "name": "University of Michigan-Dearborn",
+  "field": "campus_scope",
+  "source": "https://umdearborn.edu/sites/default/files/unmanaged/pdf/ire/cds-2024-2025.pdf"
+ },
+ {
+  "id": "171146",
+  "name": "University of Michigan-Flint",
+  "field": "campus_scope",
+  "source": "https://drive.usercontent.google.com/download?id=15mJs4jKML-Z_FF649KWTzgbnLlQpaHR2&export=download"
+ },
+ {
+  "id": "174075",
+  "name": "University of Minnesota-Crookston",
+  "field": "sanity",
+  "problems": [
+   "admit rate 0.875 far from IPEDS 0.584"
+  ],
+  "values": {
+   "applicants": 1421,
+   "admitted": 1243,
+   "enrolled": 215
+  },
+  "source": "https://api.quadfile.org/storage/v1/object/public/sources/university-of-minnesota-crookston/2025-26/b92406141e31ae5969dbf86ea7db0fe578bc1007c7af190205bed55c45105631.xlsx"
+ },
+ {
+  "id": "174075",
+  "name": "University of Minnesota-Crookston",
+  "field": "campus_scope",
+  "source": "https://doc-08-60-sheets.googleusercontent.com/export/3ropqptqom1b57lc45egbob1oo/ogsbtg862kvaidt236l5d49l4o/1795754830000/105250506097979753968/*/1KKhtn7E_gEiYCVVuszlv-wGSz6JKXxI-m23zNX-RwGo?format=xlsx"
+ },
+ {
+  "id": "174233",
+  "name": "University of Minnesota-Duluth",
+  "field": "campus_scope",
+  "source": "https://doc-10-60-sheets.googleusercontent.com/export/3ropqptqom1b57lc45egbob1oo/5f0oqa2a4gvi2v37jt4vj87k6k/1795754860000/105250506097979753968/*/1adnqZlCAKzddCsxc-jqGm5svbrjHG2sS?format=xlsx"
+ },
+ {
+  "id": "178396",
+  "name": "University of Missouri-Columbia",
+  "field": "sanity",
+  "problems": [
+   "admit rate 1.366 far from IPEDS 0.770",
+   "admitted>applicants",
+   "gpa out of range"
+  ],
+  "values": {
+   "applicants": null,
+   "admitted": null,
+   "act25": 23,
+   "act50": 26,
+   "act75": 30,
+   "gpa_avg": null
+  },
+  "source": "https://drive.usercontent.google.com/download?id=1NbaWvHf-4bYOTiKZcqYC01uraioI4u5q&export=download"
+ },
+ {
+  "id": "178396",
+  "name": "University of Missouri-Columbia",
+  "field": "campus_scope",
+  "source": "https://drive.usercontent.google.com/download?id=1NbaWvHf-4bYOTiKZcqYC01uraioI4u5q&export=download"
+ },
+ {
+  "id": "178402",
+  "name": "University of Missouri-Kansas City",
+  "field": "campus_scope",
+  "source": "https://www.umkc.edu/data/docs/cds_2025_2026.pdf"
+ },
+ {
+  "id": "178420",
+  "name": "University of Missouri-St Louis",
+  "field": "campus_scope",
+  "source": "https://www.umsl.edu/~ir/common-data-set/pdf-archive/cds_2025_rv.pdf"
+ },
+ {
+  "id": "181464",
+  "name": "University of Nebraska-Lincoln",
+  "field": "campus_scope",
+  "source": "https://doc-14-60-sheets.googleusercontent.com/export/54bogvaave6cua4cdnls17ksc4/380n0e3po8enfh10feh6su4q5s/1776620110000/105250506097979753968/*/1k_zsYE-S_P_unRzwgWFoSqxDs8Bs0efc?format=xlsx"
+ },
+ {
+  "id": "182281",
+  "name": "University of Nevada-Las Vegas",
+  "field": "campus_scope",
+  "source": "https://it.unlv.edu/sites/default/files/assets/ir/UNLV_common_dataset_2025-2026.pdf"
+ },
+ {
+  "id": "182290",
+  "name": "University of Nevada-Reno",
+  "field": "applicants",
+  "mine": 7621.0,
+  "quadfile": 19136.0,
+  "source": "https://dataden.unr.edu/Resources/CDS/CDS_2025-2026.pdf"
+ },
+ {
+  "id": "182290",
+  "name": "University of Nevada-Reno",
+  "field": "admitted",
+  "mine": 68.0,
+  "quadfile": 15908.0,
+  "source": "https://dataden.unr.edu/Resources/CDS/CDS_2025-2026.pdf"
+ },
+ {
+  "id": "182290",
+  "name": "University of Nevada-Reno",
+  "field": "enrolled",
+  "mine": 24.0,
+  "quadfile": 3747.0,
+  "source": "https://dataden.unr.edu/Resources/CDS/CDS_2025-2026.pdf"
+ },
+ {
+  "id": "182290",
+  "name": "University of Nevada-Reno",
+  "field": "campus_scope",
+  "source": "https://dataden.unr.edu/Resources/CDS/CDS_2025-2026.pdf"
+ },
+ {
+  "id": "101879",
+  "name": "University of North Alabama",
+  "field": "sanity",
+  "problems": [
+   "admit rate 0.701 far from IPEDS 0.965"
+  ],
+  "values": {
+   "applicants": 6847,
+   "admitted": 4800,
+   "enrolled": 1094,
+   "sat25": 1018,
+   "sat50": 1110,
+   "sat75": 1250,
+   "act25": 20,
+   "act50": 23,
+   "act75": 27,
+   "gpa_avg": 3.6
+  },
+  "source": "https://www.una.edu/research/Institutional%20Data/una-common-data-set-2025-2026.pdf"
+ },
+ {
+  "id": "207500",
+  "name": "University of Oklahoma-Norman Campus",
+  "field": "campus_scope",
+  "source": "https://www.ou.edu/content/dam/irr/docs/common-data-sets/norman-campus-only/2025-26-nc/University%20of%20Oklahoma,%202025-26%20CDS.pdf"
+ },
+ {
+  "id": "209551",
+  "name": "University of Oregon",
+  "field": "enrolled",
+  "mine": 4991.0,
+  "quadfile": 5009.0,
+  "source": "https://api.quadfile.org/storage/v1/object/public/sources/university-of-oregon/2025-26/a650fb1af80a687cc48dcae75b8d8e4a8f525fd1cd997e08a7c1f99ad60f912d.pdf"
+ },
+ {
+  "id": "215293",
+  "name": "University of Pittsburgh-Pittsburgh Campus",
+  "field": "campus_scope",
+  "source": "https://www.ir.pitt.edu/sites/default/files/2026-09/2025-2026%20Pittsburgh%20Common%20Data%20Set.pdf"
+ },
+ {
+  "id": "130314",
+  "name": "University of Saint Joseph",
+  "field": "sat25",
+  "mine": 972.0,
+  "quadfile": 972.5,
+  "source": "https://www.usj.edu/wp-content/uploads/2026/07/2026.04.07-CDS-for-US-News-Upload-25-26-v02-1.pdf"
+ },
+ {
+  "id": "102094",
+  "name": "University of South Alabama",
+  "field": "sanity",
+  "problems": [
+   "admit rate 0.945 far from IPEDS 0.655"
+  ],
+  "values": {
+   "applicants": 10360,
+   "admitted": 9795,
+   "enrolled": null,
+   "sat25": 1010,
+   "sat50": 1090,
+   "sat75": 1200,
+   "act25": 20,
+   "act50": 23,
+   "act75": 26,
+   "gpa_avg": 3.75
+  },
+  "source": "https://www.southalabama.edu/departments/institutionalresearch/resources/usa-cds-2025-2026.pdf"
+ },
+ {
+  "id": "218663",
+  "name": "University of South Carolina-Columbia",
+  "field": "campus_scope",
+  "source": "http://oiraa.dw.sc.edu/cds/cds2024/CDS_2024-2025.pdf"
+ },
+ {
+  "id": "377555",
+  "name": "University of Washington-Bothell Campus",
+  "field": "act25",
+  "mine": 23.0,
+  "quadfile": 23.5,
+  "source": "https://finance.uw.edu/iads/files/docs/ipeds/common_data_set/cds_2025-2026_bothell.pdf"
+ },
+ {
+  "id": "377555",
+  "name": "University of Washington-Bothell Campus",
+  "field": "act75",
+  "mine": 30.0,
+  "quadfile": 30.5,
+  "source": "https://finance.uw.edu/iads/files/docs/ipeds/common_data_set/cds_2025-2026_bothell.pdf"
+ },
+ {
+  "id": "377555",
+  "name": "University of Washington-Bothell Campus",
+  "field": "campus_scope",
+  "source": "https://finance.uw.edu/iads/files/docs/ipeds/common_data_set/cds_2025-2026_bothell.pdf"
+ },
+ {
+  "id": "377564",
+  "name": "University of Washington-Tacoma Campus",
+  "field": "campus_scope",
+  "source": "https://finance.uw.edu/iads/files/docs/ipeds/common_data_set/cds_2025-2026_tacoma.pdf"
+ },
+ {
+  "id": "141334",
+  "name": "University of West Georgia",
+  "field": "sanity",
+  "problems": [
+   "admit rate 0.799 far from IPEDS 0.494"
+  ],
+  "values": {
+   "applicants": null,
+   "admitted": null,
+   "enrolled": null,
+   "sat25": 940,
+   "sat50": 1010,
+   "sat75": 1130,
+   "act25": 17,
+   "act50": 19,
+   "act75": 22,
+   "gpa_avg": 3.44
+  },
+  "source": "https://www.westga.edu/assets/iea/docs/cds-reports/cds-f2025.pdf"
+ },
+ {
+  "id": "240268",
+  "name": "University of Wisconsin-Eau Claire",
+  "field": "sanity",
+  "problems": [
+   "admit rate 0.385 far from IPEDS 0.761"
+  ],
+  "values": {
+   "applicants": 6785,
+   "admitted": 2612,
+   "enrolled": 1742,
+   "sat25": 1050,
+   "sat50": 1150,
+   "sat75": 1280,
+   "act25": 22,
+   "act50": 25,
+   "act75": 28,
+   "gpa_avg": 3.64
+  },
+  "source": "https://www.uwec.edu/sites/default/files/2025-11/CDS2025-2026.pdf"
+ },
+ {
+  "id": "240268",
+  "name": "University of Wisconsin-Eau Claire",
+  "field": "campus_scope",
+  "source": "https://www.uwec.edu/sites/default/files/2025-11/CDS2025-2026.pdf"
+ },
+ {
+  "id": "240277",
+  "name": "University of Wisconsin-Green Bay",
+  "field": "campus_scope",
+  "source": "https://www.uwgb.edu/getmedia/e4d65779-195e-47a8-95a8-b4e72bc34978/CDS-2025-2026.xlsx"
+ },
+ {
+  "id": "240365",
+  "name": "University of Wisconsin-Oshkosh",
+  "field": "campus_scope",
+  "source": "https://www.uwosh.edu/oir/wp-content/uploads/sites/109/2026/11/UW-Oshkosh-CDS-2025-2026.pdf"
+ },
+ {
+  "id": "240374",
+  "name": "University of Wisconsin-Parkside",
+  "field": "campus_scope",
+  "source": "https://www.uwp.edu/wp-content/uploads/2026/07/CDS_2024-25-UW-Parkside.pdf"
+ },
+ {
+  "id": "240480",
+  "name": "University of Wisconsin-Stevens Point",
+  "field": "campus_scope",
+  "source": "https://www.uwsp.edu/office-of-institutional-research-and-effectiveness/wp-content/uploads/sites/86/2026/08/UWSP-CDS-2025-26.pdf"
+ },
+ {
+  "id": "107558",
+  "name": "University of the Ozarks",
+  "field": "sanity",
+  "problems": [
+   "admit rate 0.917 far from IPEDS 0.581"
+  ],
+  "values": {
+   "applicants": 1438,
+   "admitted": 1319,
+   "enrolled": 228,
+   "sat25": 910,
+   "sat50": 1040,
+   "sat75": 1180,
+   "act25": 17,
+   "act50": 21,
+   "act75": 24,
+   "gpa_avg": 3.53
+  },
+  "source": "https://ozarks.edu/wp-content/uploads/CDS_2025-2026.pdf"
+ },
+ {
+  "id": "120883",
+  "name": "University of the Pacific",
+  "field": "sanity",
+  "problems": [
+   "admit rate 0.691 far from IPEDS 0.949"
+  ],
+  "values": {
+   "applicants": 8656,
+   "admitted": 5977,
+   "enrolled": 676,
+   "sat25": 1220,
+   "sat50": 1355,
+   "sat75": 1453,
+   "act25": 26,
+   "act50": 30,
+   "act75": 34,
+   "gpa_avg": 3.61
+  },
+  "source": "https://www.pacific.edu/sites/default/files/users/user777/2025_26_CDS_Full_Form_.pdf"
+ },
+ {
+  "id": "240107",
+  "name": "Viterbo University",
+  "field": "enrolled",
+  "mine": 196.0,
+  "quadfile": 197.0,
+  "source": "https://api.quadfile.org/storage/v1/object/public/sources/viterbo-university/2025-26/d81762474cb1c8eec03e0ece1d19f8c98618e28ff1c26262c782b35ee9c387b8.pdf"
+ },
+ {
+  "id": "164216",
+  "name": "Washington College",
+  "field": "sanity",
+  "problems": [
+   "admit rate 0.938 far from IPEDS 0.655"
+  ],
+  "values": {
+   "applicants": 3512,
+   "admitted": 3294,
+   "enrolled": 271,
+   "sat25": 1080,
+   "sat50": 1240,
+   "sat75": 1310,
+   "act25": 22,
+   "act50": 24,
+   "act75": 30,
+   "gpa_avg": 3.59
+  },
+  "source": "https://www.washcoll.edu/people_departments/offices/institutional-research/common_data_sets_cds/common-data-set-2025-2026-use.pdf"
+ },
+ {
+  "id": "229814",
+  "name": "West Texas A & M University",
+  "field": "sanity",
+  "problems": [
+   "admit rate 0.668 far from IPEDS 0.973"
+  ],
+  "values": {
+   "applicants": 7270,
+   "admitted": 4857,
+   "enrolled": 1197,
+   "sat25": 950,
+   "sat50": 1050,
+   "sat75": 1150,
+   "act25": 18,
+   "act50": 20,
+   "act75": 23,
+   "gpa_avg": 3.61
+  },
+  "source": "https://www.wtamu.edu/_files/docs/academics/Institutional%20Research/CDS.pdf"
+ },
+ {
+  "id": "128391",
+  "name": "Western Colorado University",
+  "field": "enrolled",
+  "mine": 404.0,
+  "quadfile": 402.0,
+  "source": "https://api.quadfile.org/storage/v1/object/public/sources/western-colorado-university/2025-26/eb2bf7faf327e805984fbd8d81b73206ba851e2d0acb262b0ecff56df8eb5010.xlsx"
+ }
+]
