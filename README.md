@@ -10,6 +10,7 @@
 | `schools.json` | 학교 자료 (출처·연도 포함) |
 | `worker/` | AI 평가 서버 (Cloudflare Worker), 채점 기준표 `rubric.md` |
 | `check.mjs` | 자가 검사: `node check.mjs` |
+| `scripts/build-school-pages.mjs` | 검색 유입용 학교별 공개 페이지(`schools/`)와 `sitemap.xml` 생성. `schools.json`을 고친 뒤 `node scripts/build-school-pages.mjs` 다시 실행 |
 
 ## 내 컴퓨터에서 보기
 ```
