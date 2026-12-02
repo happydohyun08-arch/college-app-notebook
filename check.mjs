@@ -391,7 +391,7 @@ console.log("fit check passed");
 
 // GPA만, 또는 시험 점수만 넣어도 자료 없는 학교까지 분류된다 (추정 표시)
 {
-  const { addEstimates } = await import("./logic.js");
+  const { addEstimates, GPA_MIN_N } = await import("./logic.js");
   const list = addEstimates(JSON.parse(fs.readFileSync(new URL("./schools.json", import.meta.url), "utf8")));
   const unknown = (p) => list.filter((s) => classify(p, s).label === "Unknown").length;
   assert.equal(unknown({ gpa: "3.8" }), 0, "GPA only classifies every school");
@@ -400,7 +400,17 @@ console.log("fit check passed");
   const noTest = list.find((s) => s.admit_rate > 0.5 && !s.sat25 && !s.act25 && s.test_policy !== "not_considered");
   assert.ok(classify({ sat: "1450" }, noTest).reasons.includes("r_estimated"));
   assert.ok(!classify({ sat: "1450" }, list.find((s) => s.name === "Swarthmore College")).reasons.includes("r_estimated"));
-  assert.equal(classify({ gpa: "3.2" }, noTest).label, "Reach", "low GPA vs estimate");
+  assert.equal(classify({ gpa: String(noTest.est.gpa_avg - 0.35) }, noTest).label, "Reach", "far below the estimate");
+  assert.equal(classify({ gpa: String(noTest.est.gpa_avg - 0.25) }, noTest).label, "Target", "an estimate alone does not make a small gap Reach");
+  // 평균 GPA 중앙값은 CDS 값이 GPA_MIN_N곳 이상인 구간에서만 쓴다 (몇 곳뿐이면 학교 하나에 수백 곳 분류가 뒤집힌다).
+  const few = addEstimates([...Array(GPA_MIN_N - 1)].map(() => ({ admit_rate: 0.4, gpa_avg: 4.0 })).concat([{ admit_rate: 0.4 }]));
+  assert.equal(few.at(-1).est.gpa_avg, 3.75, "too few CDS GPAs: fall back");
+  const many = addEstimates([...Array(GPA_MIN_N)].map(() => ({ admit_rate: 0.4, gpa_avg: 3.95 })).concat([{ admit_rate: 0.4 }]));
+  assert.equal(many.at(-1).est.gpa_avg, 3.95, "enough CDS GPAs: use their median");
+  // 학교가 발표한 평균: 합격률 50% 이상이면 0.3까지, 그 밖에는 0.15까지 '조금 낮음'.
+  assert.equal(classify({ gpa: "3.7" }, { admit_rate: 0.7, gpa_avg: 3.9 }).label, "Target", "70% admit, 0.2 under the reported average");
+  assert.equal(classify({ gpa: "3.7" }, { admit_rate: 0.3, gpa_avg: 3.9 }).label, "Reach", "30% admit, 0.2 under the reported average");
+  assert.equal(classify({ gpa: "3.5" }, { admit_rate: 0.7, gpa_avg: 3.9 }).label, "Reach", "70% admit, 0.4 under the reported average");
   assert.ok(STR.ko.r_estimated && STR.en.r_estimated);
   console.log("estimate check passed");
 }

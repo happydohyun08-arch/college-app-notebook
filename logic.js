@@ -20,8 +20,13 @@ function testPosition(st, sc) {
 const BINS = [0.15, 0.3, 0.5, 0.7, 0.85, 1.01];
 const binOf = (r) => BINS.findIndex((b) => r < b);
 // ponytail: 합격자 평균 GPA는 공개 자료가 거의 없어(IPEDS에 없음) 합격률 구간별 대략값을 쓴다.
-// CDS 평균 GPA가 3곳 미만인 구간에서만 쓰는 대체값. CDS가 모이면 아래 addEstimates가 실제 중앙값을 쓴다.
+// CDS 평균 GPA가 GPA_MIN_N곳 미만인 구간에서만 쓰는 대체값. CDS가 모이면 아래 addEstimates가 실제 중앙값을 쓴다.
+// 몇 곳뿐인 중앙값은 학교 하나가 바뀌어도 크게 흔들려 수백 곳의 분류가 한꺼번에 뒤집힌다 (3곳 기준일 때 30~50% 구간 3.75 → 3.91).
 const GPA_BY_BIN = [3.9, 3.85, 3.75, 3.65, 3.5, 3.4];
+export const GPA_MIN_N = 10;
+// 평균과의 차이가 이만큼을 넘으면 GPA가 '낮음'(→ Reach). 평균은 합격자 평균이라 합격자 절반은 그보다 낮다.
+// 추정 평균(오차가 큼)이거나 지원자 절반 이상을 뽑는 학교면 더 넓게 본다.
+const GPA_TOL = 0.15, GPA_TOL_WIDE = 0.3;
 
 /** 점수 자료가 없는 학교에 추정값(est)을 붙인다. 같은 합격률 구간 학교들의 중앙값. 학교 목록을 불러온 뒤 한 번 부른다. */
 export function addEstimates(schools) {
@@ -30,8 +35,8 @@ export function addEstimates(schools) {
   const table = by.map((list, i) => ({
     sat25: med(list.filter((s) => s.sat25).map((s) => s.sat25)), sat75: med(list.filter((s) => s.sat75).map((s) => s.sat75)),
     act25: med(list.filter((s) => s.act25).map((s) => s.act25)), act75: med(list.filter((s) => s.act75).map((s) => s.act75)),
-    // 같은 구간에 CDS로 확인한 평균 GPA(4.0 이하)가 3곳 이상이면 그 중앙값, 아니면 대략값.
-    gpa_avg: ((g) => (g.length >= 3 ? med(g) : GPA_BY_BIN[i]))(list.filter((s) => s.gpa_avg).map((s) => s.gpa_avg)),
+    // 같은 구간에 CDS로 확인한 평균 GPA(4.0 이하)가 GPA_MIN_N곳 이상이면 그 중앙값, 아니면 대략값.
+    gpa_avg: ((g) => (g.length >= GPA_MIN_N ? med(g) : GPA_BY_BIN[i]))(list.filter((s) => s.gpa_avg).map((s) => s.gpa_avg)),
   }));
   for (const s of schools) if (s.admit_rate != null) s.est = table[binOf(s.admit_rate)];
   return schools;
@@ -54,7 +59,8 @@ export function classify(st, sc) {
   const gpa = num(st.gpa);
   const avg = sc.gpa_avg || (gpa ? est.gpa_avg : null);
   if (gpa && !sc.gpa_avg && avg) estimated = true;
-  const g = gpa && avg ? (gpa >= avg ? "ok" : gpa >= avg - 0.15 ? "near" : "below") : null;
+  const tol = !sc.gpa_avg || sc.admit_rate >= 0.5 ? GPA_TOL_WIDE : GPA_TOL;
+  const g = gpa && avg ? (gpa >= avg ? "ok" : gpa >= avg - tol ? "near" : "below") : null;
   if (test == null && g == null) return { label: "Unknown", reasons: [ignoreTests ? "r_need_gpa_test_blind" : "r_need_scores"] };
 
   const reasons = ignoreTests ? ["r_test_blind"] : [];
