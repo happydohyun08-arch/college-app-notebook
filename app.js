@@ -1210,7 +1210,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     card.addEventListener("pointerleave", () => { card.style.setProperty("--tx", "0deg"); card.style.setProperty("--ty", "0deg"); });
   }
   const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { const n = e.target; n.classList.add("in"); io.unobserve(n); setTimeout(() => (n.style.transitionDelay = ""), 1200); } }, { threshold: 0.15 });
-  document.querySelectorAll("#landing .band > h2, #landing .band > p.sub, .tile, .steps > div, .closing h2").forEach((n, i) => {
+  document.querySelectorAll("#landing .preview .frame, #landing .band > h2, #landing .band > p.sub, .tile, .steps > div, .closing h2").forEach((n, i) => {
     n.classList.add("reveal");
     n.style.transitionDelay = n.classList.contains("tile") || n.parentElement.classList.contains("steps") ? `${(i % 4) * 80}ms` : "";
     io.observe(n);
