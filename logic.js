@@ -1,4 +1,5 @@
 // 화면과 상관없는 계산만 모은 파일. check.mjs가 이 파일을 검사한다.
+import { cleanPrefs } from "./recommend.js";
 
 const num = (v) => {
   const n = Number(v);
@@ -223,7 +224,7 @@ export function totalHours(a) {
 
 /** 저장된 글이나 가져온 백업 파일을 정해진 모양으로만 받아들인다. 모양이 틀리면 throw. */
 export function loadData(raw) {
-  const empty = { ageOk: false, consent: null, lang: "", role: "student", savedAt: "", profile: {}, activities: [], honors: [], apps: [], essays: [] };
+  const empty = { ageOk: false, consent: null, lang: "", role: "student", savedAt: "", profile: {}, prefs: cleanPrefs(null), activities: [], honors: [], apps: [], essays: [] };
   if (!raw) return empty;
   const o = JSON.parse(raw);
   if (!o || typeof o !== "object" || Array.isArray(o)) throw new Error("not a backup file");
@@ -243,6 +244,7 @@ export function loadData(raw) {
     role: roleOf(o),
     savedAt: s(o.savedAt, 40),
     profile,
+    prefs: cleanPrefs(o.prefs), // 추천 탭 설문 응답
     activities: arr(o.activities, MAX_ACTIVITIES).map((a) => ({
       id: id(a?.id), type: s(a?.type, 60), position: s(a?.position, 50), org: s(a?.org, 100), desc: s(a?.desc, 150),
       grades: pick(a?.grades, ["9", "10", "11", "12", "PG"]), timing: s(a?.timing, 10),
@@ -266,7 +268,7 @@ export function loadData(raw) {
 // ---------- 드라이브 동기화 결정 ----------
 // 학생이 쓴 내용만 비교한다 (동의·언어·저장 시각은 빼고).
 // 역할도 비교한다: 카운슬러는 학생 자료가 비어 있어도 역할만은 드라이브에 올라가야 다른 기기에서 이어진다.
-const content = (d) => JSON.stringify([d.profile, d.activities, d.honors, d.apps, d.essays, roleOf(d)]);
+const content = (d) => JSON.stringify([d.profile, d.activities, d.honors, d.apps, d.essays, roleOf(d), cleanPrefs(d.prefs)]);
 export const isEmptyData = (d) =>
   roleOf(d) === "student" && !d.activities.length && !d.honors.length && !d.apps.length && !d.essays.length && !Object.values(d.profile).some((v) => String(v ?? "").trim());
 /**
