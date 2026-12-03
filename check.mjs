@@ -1317,6 +1317,30 @@ for (const id of ["ko-4", "en-4"]) assert.ok(fs.readFileSync(new URL("./privacy.
   assert.equal(fitRank({ ...ans, major: "" }, fake, x).error, "majorRequired");
   assert.equal(fitRank({ ...ans, budget: 0 }, fake, x).error, "budgetInvalid");
   assert.equal(fitRank({ ...ans, region: "mars" }, fake, x).rows[1].parts.length, 3, "unknown answers are ignored");
+  // 유학생 장학금: 학교 페이지(aid) 먼저, 없으면 CDS H6(ia)
+  const { aidOf, aidKind, overall } = await import("./recommend.js");
+  assert.deepEqual(aidOf({ aid: { intl_aid: true, intl_avg: 30000, intl_n: 5 } }, { ia: { h: 0 } }).has, true, "school page beats CDS");
+  assert.equal(aidOf({ aid: { intl_aid: null } }, { ia: { h: 1, a: 9000, n: 3 } }).avg, 9000, "CDS when the page is blank");
+  assert.equal(aidKind(aidOf({}, {})), "unknown");
+  const rich = [{ id: "6", name: "F", state: "MA", admit_rate: 0.3, aid: { intl_aid: true, intl_avg: 40000 } }, { id: "7", name: "G", state: "MA", admit_rate: 0.3, aid: { intl_aid: true, intl_avg: 5000 } },
+    { id: "8", name: "H", state: "MA", admit_rate: 0.3, aid: { intl_aid: true, intl_full_need: true } }, { id: "9", name: "I", state: "MA", admit_rate: 0.3, aid: { intl_aid: false } }, { id: "10", name: "J", state: "MA", admit_rate: 0.3, aid: { intl_aid: true } }];
+  const rx = Object.fromEntries(["6", "7", "8", "9", "10"].map((id) => [id, { m: { cs: 9 }, ug: 3000, tf: 70000, rb: 20000 }]));
+  assert.deepEqual(fitRank(ans, rich, rx).rows.map((r) => r.s.name), [], "no aid needed: over budget is left out");
+  out = fitRank({ ...ans, aid: true }, rich, rx);
+  assert.deepEqual(out.rows.map((r) => r.s.name).sort(), ["F", "H", "J"], "aid needed: kept if full need, average aid closes the gap, or the amount is unknown");
+  const by = Object.fromEntries(out.rows.map((r) => [r.s.name, r]));
+  assert.equal(by.F.net, 50000); assert.ok(by.F.ov.notes.some((n) => n.k === "ov_aid_closes"));
+  assert.ok(by.H.ov.notes.some((n) => n.k === "ov_full_need"));
+  assert.ok(by.J.ov.notes.some((n) => n.k === "ov_aid_amt_unknown") && by.J.ov.pts < by.F.ov.pts, "unknown amount ranks lower");
+  // 종합평가: 적합도 + 합격 가능성 + 비용(+장학금)
+  const fakeClassify = (sc, s) => ({ label: s.admit_rate < 0.15 ? "Reach" : "Safety" });
+  const ev = fitRank({ ...ans, scores: { gpa: "3.9" } }, fake, x, fakeClassify).rows[0];
+  assert.equal(ev.label, "Safety"); assert.equal(ev.ov.pts, 4, "fit 10 (+2), Safety (+1), in budget (+1)"); assert.equal(ev.ov.grade, 3);
+  assert.equal(fitRank(ans, fake, x, fakeClassify).rows[0].label, null, "no scores, no label");
+  const sel = overall({ score: 10, label: "Reach", s: { admit_rate: 0.05 }, cost: 50000, aid: { has: false } }, { budget: 60000, aid: true });
+  assert.equal(sel.pts, 2 - 2 + 1 - 1, "very selective Reach and no aid while aid is needed"); assert.equal(sel.grade, 1);
+  assert.equal(overall({ score: 3, label: "Reach", s: { admit_rate: 0.4 }, cost: null, aid: { has: null } }, { budget: 60000, aid: true }).grade, 0);
+  assert.ok(Object.values(rec.s).filter((v) => v.ia).length > 300, "CDS H6 aid for 300+ schools");
   // 실제 자료로 한 번
   const real = fitRank({ major: "cs", budget: 90000, region: "northeast", size: "any", setting: "any", priority: "balanced" }, schools, rec.s);
   assert.ok(real.rows.length > 100 && real.rows.every((r) => r.grads > 0 && (r.cost == null || r.cost <= 90000)));
@@ -1324,5 +1348,9 @@ for (const id of ["ko-4", "en-4"]) assert.ok(fs.readFileSync(new URL("./privacy.
   const page = fs.readFileSync(new URL("./recommendation-demo.html", import.meta.url), "utf8");
   assert.ok(/from '\.\/recommend\.js'/.test(page) && page.includes("getJSON('recommend.json')") && !/const catalog=/.test(page), "fit page uses real data");
   for (const v of [...FIELDS.region, ...FIELDS.size, ...FIELDS.setting]) assert.ok(new RegExp(`[{,]${v}:'`).test(page), `fit page label ${v}`);
+  const code = page.slice(page.indexOf('<script type="module">') + 22, page.lastIndexOf("</script>")).replace(/^import .*$/gm, "");
+  assert.doesNotThrow(() => new Function(code), "fit page script parses");
+  for (const k of ["aid_yes", "aid_no", "aid_unknown", "ov_g0", "ov_g1", "ov_g2", "ov_g3", "grp_Reach", "grp_Target", "grp_Safety", "grp_Unknown", ...new Set(fs.readFileSync(new URL("./recommend.js", import.meta.url), "utf8").match(/"ov_[a-z_]+"/g).map((m) => m.slice(1, -1)))])
+    assert.equal(page.match(new RegExp(`[{,]${k}:'`, "g"))?.length, 2, `fit page ko/en text ${k}`);
   console.log(`fit page check passed (${real.rows.length} CS schools within $90,000)`);
 }

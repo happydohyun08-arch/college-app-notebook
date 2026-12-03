@@ -1,0 +1,3118 @@
+{
+"meta": {
+"built": "2026-12-03",
+"rule": "CDS H6 (international students' institutional aid) from Quadfile for the latest 2023-24+ document per site school.\nUsage: qf_h6.py <schools.json> <out.json>\nH601 need-based available, H602 non-need-based available, H603 not available, H604 number awarded, H605 average, H606 total.\nFlags conflicting (H603 with H601/H602, or 'not available' with awards) -> unknown. Amounts kept only when H604*H605 ~= H606 (5%).",
+"source": "Quadfile CDS archive (quadfile.org, CC BY 4.0), cds_fields H.601-H.606 of the latest 2023-24+ CDS per school",
+"verified": "single extraction (Quadfile); not compared with the source file"
+},
+"s": {
+"101879": {
+"doc": "30ea6a8a-062d-4f65-8f4b-337b0bc3b30c",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.una.edu/research/Institutional%20Data/una-common-data-set-2025-2026.pdf",
+"y": "2025-26"
+},
+"102049": {
+"avg": 42816,
+"doc": "5d04c9a5-d0b0-4183-a17b-493cacac701d",
+"has": true,
+"merit": true,
+"n": 29,
+"need": false,
+"url": "https://www.samford.edu/departments/files/Institutional_Effectiveness/2024-2025/CDS_Section_A.pdf",
+"y": "2024-25"
+},
+"102094": {
+"doc": "cd34785d-8734-4b24-8401-1906fdc2e4bb",
+"has": false,
+"merit": null,
+"need": null,
+"url": "https://www.southalabama.edu/departments/institutionalresearch/resources/usa-cds-2025-2026.pdf",
+"y": "2025-26"
+},
+"102368": {
+"doc": "200edd74-6367-4b0a-a7be-cbf78020be69",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.troy.edu/_assets/irpe/_documents/cds-2025-2026.pdf",
+"y": "2025-26"
+},
+"102614": {
+"doc": "49e3df41-54c2-4631-b2ed-aa2a61e0e5f8",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.uaf.edu/pair/pair_reports/common-data-set/UAF_Common_data_Set_2025_2026.pdf",
+"y": "2025-26"
+},
+"104151": {
+"avg": 12660,
+"doc": "7e6fd1a2-47e7-4ffb-bdec-77b527b66438",
+"has": true,
+"merit": true,
+"n": 3344,
+"need": false,
+"url": "https://uoia.asu.edu/sites/g/files/litvpz1436/files/2026-04/CDS%202025-26%20-%20ASU%20Campus%20Immersion.pdf",
+"y": "2025-26"
+},
+"104179": {
+"doc": "3792d757-14ba-4cb5-9406-e3d766a1e00e",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://uair.arizona.edu/sites/default/files/2026-06/CDS_PDF_2025-26_v02_RE-PRINT.pdf",
+"y": "2025-26"
+},
+"105330": {
+"doc": "414cc632-a33e-4338-9178-0b1279f24a0e",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://in.nau.edu/wp-content/uploads/sites/129/2026/04/CDS-2025-2026.pdf",
+"y": "2025-26"
+},
+"106397": {
+"avg": 17917,
+"doc": "9284e69c-4522-4f55-ba4d-a4f096bede9d",
+"has": true,
+"merit": true,
+"n": 184,
+"need": false,
+"url": "https://osai.uark.edu/datasets/cds/cds25-26v4.pdf",
+"y": "2025-26"
+},
+"106458": {
+"doc": "1d99d745-b61c-4d01-b31f-07714ffee3a2",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://kb.astate.edu/attachments/2113",
+"y": "2025-26"
+},
+"110361": {
+"doc": "ba31e6aa-b457-4f37-9ff3-27a5296072d0",
+"has": true,
+"merit": false,
+"need": true,
+"url": "https://calbaptist.edu/about/leadership/provost/educational-effectiveness/institutional-research/pdfs/CDS-PDF-2025-2026%20-%20All.pdf",
+"y": "2025-26"
+},
+"110404": {
+"avg": 85696,
+"doc": "740e3466-6708-4f01-9ff1-75739e948201",
+"has": true,
+"merit": false,
+"n": 59,
+"need": true,
+"url": "https://finance.caltech.edu/documents/35127/cds_2026.pdf",
+"y": "2025-26"
+},
+"110422": {
+"avg": 31628,
+"doc": "6115c693-b459-4ae6-af0a-995d97a5361e",
+"has": true,
+"merit": true,
+"n": 39,
+"need": false,
+"url": "https://content-calpoly-edu.s3.amazonaws.com/ir/1/images/CDS-PDF-2025-2026_final_web_0.pdf",
+"y": "2025-26"
+},
+"110486": {
+"doc": "3a033206-1526-4520-91dc-3a096d67326a",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://public.boxcloud.com/d/1/b1!86oOrPMCRr-vdq7zVh8BiNVWekU0if0zE1sBut28040NxKEAITXeMfW5pOTb061nGb7LO6uO5DPR5V8nHxDqxMORMy6wAW1V22qRP6uM2C1fVMYlBIEsyH56Tn_mbG9z8FIeqc3EvMkLr4mAd6fmrRdEonFlOjsRRidpxxWe3hc-GXdpIjIeM2dHs8mnH_-eE3eManKqcltF27sPds5WKLtP2Zsc0U7OKn4Tx-5aucxw2psjh1b7SINESuxWBn2B0debQdihm4VXWJX5eoBeEUNbgTqod8fi-WmsZm4PF4ACER9pfbA2y5Ce0Lrhm1VJ3bHF31v1noY_GDEG1oZsO_6d5qAqpcHWc7p0L1b3UKIak2_7T6KoFIK8ubCYuGs0gog3aaoMoms0eW3SQZvVBIzffbrvNFSvv3xQ2I9WaSTW_sQhQK5c11jBW3TP9rfgGkMbkjO8E7lXfr1QvMxxTQn_Rn2k0MF3rBu1oAOlf0cSdUyi10nwxPTmT6VBcnjJ3dUERuSUthRyLBqZnIu42KhiTminVwjsn-LIrxZYZC5xo69BQj4fRcc_yzF94I2vsKFFi_tky4PcnVpndcyPpZp9W3LqMET6JoRf1xBsqFOPQzURwDkudIUe-rO5FFqZQDCCPJXWgBZKylthEFONGF_FXzcdCeX5Iy4KwWZDC0XWQezMC6e4ABbWLiyyWXUSrZicUipi2nQJnVKW4YaqZ3ZL_kKimDkjfB70d9-gWDLjxxazNnOT8AmsLqBaFbI3vjaORKiytUfYjgWGfHEMcLEHzUfohuf_O3TYehkH-kqzt75EiiSLVdgC70Eu8UKqQpLh4qcc5bmrPGheKnBkLupdS0WudHapgjqpZqNofb5K-sZJme19ZPWt8ce5qnN5mE7OKiq9GLY1rg1C8D0KlXKDFjmY1zAkC3cp8V0sruC10MAFpTjvd1ZwCaajJStQ3gtyHlLR87b1LTEPjEFX3-gFNDPXr2WE66cbKUr3sAoSxrfAZMraK2e3WwT6LHq2n5Vs6MeCbwsQpKpUy0acotLrRl2uXg2lCpjiqIH9dl_kWb42CUqGe6wgcKATAnWe6s7fX4_8dFoMGIRzbD8WO8SdzhDE7r2sQ9etnZgjwufGm6KjTakfzM2-D6iKDYwYVqkU-gi57QUEbORudDV0yPE90Lyy0A308lVWwoOWrlTKJz6GxqvCz_w0A0GgbAsZnAoSD1qv9NgzFFxbQGujYeMYlnW4HfRF5dmuQO1QyvdsWihCuoh11TGvd42cIAx7ZGalH_asdVedM5CX3Q7a9exgnj507qFcvB1BcX_WGq08_4uOFZGULSEQ3TqUzwzT4pdxkP3s9lrGmr_RNnNW0TN2OvjCoUq0BNn6LQMHyruFUhvsX8VH-D7zCKnaLccIzzJ2UJ204492CTBxBFU1l6sGK5zEVlFylI41Yc6kZYGt80mPGEPEV2WH5k5nOXwsPC1IFRbiqltN2zWL3gT09BVejXy05mvLj3ldUZ6PXpz0WVEBnGcAscmd6Zw7T8l4mYgrS2dM6iRDLQa48ZpRht7RmlhFiP2flsXQPDdY3nHiYcS7-85VzaRjjAglBu8Q8hv-/download",
+"y": "2025-26"
+},
+"110592": {
+"avg": 9042,
+"doc": "b3e90e06-09e7-456b-8b1d-4ea38ba4a2a3",
+"has": true,
+"merit": false,
+"n": 8,
+"need": false,
+"url": "https://www.calstatela.edu/sites/default/files/CDS2526_CalStateLA.pdf",
+"y": "2025-26"
+},
+"110617": {
+"doc": "d4a14255-de74-481e-ac22-7cde0e22d3a1",
+"has": false,
+"merit": null,
+"need": null,
+"url": "https://www.csus.edu/information-resources-technology/institutional-research/common-data-set/cds_2025-2026-final1.pdf",
+"y": "2025-26"
+},
+"110653": {
+"avg": 16824,
+"doc": "36599eab-89dc-4d82-baf3-8e0ef8a31570",
+"has": true,
+"merit": true,
+"n": 74,
+"need": false,
+"url": "https://drive.usercontent.google.com/download?id=1E6CPsg5A5FC83Kl5AzRfhXifxSd5O2j9&export=download",
+"y": "2024-25"
+},
+"110671": {
+"doc": "ae95547f-17e0-40e8-9ed4-38e267cc90e6",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://ir.ucr.edu/sites/default/files/2026-05/cds-2025-2026.pdf",
+"y": "2025-26"
+},
+"110705": {
+"doc": "822bcfcb-97a8-46df-85d1-51a1843ae9ce",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://drive.usercontent.google.com/download?id=1FIkvY5dANho45ioG7-JHgO3IPH6-ui1W&export=download",
+"y": "2025-26"
+},
+"112260": {
+"doc": "4b7c4222-6ac5-44d6-abcf-e67370d1a2f7",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.cmc.edu/sites/default/files/CDS_2025-26_Annotated(Updated20260605).pdf",
+"y": "2025-26"
+},
+"113698": {
+"avg": 28648,
+"doc": "25c6b4d8-548b-4196-b92c-7cb76ed00690",
+"has": true,
+"merit": true,
+"n": 13,
+"need": true,
+"url": "https://www.dominican.edu/sites/default/files/2021-12/CDS_2021-2022_Dominican%20University%20of%20California.pdf",
+"y": "2024-25"
+},
+"115409": {
+"avg": 32564,
+"doc": "838ae3ae-34fd-48fb-ab9b-e8733ea924fb",
+"has": true,
+"merit": true,
+"n": 38,
+"need": true,
+"url": "https://www.hmc.edu/institutional-research/wp-content/uploads/sites/42/2026/03/CDS-HMC-2025.2026_shared.pdf",
+"y": "2025-26"
+},
+"117946": {
+"doc": "3a024e59-745b-4208-9128-4c77592c126d",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://academics.lmu.edu/media/lmuacademics/strategicplanningacademiceffectiveness/officeofinstitutionalresearch/documents/CDS%202025-26_20260518.pdf",
+"y": "2025-26"
+},
+"120254": {
+"avg": 36111,
+"doc": "22d6eb11-8ef2-49af-885c-7d05bf1851f3",
+"has": true,
+"merit": true,
+"n": 51,
+"need": true,
+"url": "https://www.oxy.edu/sites/default/files/assets/Institutional_Research/CDS_A_2526.pdf",
+"y": "2025-26"
+},
+"120403": {
+"avg": 16411,
+"doc": "46ddd02f-6dd6-42d2-b478-3d12d1002d34",
+"has": true,
+"merit": true,
+"n": 207,
+"need": true,
+"url": "https://otis.edu/about/documents/CDS%202024-2025_03282025_FINALv2.pdf",
+"y": "2024-25"
+},
+"120883": {
+"avg": 44931,
+"doc": "26755adf-76a5-4c6c-8406-fed23d7883dc",
+"has": true,
+"merit": true,
+"n": 172,
+"need": true,
+"url": "https://www.pacific.edu/sites/default/files/users/user777/2025_26_CDS_Full_Form_.pdf",
+"y": "2025-26"
+},
+"121150": {
+"doc": "4790b762-096b-4f97-b75f-675a57288401",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://drive.usercontent.google.com/download?id=1I8RahoDnYryjUHb0vGnjSUqx9dG5hM_W&export=download",
+"y": "2025-26"
+},
+"121257": {
+"doc": "218fad2c-67da-444a-87b0-61318a73be72",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.pitzer.edu/documents/common-data-set-2025-2026",
+"y": "2025-26"
+},
+"122409": {
+"avg": 29537,
+"doc": "24b75759-ca04-45c5-bb76-aba91bdf1399",
+"has": true,
+"merit": false,
+"n": 73,
+"need": false,
+"url": "https://asir.sdsu.edu/Documents/CommonDataSets/CDS_2025-2026_updated%207-28.pdf",
+"y": "2025-26"
+},
+"122612": {
+"avg": 26650,
+"doc": "c3c80024-76e2-4c6b-82c2-db04a4da46bf",
+"has": true,
+"merit": true,
+"n": 371,
+"need": false,
+"url": "https://myusf.usfca.edu/sites/default/files/users/ncain/CDS%202024-2025.pdf",
+"y": "2024-25"
+},
+"122755": {
+"doc": "4b767ea9-7e22-49b4-8185-2b7398962964",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://oucampustest.sjsu.edu/irsa/docs/cds/20260113_CDS%202025%20FINAL.pdf",
+"y": "2025-26"
+},
+"123554": {
+"doc": "0206234c-27da-4494-a369-54131de594e1",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://drive.usercontent.google.com/download?id=1W7GgBPTshUk_CJUnwInhpoQ0Ko2RdrZ0&export=download",
+"y": "2024-25"
+},
+"123961": {
+"doc": "95989e1b-b46f-4abb-a969-72cb65b148c5",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://oir.usc.edu/wp-content/uploads/sites/3/2026/10/CDS_2025-26_FINAL.pdf",
+"y": "2025-26"
+},
+"125727": {
+"avg": 54149,
+"doc": "a889cc8d-9968-4c24-8288-f3e701a5c2a0",
+"has": true,
+"merit": true,
+"n": 21,
+"need": true,
+"url": "https://www.westmont.edu/sites/default/files/2025-11/CDS%202024-25%20Westmont%20College.xlsx",
+"y": "2024-25"
+},
+"126562": {
+"avg": 8675,
+"doc": "6e5eda84-2f40-4699-8454-e4a926fdfc7e",
+"has": true,
+"merit": true,
+"n": 129,
+"need": true,
+"url": "https://www.ucdenver.edu/docs/librariesprovider192/default-document-library/cds-24-25.pdf?sfvrsn=fe11edb4_1",
+"y": "2024-25"
+},
+"126678": {
+"doc": "19eedd6f-f54c-4374-8405-2976b51f7e6d",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.coloradocollege.edu/offices/ipe/documents/CDS-2025-2026_PDF_Final.pdf",
+"y": "2025-26"
+},
+"126775": {
+"avg": 12096,
+"doc": "ddda9da9-e8e7-4a72-b905-16aec546b723",
+"has": true,
+"merit": true,
+"n": 67,
+"need": false,
+"url": "https://ir.mines.edu/wp-content/uploads/sites/66/2026/11/CDS-PDF-2025-2026_CSM_V2.pdf",
+"y": "2025-26"
+},
+"127060": {
+"doc": "7b0f900a-595d-4431-90fd-e3daab25547e",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.du.edu/sites/default/files/2026-02/DU_Common_Data_Set_2025_2026.pdf",
+"y": "2025-26"
+},
+"127741": {
+"doc": "8a832c58-29c8-4ffa-bc6f-1511a71ba8cf",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.unco.edu/app/uploads/UNC-Common-Data-Set-2024-25.pdf",
+"y": "2024-25"
+},
+"127918": {
+"doc": "36fd954a-9984-43a6-8834-6d164dd81fa7",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.regis.edu/_documents/about/cds-data-2025.pdf",
+"y": "2025-26"
+},
+"128771": {
+"avg": 9918,
+"doc": "df79729b-36e6-47fe-a68a-4a72c7fe456a",
+"has": true,
+"merit": true,
+"n": 115,
+"need": false,
+"url": "https://docs.ccsu.edu/oira/institutionalData/commonDataSet/Common_Data_Set_2025-2026.xlsx",
+"y": "2025-26"
+},
+"129020": {
+"doc": "d01e47aa-5d9c-4b55-b234-85a8d8b9ade2",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://bpir.media.uconn.edu/wp-content/uploads/sites/3452/2026/08/UConn_CDS_2025_2026_WEB.pdf",
+"y": "2025-26"
+},
+"129215": {
+"doc": "e355d224-0e7f-4e5a-a939-e86d41cf9834",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.easternct.edu/planning-and-institutional-research/_documents/cds-2025-26a.pdf",
+"y": "2025-26"
+},
+"129242": {
+"doc": "bc79c70d-6f10-4902-b8c6-6636b2aa70de",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.fairfield.edu/_files/documents/pdfs/4447623414_about_offices-and-departments_institutional-research_common-data-sheet-2025-26_09212026.pdf",
+"y": "2025-26"
+},
+"130314": {
+"avg": 26543,
+"doc": "33626636-d6c6-4738-8312-55655c33584b",
+"has": true,
+"merit": true,
+"n": 12,
+"need": false,
+"url": "https://www.usj.edu/wp-content/uploads/2026/07/2026.04.07-CDS-for-US-News-Upload-25-26-v02-1.pdf",
+"y": "2025-26"
+},
+"130493": {
+"avg": 14198,
+"doc": "37e02d49-9323-4ff5-83c5-8017adcd9d09",
+"has": true,
+"merit": true,
+"n": 27,
+"need": true,
+"url": "https://go.southernct.edu/docs/drupal/CDS_2025-2026.xlsx",
+"y": "2025-26"
+},
+"130697": {
+"avg": 90106,
+"doc": "889114d9-6bf2-4fbb-a258-9ce04b8d3e67",
+"has": true,
+"merit": true,
+"n": 108,
+"need": true,
+"url": "https://drive.usercontent.google.com/download?id=1Tu6btPPH-IrFDCQbFCmtwha7kLe8-enJ&export=download",
+"y": "2024-25"
+},
+"130943": {
+"doc": "dce1d6c8-c0d8-4ad6-bfc9-e4b5e129b73e",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://drive.usercontent.google.com/download?id=1oiwhsiGKFpTRnaOBdnbVvK8Q9Z6FmmC4&export=download",
+"y": "2024-25"
+},
+"131159": {
+"avg": 35353,
+"doc": "6334f8dc-8c4c-41ef-ada2-bcf39fad5ce9",
+"has": true,
+"merit": true,
+"n": 56,
+"need": false,
+"url": "https://www.american.edu/provost/oira/upload/cds-pdf-2025-2026_pdf_american-university_web_final_04-23-26.pdf",
+"y": "2025-26"
+},
+"131469": {
+"avg": 39344,
+"doc": "bc3ac125-aa36-40d4-a687-3653d9c9b802",
+"has": true,
+"merit": true,
+"n": 157,
+"need": true,
+"url": "https://irp.gwu.edu/sites/g/files/zaxdzs6056/files/2026-08/CDS-2025-2026.pdf",
+"y": "2025-26"
+},
+"131496": {
+"doc": "4b1dedaf-8e62-467c-b1f2-c393d23f8205",
+"has": true,
+"merit": false,
+"need": true,
+"url": "https://public.boxcloud.com/d/1/b1!TeftCXvY9mFz01qNRYvLj2gmaDrzCnd6t4x6ptTjvVMctbIdDfu3F3w72HstcRF6boDY__5aegZBKgOVcZYaQvCFy3q3z6QxIq6dFjkrUtN81Bjipw-ObeebNyAlD2Z02VtAObVIRdZS97RJecHDT8IEDg3gPlAd9XrG0ZeJKUFOE8BvgzvfMevTnaUmU16p9esBhFaS4lL6_XkV2mLKsk6QGH1QTSFDBDhdszDQ0oV9xBENq1uYYt5O8TCNoqwBJmtRxOUljWE1pnAq5MSNLhTA9wT92rbHd-BKmckYH38FHzz4bPgTqcOLsZ0fylPSn5xD9SN-uH9sDgCsNzM2U-amfaKsUvx2FuT1efJILTSuvah_b9NY2ftwGH9PUfkuvpktKGeXwq_0l8wnXaWxLFrIhP2r2sh2a58lv6uWNdIeyebdZp3lyuMIP09Uuzllx0bxfBUKebb-IcFcSP6U9QYqtiyqHIopahLhccELE2UJw2aaXQxyZrMh-QCygntXXlT5wRAF9VgcVPLa8aBj39UX0MztgaUEUkWQov2sJ6vy3nmNcJCf4SlD4puPYVFqpZHFJLL1lakV_FVwBhIq9t_ZCanC0-z17tHzZhitdGFEdWx3qn-op6OsrIMI5fkpbFU5wUEPY3WJTwLz9Hl7FIH65lbzHVYA6GEDDVJkVEChwDlF1jQ3fSSCP-ChnlhzOUAbhAEaSsG4di41kxfzMPH2sftBknVBIj6hoa6QIhlOaQzSlyOGGm1JfdNRXyPBkiF1ykBP9Ts-y48UIgkkYFKEYBiUmJULAGnVr4Vp_P_vniL8Zxf7oUrPG5h4b_dkvagtaXwwLsbEgUuaxqnKqnFcYfIBH8qKUu4PXWtsTrs1JOcMp5vXfhj0LsuCZLp0c3PKyX2O7BGvbuPdKVEwqNDft1ym1GaEXmZ2cP2cqjvLVMDjmHPnyZnRtCSazlAZ2LSNTcaLJ6INpEDiVG1vAnZ2K-wj2IPfWCCUKgofrOiVV99RZFW9O46mSDis4dGa0mr4x5mF2e-gOtgcz9yEL4EYBcyY_88H6kNrZfmPOCjRr0KXiaW4SkJcnEHK2DtIP1acDa1pD5yZeIoDRHe7m15rT3el4EqNyjQsngd2YtVQxJel-CfiyNRkh4L9f1kWe8zPIGCim0V5QyD4u8qMNwtaXlUUuiK81SMt6MR4jPMAQT72784P8At3fi39TgWylp3FKWnyGBscScMBGLzWugwJf0O8xsw07kofN4VKWwG6UkFf3_-iQ5QoWeWs64XFJnSXFJRVdeBpis7B7AVgnSO9laFCAQsygLQpnJGCLfzPk97rgT3ZVqIJ1QxW-waX9ryeFzcjuXUl_L7gchlawASsU43I1kJp_S07rKmCd7p7nXAXuvjqEcQtj6rWToiyHI3EqXi7QNEn2vY7DIgrvzlWYM8M0XHBE7T8R9hn0lraI0loKmLrcqOI4TyHqQWVhWb0MZq1fC3IJ3OwzTdGyad-lcmU1k-kiF9l7fPlMVycksgHMXwI7w_dYY9KdSmv-GMTOsY9yyYAId9p3IMk52VniLuQFVJjIqUlmnD1sowXQDOptYmXvO4h2SQ./download",
+"y": "2025-26"
+},
+"131520": {
+"avg": 27544,
+"doc": "e9a086e3-410b-419a-8c8d-66b965ac43cb",
+"has": true,
+"merit": true,
+"n": 447,
+"need": true,
+"url": "https://ira.howard.edu/sites/ira.howard.edu/files/2026-06/CDS%20PDF%202526_06.25.26.pdf",
+"y": "2025-26"
+},
+"132602": {
+"avg": 16815,
+"doc": "a1c74764-8d83-4e6c-9e27-f5b47f9999eb",
+"has": true,
+"merit": true,
+"n": 44,
+"need": true,
+"url": "https://bcutemp.omniweb.cloud/ie/_files/cds-2024-2025.pdf",
+"y": "2024-25"
+},
+"132903": {
+"doc": "0d85318c-9b11-489b-a7ad-1844bc803408",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://analytics.ucf.edu/wp-content/uploads/2026/07/Common-Data-Set-2025-2026.pdf",
+"y": "2025-26"
+},
+"133492": {
+"avg": 39635,
+"doc": "2368b6f1-5318-4f4b-bfd2-9b4213a2c6b1",
+"has": true,
+"merit": true,
+"n": 79,
+"need": true,
+"url": "https://drive.usercontent.google.com/download?id=0B1YlcpfxYuReWkE4NzlQUnFiamM&export=download",
+"y": "2024-25"
+},
+"134945": {
+"avg": 30724,
+"doc": "eb26d921-678b-47ca-bb4e-551453ffffda",
+"has": true,
+"merit": true,
+"n": 119,
+"need": true,
+"url": "https://www.ju.edu/institutionalresearch/CDS-PDF-2025-2026_PDF_Template.pdf",
+"y": "2025-26"
+},
+"135726": {
+"avg": 44190,
+"doc": "0ba89876-e9d6-4aec-b3fd-ef2a689704fa",
+"has": true,
+"merit": true,
+"n": 595,
+"need": true,
+"url": "https://irsa.miami.edu/facts-and-information/common-data-set/cds2526.pdf",
+"y": "2025-26"
+},
+"136950": {
+"avg": 36627,
+"doc": "77f51735-bc21-4780-8d0b-eaad251bcd42",
+"has": true,
+"merit": true,
+"n": 168,
+"need": true,
+"url": "https://drive.usercontent.google.com/download?id=1kuzTrfMGGpU6FncJ1kqxT6hav0ir20L5&export=download",
+"y": "2024-25"
+},
+"137351": {
+"avg": 10001,
+"doc": "52510a6d-d6cd-4307-a7cf-702cc977f919",
+"has": true,
+"merit": true,
+"n": 1187,
+"need": false,
+"url": "https://www.usf.edu/ods/documents/cds/usf-cds-2025-2026-final-v2.pdf",
+"y": "2025-26"
+},
+"137546": {
+"avg": 62570,
+"doc": "88fedb62-d5ed-4e77-af10-8cad248460c2",
+"has": true,
+"merit": true,
+"n": 182,
+"need": false,
+"url": "https://www.stetson.edu/administration/institutional-research/media/cds-2025-2026.pdf",
+"y": "2025-26"
+},
+"138354": {
+"doc": "63944b07-a1ac-4ae1-90cb-76ebecaee595",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://uwf.edu/media/university-of-west-florida/academic-affairs/departments/institutional-research/docs/cds/CDS_2025_2026.pdf",
+"y": "2025-26"
+},
+"138600": {
+"doc": "a4078750-fce9-403e-8c7d-e7d7cd6df689",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.agnesscott.edu/assets/documents/institutional-research/cds_2025_2026.pdf",
+"y": "2025-26"
+},
+"139393": {
+"avg": 31721,
+"doc": "843ecca2-e449-4fa6-a326-2a85f92a4bff",
+"has": true,
+"merit": false,
+"n": 35,
+"need": true,
+"url": "https://covenant.edu/pdf/IR/common-dataset.pdf",
+"y": "2025-26"
+},
+"139658": {
+"doc": "4526c790-ef03-454c-9ec5-a2c99ac8daf2",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://provost.emory.edu/planning-administration/_includes/documents/sections/institutional-data/emory-common-date-set-2025-2026.pdf",
+"y": "2025-26"
+},
+"139959": {
+"doc": "a9a608be-265f-406d-8037-eb3a5bf82654",
+"has": false,
+"merit": null,
+"need": null,
+"url": "http://oir.uga.edu/wp-content/uploads/UGA_CDS_2025-2026.pdf",
+"y": "2025-26"
+},
+"140696": {
+"avg": 37157,
+"doc": "657cc898-f131-474e-9658-391f6a2a9080",
+"has": true,
+"merit": true,
+"n": 243,
+"need": true,
+"url": "https://oglethorpe.edu/wp-content/uploads/2026/04/Common-Data-Set-2025-2026.pdf",
+"y": "2025-26"
+},
+"142115": {
+"avg": 6360,
+"doc": "d2981bd1-078d-4230-b1e3-78be4987d5b7",
+"has": true,
+"merit": false,
+"n": 86,
+"need": false,
+"url": "https://www.boisestate.edu/ie/wp-content/uploads/sites/501/2026/10/CDS_2025-2026_PDF.pdf",
+"y": "2025-26"
+},
+"143084": {
+"avg": 39902,
+"doc": "33d77798-ea16-4f89-ad7d-832eac59fa8d",
+"has": true,
+"merit": true,
+"n": 506,
+"need": true,
+"url": "https://www.augustana.edu/files/2026-04/2025-26_CDS_Augustana_College_IL_V2.pdf",
+"y": "2025-26"
+},
+"143118": {
+"avg": 14152,
+"doc": "7d413cbf-f2fe-4ebc-9108-ee2ddcdd3a1c",
+"has": true,
+"merit": true,
+"n": 41,
+"need": false,
+"url": "https://aurora.edu/documents/about/cds-2025-2026.pdf",
+"y": "2025-26"
+},
+"143358": {
+"doc": "588248b6-220c-4079-9440-40facf1c2195",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://drive.usercontent.google.com/download?id=1jV0iWll0uRYQr5alcn6WbbAot8IlLx1p&export=download",
+"y": "2024-25"
+},
+"144050": {
+"doc": "b5e98459-48bf-47d2-a0e1-6ac5a043a1c8",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://bpb-us-w2.wpmucdn.com/voices.uchicago.edu/dist/8/2077/files/2026/08/CDS_2025-2026_to_publish-1.pdf",
+"y": "2025-26"
+},
+"145600": {
+"doc": "04c1a634-5f17-4722-83d7-f1662f5bc04e",
+"has": true,
+"merit": false,
+"need": true,
+"url": "https://oir.uic.edu/wp-content/uploads/sites/213/2026/06/CDS_Final_2025_26.pdf",
+"y": "2025-26"
+},
+"145619": {
+"doc": "73204aa1-1bd4-4587-b7bb-fed266878833",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://ben.edu/wp-content/uploads/2025/04/Benedictine-University-Common-Data-Set-2024-2025.pdf",
+"y": "2024-25"
+},
+"145637": {
+"avg": 5176,
+"doc": "c782f8f2-e308-454e-8a6f-66a783aa4575",
+"has": true,
+"merit": true,
+"n": 45,
+"need": false,
+"url": "https://public.boxcloud.com/d/1/b1!UUW9y5qmWKK3uDACzlt9ugXFGZsRBfK3WUetYHlmZis-NLIG7B0SRaIDtNAhi8WyPbYy6MVWj57MxAbsARg18pTPiIV-o6nYZ0w-Q3tXVcb0v768wJREejF3t1ioHieulLoXi1skZ3lGZOXSDyrngRU-q8MDTYmAly3JOOa5RfnM9Vmxm8R0EzU3Bwz4yNClKAD6vokcyACIplymav5OuQ8eNYTHOGtAammdjpHbuR3yHN5ikTQyo0LGx5Qdse5Dvj5A5sznNrL67KgzpJbUJDEPc1tOgw6jSTt_RZX0B4Z9LJmVUAXHxwnUoLwrAu7xca-EjC1NnyLymUMKaT0bNiKtK0flHW7aABFGX42GJ7q500e_u0LdOLz3J-7BKzptvkABKGFlmvt3yhmOT1OAw0abBsGcR0bgRyr43X4eSlXp5i2siiTTKwZD16Wc7Tv065P_lwEICpZTN7PYbMldKvBlJpDk1Wopx947U6Gi-XDwOjHEXNZJs-xXOEliVFEcfRLxkYMrUSV1QXk1j5_UoZ9gpDYR5N9yhhvEpSqFQm6dW9NZAPa1h7bXOOPvGw4JPDORp1tzx_6ovMY-K1-x-o4JL5N3DsSR8F-o7tlFDvxjFXw0eOd4COccR1RjulnICCmYJn0APZYUImr2LbLgj_JdVtO1GXXlPYw0099PxCK02LBr8GeW0ubopsOtUXbGuuLt3ppYZapvUR8km5uEubK0QxWSzRF9i8UshHZHqRhbN3D0XnTl2yRuIbFbKV6Uq1rRtR2WdFIrZohGmqhjcKO6TP5LdcBpWqZCwiYwnLk65JasHqBjOSEAgpD16K1fzxaM8e5ihoW_3vDw96HCjI-80xWG85LVW8W-7IoF2GJJG3fEPPu5ZV9EsZEAFIm6QGdyRuOY6C8M0Ckcl_lwqeFyWaFFblhqF38nyAzqeMds_BzsNVhRuV-96iAWV7tmZKJe3GClMmfQh7IFDol5ZkC0PasvHJ_dafAACMm-BMeHDdlMv1QdTTxio058XaI1UCmAWkpO2caNWjT6xotQuWznCOaCpSDz1XUoPHWtBicdves6FINZXjWOvGT7DXEeUP-mcPTt8bNeUUxaZEjWuzvWSP-w6uVjzVeFqQ8RADAVWXTMygylPO_F_njFybk4zON9TFgfgexDqP5UycGijLrtwMDYdwbGnO6u4NQrqbbEl6Y3iqOWKxWevV3P9x4_FDcXTiAMbHYT2tcfOpB9Ef6Oc248hgk3auPsPiUjqPbvBNG25NfI0CVL7igaMlHOwWx6rldihddOH3t6ZnujiX0-_qEUBuUd9NUysbB1To5wYX6IvFZlaWXTPQod7NpKnnYg84nY58EKFWawTrpnD263a2nL-UY0DYD-r1R36wBk3_i3UAk6YOMd1-XqJXp3Y5lJh0y4M0zL-BmYyjnGXH8As0uqdF92oVB9N_UTlTHjuf70iC_HSb6K6Mb0EKLHr2qMytOG2DdiTrJMrpAU_rZNyeFcn964J1gIlNB23hW7DZsShn8Ay723bGibR8a8kE-JfEzXGnPQQzPa-PsEpk6fRKJW_a4cTWeS9tlbr4q5aPGZy9mZwja_7Z41SIcEe3rtde5eWkN99IDaTQ../download",
+"y": "2025-26"
+},
+"145646": {
+"doc": "0356078b-ccfc-454a-a916-531a9646bdbf",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.iwu.edu/institutional-effectiveness/dataset/iwu-cds-2526-052726.pdf",
+"y": "2025-26"
+},
+"145725": {
+"avg": 25884,
+"doc": "fd51579c-06fa-42f9-a12d-d8428c0fa3d7",
+"has": true,
+"merit": false,
+"n": 338,
+"need": false,
+"url": "https://www.iit.edu/sites/default/files/2026-11/complete-common_data_set_2025-26.pdf",
+"y": "2025-26"
+},
+"145813": {
+"avg": 15734,
+"doc": "04170ac9-da6d-4bdd-b48c-54aa5fca7389",
+"has": true,
+"merit": true,
+"n": 88,
+"need": true,
+"url": "https://prpa.illinoisstate.edu/downloads/CDS-2024-2025_ISU_FINAL.pdf",
+"y": "2024-25"
+},
+"146481": {
+"avg": 35840,
+"doc": "1f14063b-7c7b-492f-a58a-05ec512b016c",
+"has": true,
+"merit": true,
+"n": 362,
+"need": true,
+"url": "https://www.lakeforest.edu/Public/Administration/Institutional%20Research/2025-26%20CDS_Lake%20Forest%20College.pdf",
+"y": "2025-26"
+},
+"146719": {
+"doc": "29f10765-d770-44cb-bbfd-0977b78c7580",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.luc.edu/media/lucedu/oie/CDS%202025-26%20-%20Loyola%20University%20Chicago%20-%20Final_af.pdf",
+"y": "2025-26"
+},
+"147660": {
+"avg": 33165,
+"doc": "3b25ea9d-c82c-4acf-9e71-f0052999551e",
+"has": true,
+"merit": true,
+"n": 103,
+"need": false,
+"url": "https://www.northcentralcollege.edu/sites/default/files/Common%20Data%20Set_2024-2025.pdf",
+"y": "2024-25"
+},
+"148016": {
+"avg": 43480,
+"doc": "c1dd1719-51a7-46b6-9a5f-4da3566f1860",
+"has": true,
+"merit": true,
+"n": 140,
+"need": false,
+"url": "https://files.us-siteglide.com/instances/116/assets/theme/principia/docs/2025CommonDataSetCDS-1792421036934.pdf?updated=1792421040",
+"y": "2024-25"
+},
+"148131": {
+"avg": 36951,
+"doc": "18cedfdf-7f88-47b3-b9cb-97af00c678b1",
+"has": true,
+"merit": true,
+"n": 85,
+"need": false,
+"url": "https://www.quincy.edu/wp-content/uploads/2026/03/CDS-PDF-2025-2026_PDF_Template-quincy-university-working-final.pdf",
+"y": "2025-26"
+},
+"148496": {
+"doc": "4b8ebbf2-aeb2-4657-b5e0-3688529119c0",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.dom.edu/sites/default/files/2026-01/OIE_CDS_2025-2026_Final_12_11_25.pdf",
+"y": "2025-26"
+},
+"148654": {
+"avg": 13083,
+"doc": "f015d00d-d498-43c0-a34b-9d8cb2d81a71",
+"has": true,
+"merit": true,
+"n": 52,
+"need": false,
+"url": "https://public.boxcloud.com/d/1/b1!tjfnssF7Ge6RxzGgmhXYeqeKgZbj0ToVKN-8mnryDrCzGJlTk72HepAsftmMU9Moh5WRO7dO2CDOtaFi0bHwwpEmch5_2wpOlZGaN9KjekcssB5eY7yJv4klZYq3D8kwhYloyEpiOceZrASyH-7yMFjP-8BdzvMhL9r9iLld6MDTD6KygOEmt0iOqEMfVeZmpo6jaIZ7G4mB77klENLa9QhQyXaZ4HzMkKh5oo7TCX6xy71KIFZqbWl34lhPDtJ17gJE2SjYd4dj0gBBU6D-mmlRD7Q_61n_ni3F9dv5JNpTVL4or3ytutbBa6ljN6_hTGTjEdtCSbOsQdRJGvLE7Oj42VH-yILWvqrhDBQo6FEzPzes9qfz7mCLfSee3OM6UH7VPv_AgerRVHL6FmSHkhJrHx1-2tOnplDF0tJlg_UB--eBNeFZmfiANXjoENiGBipyBXFhXwh90JhTON0hg8gVJbIph2oI0CXUOXihlp7e5IV_cXph8dVidTOwENew02oQTikXc9Zk5iEC0SWmx9o-oBq5bgrm1GFIGOl95EF14UXtGgb8jCn4kh1eGWEUtrb-4Ggk6-0FUk4nNl1LJQ3KcIKfyvdhRHf2dVK7trzQNtH0Dd_-tN_e4ybPDvoTpu8UgwydyJw6ZSfFc_x1DkVPuLdeVYV-CHeEfXgYmzr0RsTXH-q96P3aD1qX5Astm2FZIsY-DCnRKd4_TpTjxYtA2kSYn84cQfqQMysA7Bl02MVL-EgddZ1cDLLxMa1RiAGqZwPPGrRtoIc6ZLPmKrd8wskHW654fU7F7eJq72a_mUW3RxsSsl_uNIIHLf0blhVf0ceyX3C2xAQuNXJAsiKqnDRDAc8V1oDfFGBZaR-y_oPS4KewV4oXv1tTgAItS8cBL7DX05IfItvozI5hc40VGGxE8urSzqeqdoPx9G1Qve02gQsuyVxisQCPy0pEqTGDCdKOnKMRNwLQjl4yfxWVyxgX-F4TZLeaFtf8tWtcfYlknMWHWtSCZ9RiWWzMt2q0cqZTn0Iqlv6lgVH7uOkegpKC6Ct5pfqbJEuc3fmW7y4rf-2hqiBm7GrZ5CqhVQBxKI6g3AXDiIuajKdvF1T2cXG_VgUlldlBs0JmmbSasGiCetBiN442nohNRCNsXC3EfzlArSD1jxtN1qu--mG8F3GwQWfgBI9D7i2uWFBVfOf01z4u6UYz9FZGRenxlzYST1S_H8yPnZOD6oCDqURvU0MDINzSgt63IeQ4JoDoR4BOEnicoBL4IkaYVQD2ACZdmnOWrhJVsDU10oYngtqGfjc52SSwuQSM1ANCt2JVFGwjvudYkBtHbH24okXGhrK0xzOFLmkFcJ6ynm0Se67TiRBB3UPkjouG_CIvu3LV_fP3xb_13_pj1qHHALgjvSQZ68syOwIvkA0i1lHqH4NFWsc1igpWTJ0KBKLzA0i8eOVBFLZ9BmFpeO3Ja-JOeL6nzEPjb4tUTEcljExKZCdpONw_z9P3amdsn3pizZdBAI5XxpZjmtfvvUXl0XIXstvRv0MKTceIqLqgpJmRTgrIO0ibuhP_XDJ4CB_ER9AH7iKraIRrJtMjusAuu9MMSoX-jPdVKNPoJosQbzMJzVJLcQz1-oK40f7ue_4s4v-3KfJ0t5UCoh76ivKAHUccW46zkD-7FA../download",
+"y": "2025-26"
+},
+"150163": {
+"doc": "3343d9fc-5aae-48da-b7a3-32370b88c412",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://drive.usercontent.google.com/download?id=1EwcVaexL3MUER9jj_mWnF4l2AF-JWB2Z&export=download",
+"y": "2024-25"
+},
+"150400": {
+"doc": "17285e63-0f76-460b-b0fa-9f0c712f6174",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.depauw.edu/files/resources/depauw-cds-all-sections-2526.pdf",
+"y": "2025-26"
+},
+"150455": {
+"avg": 42042,
+"doc": "9a751cfc-a6e9-4550-b2ea-60668e401cb9",
+"has": true,
+"merit": false,
+"n": 120,
+"need": false,
+"url": "https://earlham.edu/wp-content/uploads/2026/04/Earlham-College_CDS-2025-2026_PDF.pdf",
+"y": "2025-26"
+},
+"151306": {
+"doc": "cd469ab1-b752-4754-ac9d-6764644b7973",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.usi.edu/media/qagpobie/cds-25-26-all-combined_klc_20260818.pdf",
+"y": "2025-26"
+},
+"152080": {
+"doc": "a922b2dd-a6f8-4dbf-91e4-4e24c64aef2d",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://drive.usercontent.google.com/download?id=1yWm48DwrNsGJJmw8ZEcx4T1pj2xunXQq&export=download",
+"y": "2025-26"
+},
+"152530": {
+"doc": "960f77c6-98a9-48f0-82e8-1b5eb8d2f16c",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.taylor.edu/_docs/student-consumer-info/common-data-set-2025-26.pdf",
+"y": "2025-26"
+},
+"152600": {
+"avg": 25380,
+"doc": "5c46d538-9832-4af1-86bd-632aadaf9a4f",
+"has": true,
+"merit": true,
+"n": 41,
+"need": false,
+"url": "https://www.valpo.edu/wp-content/uploads/2026/11/CDS_2025-2026-PDF_surveys_v6_2026.11.02.pdf",
+"y": "2025-26"
+},
+"152673": {
+"avg": 44685,
+"doc": "e4ad9982-8255-4d42-8b3f-0359a3c7a8fb",
+"has": true,
+"merit": true,
+"n": 67,
+"need": false,
+"url": "https://www.wabash.edu/institutional_research/docs/cds-2025-2026.xlsx",
+"y": "2025-26"
+},
+"153108": {
+"doc": "74ccfe13-8f34-4a7a-9c9a-ce6d8ab51b82",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://departments.central.edu/wp-content/uploads/sites/17/files/2026/09/CDS-2025-26-Final.pdf",
+"y": "2025-26"
+},
+"153269": {
+"avg": 27677,
+"doc": "80ea193f-3137-499f-8781-25db20012f0f",
+"has": true,
+"merit": true,
+"n": 103,
+"need": true,
+"url": "https://web.archive.org/web/20250621010721id_/https://www.drake.edu/media/departmentsoffices/institutionalresearch/cds/CDS-2024-2025-Drake.pdf",
+"y": "2024-25"
+},
+"153384": {
+"doc": "30bcb610-7e0b-4c33-8d25-0adcc4b03f14",
+"has": true,
+"merit": false,
+"need": true,
+"url": "https://drive.usercontent.google.com/download?id=1VYF-nDPRFsRgSqcCKysq67uwp_LXeliM&export=download",
+"y": "2024-25"
+},
+"153603": {
+"doc": "adb7308d-4d3a-4138-a518-e2fa41d519f6",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.ir.iastate.edu/files/documents/cds/CDS-25-26.pdf",
+"y": "2025-26"
+},
+"154095": {
+"avg": 5771,
+"doc": "4a339b6c-d105-4297-a34b-fad666593dc2",
+"has": true,
+"merit": true,
+"n": 68,
+"need": false,
+"url": "https://ie.uni.edu/sites/default/files/inline-uploads/CDS-2025-2026%20Updated%208.18.26.pdf",
+"y": "2025-26"
+},
+"155399": {
+"doc": "e7d04397-df14-4474-a82d-241be019772d",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.k-state.edu/data/institutional-research/resources/common-data-set/CDS_2025_2026.pdf",
+"y": "2025-26"
+},
+"155511": {
+"doc": "f102b8e0-ef88-4324-b836-9ae665d03ad1",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.mcpherson.edu/wp-content/uploads/2025/06/CDS-2024-2025-MC.pdf",
+"y": "2024-25"
+},
+"156125": {
+"avg": 8358,
+"doc": "540310fa-c7f2-48d4-81f1-7aef4393ce15",
+"has": true,
+"merit": true,
+"n": 118,
+"need": true,
+"url": "https://www.wichita.edu/services/planning_and_analysis/documents/WSU_2025_2026_CDS_OPAweb.xlsx",
+"y": "2025-26"
+},
+"156286": {
+"avg": 45317,
+"doc": "91362fb3-c62c-4bc3-9bbd-38fd1026a8cc",
+"has": true,
+"merit": false,
+"n": 40,
+"need": true,
+"url": "https://bellarmine.edu/institutional-research-and-effectiveness/docs/common-data-sets/CDS-PDF-2025-2026_For_Publication.pdf",
+"y": "2025-26"
+},
+"156408": {
+"avg": 48909,
+"doc": "4d0b1103-23d8-480e-b965-a3929bcd36e1",
+"has": true,
+"merit": true,
+"n": 72,
+"need": true,
+"url": "https://www.centre.edu/documents/2025-2026-common-data",
+"y": "2025-26"
+},
+"157058": {
+"avg": 5135,
+"doc": "25b34bf1-0caa-49fe-8420-81cc34ba4e60",
+"has": true,
+"merit": false,
+"n": 40,
+"need": false,
+"url": "https://www.kysu.edu/documents/institutional-research/CDS%202025-2026.pdf",
+"y": "2025-26"
+},
+"157085": {
+"avg": 25415,
+"doc": "ab04ac9e-8599-4f7f-b374-3305ad3fae1e",
+"has": true,
+"merit": false,
+"n": 252,
+"need": true,
+"url": "https://irads.uky.edu/sites/default/files/2026-07/university-of-kentucky-cds-2025-2026-flat.pdf",
+"y": "2025-26"
+},
+"157289": {
+"avg": 10746,
+"doc": "f0030c6f-7a18-45a0-a75c-7372420a0758",
+"has": true,
+"merit": true,
+"n": 118,
+"need": false,
+"url": "https://drive.usercontent.google.com/download?id=14lbBcIAcvM1hj6bU4hGVQ1FikU9K_jBe&export=download",
+"y": "2024-25"
+},
+"157386": {
+"doc": "bf26cdb4-2f12-4c7f-954c-423245979ff4",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.moreheadstate.edu/_files/files/about-msu/leadership/ppe-institutional-research/cds-2025-2026.pdf",
+"y": "2025-26"
+},
+"157447": {
+"avg": 12893,
+"doc": "ae2fd499-ebcb-4b1b-8447-5e3b6101e3c3",
+"has": true,
+"merit": true,
+"n": 179,
+"need": false,
+"url": "https://inside.nku.edu/content/dam/IR/docs/CDS/CDS_Northern%20Kentucky%20University.pdf",
+"y": "2025-26"
+},
+"159647": {
+"doc": "d8daa05d-7dd5-4a22-8649-83d7934aced0",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://oierp.latech.edu/documents/2026/06/common-data-set-2025-2026.xlsx/",
+"y": "2025-26"
+},
+"159656": {
+"avg": 32309,
+"doc": "3993c125-28c7-442c-a50b-acd07dd245a5",
+"has": true,
+"merit": false,
+"n": 109,
+"need": false,
+"url": "https://academicaffairs.loyno.edu/sites/default/files/cds-pdf-2025-2026_2026.04.16.pdf",
+"y": "2025-26"
+},
+"160977": {
+"avg": 84952,
+"doc": "0d8ae2cd-faf0-43de-b345-8007cadae837",
+"has": true,
+"merit": false,
+"n": 106,
+"need": true,
+"url": "https://www.bates.edu/research/files/2026/06/CDS_2025-2026.pdf",
+"y": "2025-26"
+},
+"161004": {
+"avg": 84882,
+"doc": "febd3577-664c-4000-bd26-b10790005dd7",
+"has": true,
+"merit": false,
+"n": 102,
+"need": true,
+"url": "https://www.bowdoin.edu/ir/pdf/bowdoin-cds_2025-2026.pdf",
+"y": "2025-26"
+},
+"161253": {
+"avg": 22212,
+"doc": "f2fba829-6b99-4c82-afcf-f1705c5b7e1b",
+"has": true,
+"merit": true,
+"n": 137,
+"need": true,
+"url": "https://drive.usercontent.google.com/download?id=1iIm6kbdpySc_APcfykY1gICTMkNIQHN0&export=download",
+"y": "2024-25"
+},
+"162654": {
+"avg": 50411,
+"doc": "87108346-1384-4555-8aef-8245b91ae842",
+"has": true,
+"merit": false,
+"n": 88,
+"need": true,
+"url": "https://www.goucher.edu/institutional-effectiveness/documents/Common-Data-Set-2025-2026.pdf",
+"y": "2025-26"
+},
+"163046": {
+"avg": 54967,
+"doc": "ca45438d-157f-4438-ba65-a20e7dafea9b",
+"has": true,
+"merit": true,
+"n": 79,
+"need": true,
+"url": "https://www.loyola.edu/_media/department/institutional-research/documents/cds/CDS_2025-2026-PDF_FINAL_20260715.pdf",
+"y": "2025-26"
+},
+"163286": {
+"doc": "fad69aac-2c47-40c0-a38b-3e7e81faf36a",
+"has": false,
+"merit": null,
+"need": null,
+"url": "https://irpa.umd.edu/InstitutionalData/CommonDataSet/CDS_2025-2026.xlsx",
+"y": "2025-26"
+},
+"163851": {
+"doc": "6682229f-1c1d-4e29-9787-aaaf835923da",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.salisbury.edu/administration/university-analysis-reporting-and-assessment/_files/CDS-2025-2026.pdf",
+"y": "2025-26"
+},
+"163912": {
+"avg": 7090,
+"doc": "e3518cf0-4bc0-4848-988b-2b9659598789",
+"has": true,
+"merit": false,
+"n": 5,
+"need": false,
+"url": "https://www.smcm.edu/app/uploads/sites/60/2026/05/CDS_25-26.pdf",
+"y": "2025-26"
+},
+"164216": {
+"doc": "038e2ec7-d199-46a0-898c-b082f03b6ae2",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.washcoll.edu/people_departments/offices/institutional-research/common_data_sets_cds/common-data-set-2025-2026-use.pdf",
+"y": "2025-26"
+},
+"164465": {
+"avg": 82631,
+"doc": "34f7974b-dca0-46d7-9442-00a5a0993d08",
+"has": true,
+"merit": false,
+"n": 212,
+"need": true,
+"url": "https://drive.usercontent.google.com/download?id=1nyc6IMyEA2YcnGR-0O0PXFTQufJsn-bp&export=download",
+"y": "2024-25"
+},
+"164739": {
+"avg": 21676,
+"doc": "20bd8d1c-6540-4f0d-b50c-e5e4217db092",
+"has": true,
+"merit": true,
+"n": 345,
+"need": false,
+"url": "https://drive.usercontent.google.com/download?id=10et1a0IuSwyI57Me-zG7gMPoKAPc26k-&export=download",
+"y": "2024-25"
+},
+"164748": {
+"avg": 1255,
+"doc": "73fdf7d2-5f1c-46e0-8370-bba8a592e888",
+"has": true,
+"merit": true,
+"n": 2568,
+"need": false,
+"url": "https://www.berklee.edu/sites/default/files/2026-02/CDS_2025-2026.pdf?fv=b45dCYjY",
+"y": "2025-26"
+},
+"164924": {
+"doc": "93327567-296d-4376-afc4-763b4d8798cd",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.bc.edu/content/dam/bc1/offices/irp/ir/cds/Boston_College_CDS_2024-2025_Final.pdf",
+"y": "2024-25"
+},
+"165015": {
+"avg": 57906,
+"doc": "88e42711-54ec-46ce-ade2-4366ac428e6d",
+"has": true,
+"merit": true,
+"n": 146,
+"need": true,
+"url": "https://www.brandeis.edu/institutional-research/docs/cds-2025-26.pdf",
+"y": "2025-26"
+},
+"165820": {
+"doc": "5f083d60-fce7-4620-bc34-afd4fc0d6c99",
+"has": false,
+"merit": null,
+"need": null,
+"url": "https://www.fitchburgstate.edu/sites/default/files/documents/2026-05/IRP-CDS20252026-A.pdf",
+"y": "2024-25"
+},
+"166027": {
+"doc": "9030eb3f-36ed-49ca-946a-d4a91e9f8da2",
+"has": true,
+"merit": false,
+"need": true,
+"url": "https://bpb-us-e1.wpmucdn.com/sites.harvard.edu/dist/6/210/files/2026/07/CDS_2025-2026.pdf",
+"y": "2025-26"
+},
+"166692": {
+"doc": "172cce44-9fba-4345-8aa1-c25682f4269f",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://drive.usercontent.google.com/download?id=1XQOmQ5A4oAmSpKIFz25yGE44dXSArLFk&export=download",
+"y": "2025-26"
+},
+"166939": {
+"avg": 54530,
+"doc": "7c86e98a-bb43-4823-8b0a-8f5404ac829a",
+"has": true,
+"merit": true,
+"n": 246,
+"need": true,
+"url": "https://drive.usercontent.google.com/download?id=1zsl-tIQenh5GI5u0qspsNbS9VFZumvMr&export=download",
+"y": "2024-25"
+},
+"167358": {
+"doc": "e6c89ce6-4199-4176-a9d6-7bdedf9cf9bc",
+"has": true,
+"merit": true,
+"need": false,
+"url": "http://uds.northeastern.edu/wp-content/uploads/2026/03/CDS-2024-25.pdf",
+"y": "2024-25"
+},
+"167899": {
+"avg": 37721,
+"doc": "2e68709a-a637-4dc8-9fbe-ec7871c09a3b",
+"has": true,
+"merit": true,
+"n": 61,
+"need": true,
+"url": "https://springfield.edu/sites/default/files/springfield-college-common-data-set-2025-26.pdf",
+"y": "2025-26"
+},
+"168148": {
+"avg": 83901,
+"doc": "59f1d14d-cb5b-4ea8-be4f-358aad3e0105",
+"has": true,
+"merit": true,
+"n": 214,
+"need": true,
+"url": "https://provost.tufts.edu/institutionalresearch/wp-content/uploads/sites/5/CDS_2025-2026.pdf",
+"y": "2025-26"
+},
+"168218": {
+"doc": "2cb9a675-58ee-472c-88fd-909032e8999e",
+"has": true,
+"merit": false,
+"need": true,
+"url": "https://wellesley-college.files.svdcdn.com/production/administrative-departments/OIR/CDS_2025-2026-FINAL.pdf?dm=1773253066",
+"y": "2025-26"
+},
+"168227": {
+"doc": "4052ba60-f7bf-48bd-a7ad-4446960afcab",
+"has": true,
+"merit": false,
+"need": true,
+"url": "https://wit.edu/sites/default/files/2026-07/Wentworth_CDS_25_26_final6.pdf",
+"y": "2025-26"
+},
+"168254": {
+"doc": "21819bc6-0ea9-4fa2-926c-7ba689382210",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://wne.edu/institutional-research/doc/CDS-2025-2026.pdf",
+"y": "2025-26"
+},
+"168786": {
+"avg": 30799,
+"doc": "114e3fe6-dc85-4771-b6a4-af7881fbcd1b",
+"has": true,
+"merit": true,
+"n": 47,
+"need": true,
+"url": "https://www.aquinas.edu/_files/Aquinas%20College%20cds-2024-2025.pdf",
+"y": "2024-25"
+},
+"168847": {
+"doc": "c37c16ec-478e-4b85-945d-f1835f3352d9",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://my.baker.edu/icsfileserver/docs/docs/about_us/institutional_effectiveness/common_data_set/Common%20Data%20Set%202025-2026.pdf",
+"y": "2025-26"
+},
+"169248": {
+"avg": 16805,
+"doc": "1995c67f-3e57-42ce-96ef-afb6f8d07750",
+"has": true,
+"merit": true,
+"n": 27,
+"need": false,
+"url": "https://www.cmich.edu/docs/default-source/academic-affairs-division/academic-administration/academic-planning-analysis/reports-(public)/common-data-sets/cds-2024-2025.pdf?sfvrsn=b0421437_16",
+"y": "2025-26"
+},
+"169798": {
+"doc": "3e3cab87-e131-489a-8698-88cb849e1ce4",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.emich.edu/irim/documents/common-data-sets/cds2025v3.pdf",
+"y": "2025-26"
+},
+"169910": {
+"avg": 12130,
+"doc": "cc85f34e-30fa-4db7-928a-05858dfcb408",
+"has": true,
+"merit": false,
+"n": 68,
+"need": false,
+"url": "https://www.ferris.edu/admissions/testing/resources/common/CDS2025-2026.pdf",
+"y": "2025-26"
+},
+"170082": {
+"doc": "b0541435-2885-4932-b7a0-d29fe8635231",
+"has": null,
+"merit": null,
+"need": null,
+"url": "https://www.gvsu.edu/cms4/asset/EFAB4AD2-A926-8D16-A5685AB71E0C7DC3/cds_2025-2026.xlsx",
+"y": "2025-26"
+},
+"170301": {
+"avg": 29481,
+"doc": "b7387be9-2d0b-4d8b-8f47-f9a9beb3f75c",
+"has": true,
+"merit": true,
+"n": 60,
+"need": false,
+"url": "https://hope.edu/offices/data-assessment-accreditation/institutional-research/data-resources/common-data-sets/2025-2026-common-data-set.pdf",
+"y": "2025-26"
+},
+"170639": {
+"doc": "b3dee8f1-b947-473e-8ae2-582790598c9c",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.lssu.edu/wp-content/uploads/2026/06/CDS-2025-2026.pdf",
+"y": "2025-26"
+},
+"171100": {
+"avg": 18450,
+"doc": "1b8e59a9-9037-436f-a724-30690b0de1c3",
+"has": true,
+"merit": true,
+"n": 1054,
+"need": false,
+"url": "https://edge.sitecorecloud.io/michiganstab57e-msustrategi129d-prod9868-7e5e/media/project/msu/ir/docs/cds/cds-2025-2026.pdf",
+"y": "2025-26"
+},
+"171128": {
+"avg": 45456,
+"doc": "e09c2eef-6c02-449a-8410-a25b87f27f98",
+"has": true,
+"merit": true,
+"n": 48,
+"need": true,
+"url": "https://www.mtu.edu/institutional-research/cds/files/cds-2025-2026.xlsx",
+"y": "2025-26"
+},
+"171137": {
+"avg": 9064,
+"doc": "4e915fb4-2df7-471e-86d8-74b9f16f15a4",
+"has": true,
+"merit": true,
+"n": 170,
+"need": false,
+"url": "https://umdearborn.edu/sites/default/files/unmanaged/pdf/ire/cds-2024-2025.pdf",
+"y": "2024-25"
+},
+"171146": {
+"avg": 5815,
+"doc": "6bd0f1c1-1669-4c1b-bcb5-5858a78cfa3f",
+"has": true,
+"merit": true,
+"n": 30,
+"need": false,
+"url": "https://drive.usercontent.google.com/download?id=15mJs4jKML-Z_FF649KWTzgbnLlQpaHR2&export=download",
+"y": "2024-25"
+},
+"171456": {
+"doc": "9b9c57f9-e265-48c0-974d-be0adc481572",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://nmu.edu/institutionaleffectiveness/sites/institutionaleffectiveness/files/2026-01/Northern-Michigan-University-CDS-2025-2026.xlsx",
+"y": "2025-26"
+},
+"171571": {
+"avg": 5851,
+"doc": "412cbf3f-f761-409f-86b4-fea0856af801",
+"has": true,
+"merit": true,
+"n": 127,
+"need": false,
+"url": "https://www.oakland.edu/media/Oakland/Assets/OIRA/files/Publications/CDS_2024-2025.pdf",
+"y": "2024-25"
+},
+"172051": {
+"avg": 11403,
+"doc": "b55604e3-2cc1-44e6-bea0-1cda3979fa4f",
+"has": true,
+"merit": true,
+"n": 245,
+"need": true,
+"url": "https://www.svsu.edu/media/officeofinstitutionalresearch/CDS%202025-2026.xlsx",
+"y": "2025-26"
+},
+"172334": {
+"doc": "b27587f9-84ab-44e2-8ec7-df1189b66451",
+"has": null,
+"merit": null,
+"need": null,
+"url": "https://springarbor.edu/_resources/images/reports/Spring_Arbor_University_2025-2026_Common_Data_Set.pdf",
+"y": "2025-26"
+},
+"172644": {
+"avg": 10539,
+"doc": "677507f2-837d-45cf-9e72-175211bf8f62",
+"has": true,
+"merit": true,
+"n": 287,
+"need": true,
+"url": "https://irda.wayne.edu/common-data-set/2025-2026-cds.pdf",
+"y": "2025-26"
+},
+"173258": {
+"avg": 81596,
+"doc": "36ea549b-81d5-4bc7-97d3-68f847283af5",
+"has": true,
+"merit": false,
+"n": 63,
+"need": true,
+"url": "https://carleton-wp-production.s3.amazonaws.com/uploads/sites/292/2026/06/CDS-PDF-2025-2026_PDF_Carleton_06242026.pdf",
+"y": "2025-26"
+},
+"173647": {
+"doc": "83d02f27-c2a0-4678-b66d-d17196c7ebe3",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://drive.usercontent.google.com/download?id=1V8MmDkggCYsDCg2dVZ2at-R_vdHEAsbO&export=download",
+"y": "2024-25"
+},
+"173902": {
+"avg": 59839,
+"doc": "cb331b2f-15b5-49f6-ae34-358dec2f0ed7",
+"has": true,
+"merit": false,
+"n": 287,
+"need": false,
+"url": "https://www.macalester.edu/institutional-research/wp-content/uploads/sites/515/CDS_2025-2026_Macalester-College_completed-1.pdf",
+"y": "2025-26"
+},
+"174066": {
+"doc": "218a360d-caed-42e4-92e1-0878b878ecd1",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://idr.umn.edu/sites/idr.umn.edu/files/cds_2025_2026_ro_0.pdf",
+"y": "2025-26"
+},
+"174075": {
+"avg": 6400,
+"doc": "6835888e-9374-40e3-880f-512390a19dee",
+"has": true,
+"merit": true,
+"n": 5,
+"need": true,
+"url": "https://doc-08-60-sheets.googleusercontent.com/export/3ropqptqom1b57lc45egbob1oo/ogsbtg862kvaidt236l5d49l4o/1795754830000/105250506097979753968/*/1KKhtn7E_gEiYCVVuszlv-wGSz6JKXxI-m23zNX-RwGo?format=xlsx",
+"y": "2025-26"
+},
+"174844": {
+"doc": "170c3206-5712-4253-b533-85df8bfd49ef",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://wp.stolaf.edu/iea/files/2026/01/StOlaf_CDS_2025-26.xlsx-CDS-A.pdf",
+"y": "2025-26"
+},
+"176017": {
+"avg": 28611,
+"doc": "6ec53fad-8f64-43a9-96fc-750bf25fefa5",
+"has": true,
+"merit": true,
+"n": 167,
+"need": false,
+"url": "https://public.boxcloud.com/d/1/b1!u8W3vSIFQ2au7WzyWPrtSJqIL4gfAK7Im_0k3ypWcShW0y7YD2b1zpNFui3al6gbWHh_CT2uoXDJ_w9yOUC6LjxQNAdfNiITKnPuIU01zLAH_jCvbXvIsrAXJ7h6c5y4OvwIxYB-kdMQnErob0X-aTUTJQS6Rvmir21aLTO7n_dWsPaKgj3ObakRrVTyp68hzrrEQFvi1jL7G82DBYaa55K8IBSqHtaokukm1dorEO4MaDaKmD0ZulWpXmn_JvNYzcveY04cboHU_mQL0-DXVSp6jDrlkvBL01g587VzO374Q2cqpHFQ0qzPSEispJAoC3J2aeHQWUhjfGkkJCF8nzKP-bBFF-FV4LcUSTE6a0ip0oPQ4sYzhhs2YhUYnhDmsGEf-d1R1JkJQBQXErXFqoNZNgJ3cQfQEhiDBZpkb0tchazfelJaMTJssSsbG_GgQ1RTHq7bVEviL8uI8XEflcLIDKl8zOP0_BuZ3ZNzVDPLkzAlWzpA89qYYxMRBLICt73c4dcQR0Pt1QjSbvdStQKw7-sxKdqAyaWdiOZIIVfqgl9A-2Ih1g9DgKYedZi3VEwB9GviSbhLA8yDC13wasoXL5zU2LPMwAPafuqZr2FLDlKNfmWy4Jreaj7Wocn-ERwOtK8HbLO7zoKBCeIAXVa5R8yyU5xdeu_ITG1WBH7_vi7XfcWFUEaKQFMWflcWEQJJtisAy3y-vKdm2uamxJOFKdZ0nFagP_WwBsG5sMcNesUwy97Op_yv_VUpUi1SNK3vCxp8SkxbB90vl8Wwvld8SvCecGfz3Eeff_NYfOqA_pdZqwm9Qqz3OZKnzJk0UTcvf7FUSHPlAAYYea5Lc4J7eOW4J4li4-Gz_ltpgvIlZh5DUsgZBv1RGCSo04R7mY16SWPNAxdB-narzQ4ktGlsaB1HpdBfvlLmP3WalTDemOmuRsJxNUa0K1ku02RlH-uE4JGjVG1s2GL8Okb1n-XWwf1hg_Uo0n5PC62EA4BeS0D4tPHuSAh0HdrBbBnTuG4dsZGzN6n7XahWwHeICULFN4YjF_BAwMVCt_guEpXTmKRv02zEWLG1Vma-cObdYO9dRv3L9Dj9AIIl186GUThSFUAWlwqeOTPnrc5Eo99nCl7mdHlvBJp4yCSL-YSS0zE0CABMxjOdQ4CuKbdjyoEHOT4-hwNFJ35ZUlMbNgOmkEmXLDmBqUh5om_vnSzRR2uNSCmwYXDls93M86SDOK5PE09FRSjM4RR-2j8RKO_TEvMh0yq1YT8o-pmaaBwccI829S9SgfeehC8c1s_O_rJSE-VftYHnlaHylFqcyzd7M7EAO3PyseJNviHboWFJkjONomgA5V-9WiCSOt_eM9p3s1K1rAS902zEC_njAqrTK-WyiYwlTXwd1Qi_A6ArFV36ZlMbThCh0xjyQTOAxvCP6Z4S14IZyIJH6sE1MGAA2fJns3WUdiFh9prDqsZ9_eibJO839Dq1eyag0gUSL3YKzCxwRYM5vzb0GAZrVPG2j-3iQAymAO5-GCmohwEvfbKB7cBymxGVORk87zg./download",
+"y": "2025-26"
+},
+"177968": {
+"avg": 15485,
+"doc": "a78afedb-b842-420a-b08e-828b050a1caa",
+"has": true,
+"merit": true,
+"n": 257,
+"need": true,
+"url": "https://www.lindenwood.edu/wp-content/uploads/2026/04/cds_2025-2026.xlsx",
+"y": "2025-26"
+},
+"178059": {
+"doc": "23eef221-5608-49df-949f-66f29c84f8bb",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.maryville.edu/administrative-offices/wp-content/uploads/sites/28/2026/07/CDS_2025-2026_Final_v3.pdf",
+"y": "2025-26"
+},
+"178341": {
+"avg": 7899,
+"doc": "8f06dfbc-9f97-4d1f-a720-4171212f881f",
+"has": true,
+"merit": true,
+"n": 99,
+"need": false,
+"url": "https://www.mssu.edu/academics/institutional-effectiveness/files/CDS-2025-2026-Missouri-Southern-State-University-Final.pdf",
+"y": "2025-26"
+},
+"178387": {
+"doc": "e5297b46-d1c7-4208-b98d-2864ab2fc605",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.missouriwestern.edu/ir/wp-content/uploads/sites/169/2026/05/CDS-PDF-2025-2026_MWSU_Final.pdf",
+"y": "2025-26"
+},
+"178396": {
+"doc": "4c139ec7-9b89-4c8e-90cf-208a7fc870b0",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://drive.usercontent.google.com/download?id=1NbaWvHf-4bYOTiKZcqYC01uraioI4u5q&export=download",
+"y": "2024-25"
+},
+"178402": {
+"doc": "c7958842-65ef-4133-8565-240ed966178f",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.umkc.edu/data/docs/cds_2025_2026.pdf",
+"y": "2025-26"
+},
+"178411": {
+"avg": 12175,
+"doc": "21463272-15e5-4e09-973a-507a17d5c811",
+"has": true,
+"merit": true,
+"n": 186,
+"need": true,
+"url": "https://data.mst.edu/media/administrative/data/documents/cds/CDS%202025-26%20Gold%20for%20Posting.xlsx",
+"y": "2025-26"
+},
+"179557": {
+"doc": "c2bcde24-cf9b-4112-9aba-fb5daea18649",
+"has": null,
+"merit": null,
+"need": null,
+"url": "https://semo.edu/institutional-research/_pdfs/accessible_version_cds-pdf-2025-2026-southeastmissouristateuniversity.pdf",
+"y": "2025-26"
+},
+"179867": {
+"doc": "0c6bb23e-a501-4c6a-9dfd-e2d4cba447f2",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://washu.edu/app/uploads/2026/06/2025-2026-WashU-CDS.pdf",
+"y": "2025-26"
+},
+"180179": {
+"doc": "6ad3dec9-c9cf-48c3-8404-895aa72f9406",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.msubillings.edu/ir/institutionalfacts/cds/CDS_2025-26_A.pdf",
+"y": "2025-26"
+},
+"180461": {
+"doc": "0aebe8b8-bf78-415c-80c0-a0f39829a932",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.montana.edu/data/common-data-set/cds25.pdf",
+"y": "2025-26"
+},
+"180595": {
+"doc": "99746411-0d9d-4247-a8a1-b6efa723e922",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://rocky.edu/wp-content/uploads/2025/11/CDS_2025-2026.pdf",
+"y": "2025-26"
+},
+"182670": {
+"doc": "66beaf1b-6acb-4734-888e-0cb26b9b1fc0",
+"has": true,
+"merit": false,
+"need": true,
+"url": "https://www.dartmouth.edu/oir/pdfs/cds_2025-26.pdf",
+"y": "2025-26"
+},
+"183044": {
+"avg": 39852,
+"doc": "1330c471-f8e5-4210-9776-474fef976d57",
+"has": true,
+"merit": true,
+"n": 90,
+"need": true,
+"url": "https://www.unh.edu/institutional-research/sites/default/files/media/2026-09/CDS%202025-2026%20UNH%20Published%209.2.26.pdf",
+"y": "2025-26"
+},
+"183080": {
+"avg": 1471,
+"doc": "e93219cd-c8ce-43d3-9e3a-a9817726b142",
+"has": true,
+"merit": true,
+"n": 17,
+"need": false,
+"url": "https://www.plymouth.edu/sites/default/files/media/2025-07/FINAL%20CDS-2024-2025-Plymouth.pdf",
+"y": "2024-25"
+},
+"184603": {
+"doc": "9ece97f5-8807-4579-8f33-234648ee1c95",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.fdu.edu/wp-content/uploads/2025/04/2024-25-Common-Data-Set-University.pdf",
+"y": "2024-25"
+},
+"184694": {
+"doc": "40df167c-f911-4e9d-ac74-85cbdcb22bbf",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.fdu.edu/wp-content/uploads/2025/04/2024-25-Common-Data-Set-University.pdf",
+"y": "2024-25"
+},
+"185590": {
+"doc": "bab40030-415f-44ab-a499-588d33d86e8b",
+"has": true,
+"merit": false,
+"need": true,
+"url": "https://irdata.montclair.edu/institutionalresearch/CDS/CDS%202025-2026.pdf",
+"y": "2025-26"
+},
+"186131": {
+"doc": "c23c8661-c4c3-44ea-b5bc-88047b0c76ea",
+"has": true,
+"merit": false,
+"need": true,
+"url": "https://ir.princeton.edu/sites/g/files/toruqf2041/files/documents/CDS_2526_Princeton_v1.3.pdf",
+"y": "2025-26"
+},
+"187134": {
+"doc": "7a9b56be-88dd-4361-9b71-4abd5f1b9541",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://ira.tcnj.edu/wp-content/uploads/sites/322/2026/04/CDS-2025-26-03262026.pdf",
+"y": "2025-26"
+},
+"187897": {
+"doc": "e7c9fedb-fa9e-48a1-8e72-f0c86fabf65d",
+"has": true,
+"merit": true,
+"need": false,
+"url": "http://its.nmhu.edu/IntranetUploads/009182-CommonData-8182026115318.pdf",
+"y": "2024-25"
+},
+"188340": {
+"avg": 6965,
+"doc": "09894cd6-b116-4675-8b1a-5414635c4e33",
+"has": true,
+"merit": true,
+"n": 13,
+"need": false,
+"url": "https://www.vaughn.edu/wp-content/uploads/2026/09/CommonDataSet-2024-2025.pdf?v=1788399482",
+"y": "2024-25"
+},
+"189097": {
+"avg": 80574,
+"doc": "e3a49f15-a2b6-4d2f-913f-6579035260ec",
+"has": true,
+"merit": false,
+"n": 31,
+"need": true,
+"url": "https://barnard.edu/sites/default/files/2026-10/Barnard_CDS_2025-2026II.pdf",
+"y": "2025-26"
+},
+"190099": {
+"avg": 86649,
+"doc": "4c53bb43-24f1-4e30-b111-390e997478b4",
+"has": true,
+"merit": true,
+"n": 119,
+"need": true,
+"url": "https://www.colgate.edu/media/75541/download?attachment",
+"y": "2025-26"
+},
+"190415": {
+"avg": 88263,
+"doc": "99de4308-8be2-4a7c-909f-b611dcd6973d",
+"has": true,
+"merit": false,
+"n": 318,
+"need": true,
+"url": "https://irp.cornell.edu/wp-content/uploads/2026/09/CDS-Cornell-2025-2026-v2.xlsx",
+"y": "2025-26"
+},
+"190567": {
+"doc": "be717b2d-bd71-45ac-bb90-96bab21ee03b",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.ccny.cuny.edu/sites/default/files/2025-03/20250324_FINAL%20CDS-2024-2025.pdf",
+"y": "2024-25"
+},
+"191515": {
+"doc": "efc44821-1204-4e8d-bb77-e70918534dff",
+"has": true,
+"merit": false,
+"need": true,
+"url": "https://my.hamilton.edu/documents/CDS%202025-26%20Excel%20Final.pdf",
+"y": "2025-26"
+},
+"192703": {
+"doc": "3c34a872-b17a-4f8e-8c54-dea5433e23a6",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://content.manhattan.edu/institutional-research/2025-26-CDS.pdf",
+"y": "2025-26"
+},
+"192819": {
+"avg": 23147,
+"doc": "17c41554-8467-4dea-bb94-835cba32a6a6",
+"has": true,
+"merit": true,
+"n": 185,
+"need": true,
+"url": "https://www.marist.edu/documents/d/guest/cds_2025-2026",
+"y": "2025-26"
+},
+"193900": {
+"avg": 36562,
+"doc": "2086f3ff-2f4f-49c6-b65e-c947cc0b877b",
+"has": true,
+"merit": true,
+"n": 342,
+"need": true,
+"url": "https://www.nyu.edu/content/dam/nyu/institutionalResearch/documents/cds-2025-2026/CDS%202025-2026%20FINAL(including%20G%20July_2026).xlsx",
+"y": "2025-26"
+},
+"194578": {
+"avg": 19224,
+"doc": "4221049b-0d5d-4c4c-923f-9c49b4757f4d",
+"has": true,
+"merit": true,
+"n": 620,
+"need": true,
+"url": "https://www.pratt.edu/wp-content/uploads/2026/02/2025-2026-CDS.xlsx",
+"y": "2025-26"
+},
+"194824": {
+"avg": 48307,
+"doc": "c3898fa9-b55f-4dc1-8894-58c562e12181",
+"has": true,
+"merit": true,
+"n": 88,
+"need": false,
+"url": "https://public.boxcloud.com/d/1/b1!9OKzTzCL8VdsmHTruu5d8tUTd4cm0y5fNcvQU7q8v6emBxrw5hDLC9hIEOOUkZnUvKUygUkZgFBudD7wQPo3i_1C6IEZfW8sNFGOhynQOHhjfe4KPsT18w8TwlPo-mdCV3bkLkL6IUuhjkke_AWvtLJfGi7Rngm8O9Y3nkdDY2ibXu872e3u6dw13kDfAmLzjUOSxl1LYCHo9k26re0EBVPXKvvn5yOr_4X3Sc6Hz4zMSVlXuSP3IjcgNFBwgTUsHAg2rrB7v2g24o54N5d8z4sIDUkRBMSUHPRTnhMI13I03fEw3HvtZ4qPIbIItUXhP2Mbp8x5XqvmmLKzEIOoA5pdt0XmLnMsl_iVYago0CQl60n2VeJ5Lx8HjrV_KgarIdn9VTDI13mNJ0dC2G3YoNUlZQpqps0UtvgjvBkrhCwUtGWtyPZe_dk43XQiI6vCBrj77adM4Z2CAJ45uxHUuxfyQ5pOgcIQstNpouoK9DHRERdhlpVgR7GxNIzen6H8gcD1Af8K8GbotuBTvLCI22XW_zuCO4VuFnU3eNeQzBhjBEuK9XIpiFQbY-34ZIgaXPsnbGGcGcIdYJ8tEficBBNY1rur-tRrJijKpKVnLZEX6SZcH6nanoteIPtkGXlEgyVU4EGlUze_H8wrzCrtuMP8PXHmmjmUbxOUlMm9TKZF-PP1beJ0AKd3R593u8M3t4h58SfGh7mipVePz3h8IKKCsjj1uYJRhDbYusQayP19fWfMPeHnRPDrWxOki1JMEDO0HaMxo4lvn1XgI2mt8PlDzey6_YwEPkABRa2bJNw_E9BZPYp9AjzLfeaNe-hIIAv4ExicgAsj-o_qYEslQTCglvjD1UBbE0_7F4quHoCBFWaHTuh_3UfUkR3rf7rwNEt9xbwfkaytuq9VQY1BVYPmmDV7K_vJRKhoEgSiUiaJiIVhKWSPMNIxP7uFHmf4LbSAdZqWXkJRPsg9bGSJVZgTfBt5eBpNn1FCz5Zeyx9446JpTFtOmyLYiHg-QH-RQTnulwSn79xFTNBoMXsU-IDBzO2NbZ_XHh4hlzWe-Nz4Bp8pVzPt7TSBihx1lOzeMhzyNWqxvDdFq1pkp7lLXEGSx-whxgUauxS0KzRrCMC841spuecdzRcZMdst0rdkHQAeQWFVsO8lxSmCYDK7fSJH2i51fDtC_uEFmt9EYMUGPwpE16vCI4NgOo9FCAN8iUXoBzW7BGU_Kecp41k3-M3RgE_XUYyaYeSYzVNcyLfCILzMiUV8qq-vNHs7_cEH-8lKvyDlP0IkvuWABzuqqgTgqk_QkYTLK5W9QJunx48Hg4w1gwxa_rNtpEDhdQ6Jl4AHu7n0vBrXAfrsE2E1rvvIjPHcdVIxnAK-SyPtD0T0p9KLP077U44OXoKRPhuNXWbP5OP1YHGFoXkBg9Xs8AmZEnZsDg5Fd9jHTwHij72xnysajdeFlP3U_HlBdQsYdthhLsTSjO_pcMlfNoohTApqHHutt_rqfIBPPJqEsZtSzqW8AxJbRS7X-0qrEgkjLPF5_QDkEjl7LpzsEN3U2oqcJHSS0so4/download",
+"y": "2025-26"
+},
+"195003": {
+"avg": 25163,
+"doc": "bb63d9fa-c636-4848-a500-faad0f2bda57",
+"has": true,
+"merit": true,
+"n": 437,
+"need": true,
+"url": "https://www.rit.edu/institutionalresearch/sites/rit.edu.institutionalresearch/files/documents/Common%20Data%20Set%20PDFs/RIT_CDS_2025_26_FINAL_20260603.pdf",
+"y": "2025-26"
+},
+"195030": {
+"doc": "8e2a34d6-7992-4799-a479-065b8e96eac2",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.rochester.edu/provost/wp-content/uploads/2026/06/CDS-2025-26-completed-for-web.pdf",
+"y": "2025-26"
+},
+"195216": {
+"avg": 49062,
+"doc": "af640611-42e9-4451-b912-9fc53e036872",
+"has": true,
+"merit": true,
+"n": 208,
+"need": true,
+"url": "https://drive.usercontent.google.com/download?id=1U0fX_eImG2cjZl1HjX4u3AYru7oWmMUE&export=download",
+"y": "2024-25"
+},
+"195304": {
+"avg": 50153,
+"doc": "a95e2825-0bf8-40bc-860d-807425c05130",
+"has": true,
+"merit": true,
+"n": 69,
+"need": true,
+"url": "https://assets.sarahlawrence.io/pdf/cds-2025-26.final.pdf",
+"y": "2025-26"
+},
+"195474": {
+"doc": "97b29b72-5de1-4512-961e-34198c097b2c",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.siena.edu/files/resources/oie-common-data-set-2025-2026.pdf",
+"y": "2025-26"
+},
+"195526": {
+"avg": 81400,
+"doc": "73195d1e-fa00-4152-82d1-3e81d36b3ada",
+"has": true,
+"merit": true,
+"n": 97,
+"need": true,
+"url": "https://www.skidmore.edu/ir/facts/common/cds-2025-26.pdf",
+"y": "2025-26"
+},
+"195720": {
+"doc": "4c09bc8c-7ec0-42ef-9c37-b5bc606ac634",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.sjf.edu/media/services/institutional-research/documents/CommonDataSet.pdf",
+"y": "2025-26"
+},
+"196042": {
+"doc": "3692f99d-4534-488c-8760-321cf28bdada",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.farmingdale.edu/institutional-research/pdf/cds_2025-2026_fsc.pdf",
+"y": "2025-26"
+},
+"196079": {
+"doc": "269bed44-da25-4a56-8c03-2eea0d21771a",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://drive.usercontent.google.com/download?id=1Dcby2MF3MGue7PRpH2nOCbSCtwmgPPUG&export=download",
+"y": "2025-26"
+},
+"196097": {
+"avg": 3799,
+"doc": "705d12fc-52ab-4550-910a-14ff47278dd5",
+"has": true,
+"merit": true,
+"n": 968,
+"need": false,
+"url": "https://www.stonybrook.edu/irpe/_media/Common_data_sets/CDS_2025-2026.xlsx",
+"y": "2025-26"
+},
+"196200": {
+"doc": "3b1475c1-19ac-4f7f-8f1a-2bc9d63ff967",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.potsdam.edu/sites/default/files/CDS_2025-2026.pdf",
+"y": "2025-26"
+},
+"197133": {
+"avg": 88709,
+"doc": "ecb9bb3d-892c-4c69-a0a9-27451b69e8a9",
+"has": true,
+"merit": false,
+"n": 57,
+"need": true,
+"url": "https://offices.vassar.edu/institutional-research/wp-content/uploads/sites/23/2026/03/Vassar_College_CDS_2025-2026.pdf",
+"y": "2025-26"
+},
+"197869": {
+"doc": "9857b20a-48d7-42bb-b5c1-6db9d01c29c4",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://drive.usercontent.google.com/download?id=15XVbySATTiqtLrCE8d4D-q9MP_D0b2D7&export=download",
+"y": "2025-26"
+},
+"197911": {
+"avg": 31385,
+"doc": "e03a20ed-312f-402a-8379-9c17663dd044",
+"has": true,
+"merit": true,
+"n": 31,
+"need": false,
+"url": "https://www.barton.edu/wp-content/uploads/2026/05/updated-5.26.26_barton-college_cdspdf20252026_02052026.pdf",
+"y": "2025-26"
+},
+"198215": {
+"avg": 38972,
+"doc": "64481d2c-2b23-4393-9ff1-2a3c77e8aa9d",
+"has": true,
+"merit": true,
+"n": 84,
+"need": true,
+"url": "https://www.catawba.edu/media/catawba-college/site-assets/pdf/CDS_2025-2026-PDF.pdf",
+"y": "2025-26"
+},
+"198385": {
+"avg": 60298,
+"doc": "bc09723a-b3cd-4a38-9a7b-5cc103624caa",
+"has": true,
+"merit": true,
+"n": 201,
+"need": true,
+"url": "https://www.davidson.edu/media/9718/download?attachment",
+"y": "2025-26"
+},
+"198419": {
+"doc": "5e3c1cbf-f2b4-4167-8170-c69cc5152303",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://ir.provost.duke.edu/sites/default/files/CDS_PDF_2025-2026-20260622-website-published-version.pdf",
+"y": "2025-26"
+},
+"198464": {
+"avg": 19182,
+"doc": "fd1cbf22-6c24-4213-bf46-be031312733b",
+"has": true,
+"merit": true,
+"n": 53,
+"need": true,
+"url": "https://drive.usercontent.google.com/download?id=1de7FH5I8a0USlrRfFV2PKBJkznEwifZV&export=download",
+"y": "2024-25"
+},
+"198516": {
+"doc": "0872eaa1-01cb-4f1b-9160-3704398a8c8b",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://eloncdn.blob.core.windows.net/eu3/sites/1807/2026/04/ElonCDS2025-2026Final.xlsx",
+"y": "2025-26"
+},
+"198835": {
+"avg": 7750,
+"doc": "04dff2f8-f542-4268-9bc2-cfcb89de5d90",
+"has": true,
+"merit": true,
+"n": 1,
+"need": false,
+"url": "https://www.lr.edu/sites/default/files/2026-05/common-data-set-2025-2026.pdf",
+"y": "2025-26"
+},
+"199102": {
+"doc": "eea8ddb4-8d7a-4cc0-af5a-0ac6af8fc041",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.ncat.edu/provost/ospie/cds_2024-2025_-final-20251201.pdf",
+"y": "2024-25"
+},
+"199218": {
+"avg": 12529,
+"doc": "f9d9ac22-c986-4caf-82a8-864b5036c35e",
+"has": true,
+"merit": true,
+"n": 55,
+"need": false,
+"url": "https://drive.usercontent.google.com/download?id=1ZDufOKYw6zJgqvg-nR06RJK-CvOqMA6U&export=download",
+"y": "2024-25"
+},
+"199281": {
+"doc": "3872c399-8c29-4083-bdc7-b86f50ad4ea3",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.uncp.edu/_files/2025-2026-common-data-set.pdf",
+"y": "2025-26"
+},
+"199582": {
+"avg": 17403,
+"doc": "e88fb99b-aa74-4540-9a88-a28a3f9be521",
+"has": true,
+"merit": true,
+"n": 6,
+"need": false,
+"url": "https://www.st-aug.edu/wp-content/uploads/2025/04/CDS-Saint-Augustines-University_Updated.pdf",
+"y": "2024-25"
+},
+"199847": {
+"avg": 20528,
+"doc": "f0bb706b-9a3f-4bb0-93d3-287576d42dce",
+"has": true,
+"merit": true,
+"n": 40,
+"need": false,
+"url": "https://prod.wp.cdn.aws.wfu.edu/sites/202/2026/06/CDS_2025-2026-PDF_Template_WFU.pdf",
+"y": "2025-26"
+},
+"200004": {
+"doc": "8ba79ebe-da41-4e93-99fb-eea5fd6ff522",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.wcu.edu/_files/learn/provost/2024-2025-CDS.pdf",
+"y": "2024-25"
+},
+"200800": {
+"avg": 9112,
+"doc": "6950e8d0-0740-4675-b3da-08dd962fbb52",
+"has": true,
+"merit": true,
+"n": 200,
+"need": false,
+"url": "https://www.uakron.edu/ir/docs/CDS/CDS%202025-2026%20University%20of%20Akron%20Main%20Campus.pdf",
+"y": "2025-26"
+},
+"201195": {
+"doc": "bef99366-911d-449b-b3c0-90dcad445546",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.bw.edu/about/offices/institutional-research-assessment/_files/common-data-set-2025-26.pdf",
+"y": "2025-26"
+},
+"201645": {
+"doc": "4f305c7e-c77b-43e3-ad13-d1ceda934f7c",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://case.edu/ir/sites/default/files/2026-02/CDS%202025-26%20Adjusted%20Final.pdf",
+"y": "2025-26"
+},
+"201885": {
+"avg": 14433,
+"doc": "bd887be7-e5f4-4f0f-8f2a-c281ec614472",
+"has": true,
+"merit": true,
+"n": 1108,
+"need": false,
+"url": "https://www.uc.edu/content/dam/refresh/provost-62/offices/ir/2026-2027-ay/CDS-PDF-2025-2026_Main%20Campus%20Final.pdf",
+"y": "2025-26"
+},
+"203128": {
+"avg": 14533,
+"doc": "9a8b3e22-ee65-40c6-9ba6-ee8e2afec81e",
+"has": true,
+"merit": true,
+"n": 6,
+"need": true,
+"url": "https://www.hiram.edu/wp-content/uploads/2025/12/Hiram-College-CDS_2025-2026-5.4.pdf",
+"y": "2025-26"
+},
+"203535": {
+"avg": 73082,
+"doc": "73eaf9d8-a290-41e9-945a-f463488e7848",
+"has": true,
+"merit": true,
+"n": 149,
+"need": true,
+"url": "https://www.kenyon.edu/files/resources/cds-2025-26-kenyon.xlsx",
+"y": "2025-26"
+},
+"203845": {
+"doc": "df722e4e-84eb-40ae-bd2c-4db099a8c3d2",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.marietta.edu/sites/default/files/MC-CDS_2025-2026.xlsx",
+"y": "2025-26"
+},
+"204501": {
+"avg": 51631,
+"doc": "96a87a13-3da8-4b35-ae33-8862e770009d",
+"has": true,
+"merit": true,
+"n": 292,
+"need": true,
+"url": "https://www.oberlin.edu/media/37695/download?inline",
+"y": "2025-26"
+},
+"204796": {
+"doc": "09438886-6023-4998-b88d-da41ec3c670b",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://irp.osu.edu/sites/default/files/documents/2026/03/CDS-2025-2026-OSU-Columbus-Campus.pdf",
+"y": "2025-26"
+},
+"206525": {
+"doc": "5988c8d4-79f1-420e-95e3-ff247fc46e11",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.wittenberg.edu/sites/default/files/media/institutional_research/2026/CDS-PDF-2025-2026.pdf",
+"y": "2025-26"
+},
+"206604": {
+"avg": 10362,
+"doc": "2f06aa84-ee78-48c7-a17f-08c02f72d16d",
+"has": true,
+"merit": true,
+"n": 347,
+"need": false,
+"url": "https://corescholar.libraries.wright.edu/cgi/viewcontent.cgi?article=1020&context=common-data-set",
+"y": "2024-25"
+},
+"206613": {
+"avg": 10232,
+"doc": "fc28915b-2ec0-45aa-a66d-fac7c5cb06c6",
+"has": true,
+"merit": true,
+"n": 2,
+"need": false,
+"url": "https://corescholar.libraries.wright.edu/cgi/viewcontent.cgi?article=1021&context=common-data-set",
+"y": "2024-25"
+},
+"206914": {
+"doc": "40e17813-90ee-42c1-8e0f-dcab68e7cace",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.cameron.edu/storage/departments/institutional-research-assessment-and-accountability/common-data-set/CDS-2025-2026-accessible.pdf",
+"y": "2025-26"
+},
+"207263": {
+"avg": 5987,
+"doc": "30a3dcc2-90cc-4093-bf66-a8bdf9bf8e11",
+"has": true,
+"merit": true,
+"n": 54,
+"need": true,
+"url": "https://offices.nsuok.edu/_resources/documents/CDS-PDF-2025-2026-Excel_Template.xlsx",
+"y": "2025-26"
+},
+"207388": {
+"doc": "8aaffb6c-1379-4272-a068-06b274d13689",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://ira.okstate.edu/site-files/documents/cds/CDS-2025-2026-PDF.pdf",
+"y": "2025-26"
+},
+"207661": {
+"doc": "96b2a6be-4ed5-410c-b75e-f7b66f1c976c",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://rogersstateuniversity.b-cdn.net/app/uploads/2026/06/CDS-2025-26.pdf",
+"y": "2025-26"
+},
+"208646": {
+"avg": 2430,
+"doc": "bd96b258-11c2-4257-827f-4c104e56127d",
+"has": true,
+"merit": true,
+"n": 10,
+"need": true,
+"url": "https://static.eou.edu/ir/CDS/CDS_2025_26.pdf",
+"y": "2025-26"
+},
+"209056": {
+"doc": "61145c7f-4db4-44db-a7da-235ce6a90a79",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.lclark.edu/live/files/37831-lc-cds2025-26pdf",
+"y": "2025-26"
+},
+"209065": {
+"doc": "799e159d-36c4-45d2-b9ab-be855bcc914c",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.linfield.edu/assets/files/institutional-research/2025-2026-Common-Data-Set-6-2-2026.pdf",
+"y": "2025-26"
+},
+"209506": {
+"avg": 3000,
+"doc": "46129b18-52e1-4026-b895-2fd3ba2ca5bc",
+"has": true,
+"merit": true,
+"n": 2,
+"need": false,
+"url": "https://www.oit.edu/sites/default/files/2026/documents/CDS_202526_0.pdf",
+"y": "2025-26"
+},
+"209542": {
+"doc": "4eaf4a23-95b5-4f5b-8bf2-78ecf4ef068a",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://institutionalresearch.oregonstate.edu/sites/institutionalresearch.oregonstate.edu/files/2026-06/CDS-2025-26_1.pdf",
+"y": "2025-26"
+},
+"209551": {
+"avg": 15363,
+"doc": "4832aa60-0f36-493e-b94f-5d2ce1409f0e",
+"has": true,
+"merit": true,
+"n": 44,
+"need": true,
+"url": "https://uoregon.sharepoint.com/sites/UOInstitutionalResearchPublicMaterials/_layouts/15/download.aspx?UniqueId=edd36f8b-0c34-4065-90ac-3c4e916fcbdc&Translate=false",
+"y": "2025-26"
+},
+"209612": {
+"avg": 59005,
+"doc": "a2f2159c-dafd-402b-b251-7778da6c8f8f",
+"has": true,
+"merit": true,
+"n": 10,
+"need": true,
+"url": "https://public.boxcloud.com/d/1/b1!kiad8JjoUwVuSo3VVFHM2Fyt6aXoobpf6_wHNTIb7awBy6cUxD9WnwbAtojIoYXi_LuCjrnGueEMRY24Nm8jXkvH1QpMWQUMopoGkh9fvGuYVzJOGx5aJcIn5DpAst6aQGb2F7itbQvKpPQdC4vQofaaoIHbptR1VZvhoRIfmU0EX-vjru4B3t0E5ifgFUtT2tLIO2P8QFMNv9AkRPa_2AfbNBSr4N2QVrdI4R7brfO3lk5sq9wMbhjvbhF28dGtoszzXXU9qQhupaDYVqk_20k9rXJeyq2oxAY_uFbtDK42FEIkmGC1Bi5uUTvBExFnvmpG3rx1cJBxc_M-t2H3u-WT54_FQf_Fpl5irtHY2cRap52J7uxo850hXwKE3WqT2kl8CXFC-IJfWNRpTeJm_juWLYOyREIMgX7w6BCeTLhDkv9MdciulolECVDl_Y2Cbn_pup8vR4Q5JoLLgzPIMhFD5bbAflthbw2Cvmkm86hFaJRuJ5KKP65OxAJzDTxpQTNfS9e81ZslA2e79VzcgavwRqQnyI60Lm2w9qEaDS1Oqdf6tgYpHIRrhiWDrhTBNQsAdhLDnLiELNFsWf3OfFjE-FR6_-0d-tsXO71hJTYh-WzgOCnArusBAbeAk8lW833n5u959EzOprx3-B3l-Q4ikjd_dMoNeqh8oUHabSqdCS6-ZbbI8asZPidqH2f-qSO_fIVWaxuBsrsZ5lOFsanxodQ3Pm-0nv0lSTGM9gMMDjzunYIAcY70n33Fn8TlBafDBdR0RTqrrstB3pU3EEsORr-yzwnQdWUvkcUjBHjbLFy6x8aiC7qOPlnRYLSPDOQvpj_gOEalfqvVhXss6TZ0qfMeggTfn7STK7tfZNMYu_bG3sbpXcZHDnq2IlEKapCBHRsVvCbrUX7k7dx3KbPyxpixMGSUiuVZelqv0WAkVnDSfUWhmcQ4or3sDbkLKpn7a5jn2UreHRL1CUtP-wp4oI2lpKbdCkmYX2N0-jLJz78nGo-z_1lnmaBKoAew0faibnQq28ek1afoZj04LtJKFQr5kUMfqgocnbbRQBrPNB5R-sguBBk-oZHNTzxTDPP_DxW1_Rffy5z6LhM8nRGrdkw5pP9OpAEorrQa471gB5ULf2m7AUan1-TDT0xerW3VMHLRdS2Wxh9ru5tyZaMYABrjwjG2VflEa90KxqIKWtnWHSggXUCrQqpPx1ibgoh_p3lmTZfahNXOULqBOxNnfLr-MHqV2jO343waWYOPXJ1r9rSeN8B4MsCakiwc_GaOKblpTTMlXSgB3qZGWMy_7au3ANeLluhSgNNUaDHqzk__6KJAMUcfn14VnYy0mD1i9qUNSRvRn87Sob0S9ss4eWj1K5N2MH8oZp6r9sS0O9h1BO21MZ5B-CVegXLf7mW-zGnisGCUX5TbE3-4QbkyOUfpB6ucTMCvGPou2hTlPnE4BuF1pM7n8lnZumB2eA-JNlj5g44f8OsX0H-LQHCBuwylvh5mpfGS4AR_HxldZ6mho0YwTUy7XBsQAbQQ6hloCBAtPehozZ-HlNb7r2p2jwE6Lbn4V2MMTwanyRZRDfxUFNfvEmZc4E4l7283hWZmyOXsq1moNMl6ZkHPl59OrUJIm3nnFNj99qUkUNMakcSaVAO-zcxDsD9KqCDqn_n56vqGl-CEAbIt-Mwsyzbi0LyJPjEozR6BDI8./download",
+"y": "2025-26"
+},
+"209825": {
+"avg": 59163,
+"doc": "4a22b0ed-61d3-4c24-bf6c-d8ae4285876d",
+"has": true,
+"merit": true,
+"n": 78,
+"need": true,
+"url": "https://www.up.edu/office-directory/_documents/institutional-research/cds-2025-2026.pdf",
+"y": "2025-26"
+},
+"210669": {
+"avg": 48272,
+"doc": "83950eb0-0ddb-467b-b848-c5a004ff533d",
+"has": true,
+"merit": false,
+"n": 67,
+"need": false,
+"url": "https://sites.allegheny.edu/institutional-effectiveness/files/2026/04/CDS-2025-26_AlleghenyCollege_Final.xlsx",
+"y": "2025-26"
+},
+"210739": {
+"doc": "ad0ce434-ce53-471a-8462-79dadccb8238",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.desales.edu/_files/pdfs/ier/Common-Data-Set-2025-2026.pdf",
+"y": "2025-26"
+},
+"211556": {
+"doc": "bcc52e10-cf36-426e-9f34-6f0dde42a9fe",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.chatham.edu/_documents/_about/cds-2024-2025.pdf",
+"y": "2024-25"
+},
+"212009": {
+"avg": 58593,
+"doc": "a1e344ac-7ba7-4945-8430-1767a82de670",
+"has": true,
+"merit": true,
+"n": 221,
+"need": true,
+"url": "https://www.dickinson.edu/download/downloads/id/17199/cds_2025-2026.pdf",
+"y": "2025-26"
+},
+"212054": {
+"avg": 32937,
+"doc": "fcb49adf-18ee-4e1d-bf05-f621dc4301be",
+"has": true,
+"merit": false,
+"n": 1038,
+"need": false,
+"url": "https://drexel.edu/institutionalresearch/~/media/Drexel/Provost-Group/InstitutionalResearch/Documents/Factbook/CDS_2025-2026.pdf",
+"y": "2025-26"
+},
+"212106": {
+"avg": 17845,
+"doc": "540d95dd-d9ac-4e6d-b59a-851e22342e2c",
+"has": true,
+"merit": true,
+"n": 137,
+"need": true,
+"url": "https://www.duq.edu/documents/institutionalresearch/cds-2025-2026.pdf",
+"y": "2025-26"
+},
+"212577": {
+"doc": "c4e0a230-4978-4b7b-818f-fb18085eadc6",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://drive.usercontent.google.com/download?id=1CpyIXEDF-2bMSlt8qXimtThANg0xsUlw&export=download",
+"y": "2025-26"
+},
+"212674": {
+"doc": "885eab28-ec64-4a2e-885b-d1d0ab24304f",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://engage.gettysburg.edu/get_file?pid=614c2deac02267213743aac66122c3cf29e146c965dd6b72ef6a2986df6c71ae",
+"y": "2025-26"
+},
+"213020": {
+"doc": "3f6e7ad0-d806-42e7-bd59-6e3232659200",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.iup.edu/planningandassessment/files/university_data/common_data_set/cds-2025-26-iup-for-web-2.pdf",
+"y": "2025-26"
+},
+"213251": {
+"avg": 43437,
+"doc": "6867c782-1ca8-4c9f-8747-ea60869044b4",
+"has": true,
+"merit": true,
+"n": 112,
+"need": true,
+"url": "https://doc-0o-60-sheets.googleusercontent.com/export/54bogvaave6cua4cdnls17ksc4/16davqpundd7ihag6ehs96ml10/1776619730000/105250506097979753968/*/1c4clQ5t8nSgPFv1Wk2pihiGlehC70LuA?format=xlsx",
+"y": "2024-25"
+},
+"213349": {
+"doc": "971e5de7-76ce-42e1-a9e7-ae2233b56f5b",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.kutztown.edu/Departments-Offices/G-L/InstitutionalResearch/Documents/CDS_KU_2025%20COMMON%20DATA%20SET.pdf",
+"y": "2025-26"
+},
+"213385": {
+"doc": "8d9d023f-095d-4275-aa1c-7e3eade80639",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://oir.lafayette.edu/wp-content/uploads/sites/196/2026/01/CDS2025-2026.pdf",
+"y": "2025-26"
+},
+"213598": {
+"doc": "c6986c83-2734-4216-9d89-ba5490bd555d",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.lincoln.edu/_files/institutional-advancement/_2025-2026-CDS_FINAL1.pdf",
+"y": "2025-26"
+},
+"213668": {
+"doc": "8a6346cc-8c73-485e-a03a-9e1691e64700",
+"has": true,
+"merit": false,
+"need": true,
+"url": "https://www.lycoming.edu/institutional-research/pdfs/cds-2025.pdf",
+"y": "2025-26"
+},
+"213996": {
+"doc": "07fff2fd-54b0-4091-9222-83a14ac49636",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.messiah.edu/institutional-research/_files/messiah-university-cds-current-year.pdf",
+"y": "2025-26"
+},
+"214272": {
+"doc": "f1d408ab-fe45-4d1c-a63e-9b4254b20bd4",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.neumann.edu/hubfs/CDS%202025-26%20Neumann%20University%20(3).pdf?hsLang=en",
+"y": "2025-26"
+},
+"215442": {
+"doc": "7f8d8e00-b720-4477-9385-4fcba663fb81",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.pointpark.edu/about/admindepts/institutionalresearch/2025-2026-cds-final-4-15.pdf",
+"y": "2025-26"
+},
+"215929": {
+"doc": "6ba7f252-2560-4c9e-a5f4-64fd3a80e795",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.scranton.edu/pir/institutional-research/institutional-research-reports/2025-2026-cds.pdf",
+"y": "2025-26"
+},
+"216278": {
+"doc": "217f94c0-b012-4e35-89df-e73bbf220deb",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.susqu.edu/wp-content/uploads/2025/05/Common-Data-Set.pdf",
+"y": "2025-26"
+},
+"216287": {
+"avg": 87434,
+"doc": "067dd38c-381c-464f-90f3-d26d94710663",
+"has": true,
+"merit": false,
+"n": 75,
+"need": true,
+"url": "https://www.swarthmore.edu/sites/default/files/assets/documents/institutional-effectiveness-research-assessment/Swarthmore-CDS-2025-26.pdf",
+"y": "2025-26"
+},
+"216339": {
+"doc": "669fca6a-340d-4bfc-8ca4-fe17de11d7c0",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://ira.temple.edu/sites/ira/files/media/document/CDS%202025-26_Temple%20University_26-27_Class-Rank-Update.pdf",
+"y": "2025-26"
+},
+"216366": {
+"avg": 20466,
+"doc": "c570a4de-9f3f-4933-afab-885e30424e9d",
+"has": true,
+"merit": true,
+"n": 58,
+"need": false,
+"url": "https://www.jefferson.edu/content/dam/academic/east-falls/institutional-research-and-planning/tju-common-data-set-2025-2026.xlsx",
+"y": "2025-26"
+},
+"216597": {
+"doc": "54bfb993-c07e-4bab-9787-602bc1e2529f",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.villanova.edu/content/dam/villanova/provost/decision_support/CDS-2025-2026-v3.pdf",
+"y": "2025-26"
+},
+"216931": {
+"doc": "4906c1d6-fd63-49ef-925e-7ce10e50d763",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.wilkes.edu/about-wilkes/offices-and-administration/institutional-research/_assets/Wilkes%20University%20CDS_2025-26.pdf",
+"y": "2025-26"
+},
+"217156": {
+"avg": 85164,
+"doc": "ce9a58b8-0379-4ccb-9988-842d1c1ef356",
+"has": true,
+"merit": false,
+"n": 254,
+"need": true,
+"url": "https://oir.brown.edu/sites/default/files/2020-04/CDS-PDF-2025-2026.pdf",
+"y": "2025-26"
+},
+"217402": {
+"avg": 72095,
+"doc": "6138f143-e431-4134-b58c-de58f41b6d67",
+"has": true,
+"merit": true,
+"n": 83,
+"need": true,
+"url": "https://drive.usercontent.google.com/download?id=1eoVemsrMuPO0W0u6_xOsnSBa0y9ITAbp&export=download",
+"y": "2024-25"
+},
+"217420": {
+"doc": "1d7005b8-5f93-4403-9f4c-71612cf0acea",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.ric.edu/documents/common-data-set-2025-2026",
+"y": "2025-26"
+},
+"217484": {
+"avg": 26565,
+"doc": "fa9f586a-6bad-494b-b282-ce0ede1468a8",
+"has": true,
+"merit": true,
+"n": 126,
+"need": false,
+"url": "https://web.uri.edu/ir/wp-content/uploads/sites/276/CDS-PDF-2025-2026_fillablePDF.pdf",
+"y": "2025-26"
+},
+"217819": {
+"avg": 10792,
+"doc": "f82caec4-97a6-4381-8ddb-832d919384f0",
+"has": true,
+"merit": true,
+"n": 59,
+"need": false,
+"url": "https://charleston.edu/institutional-research/files/documents/common-data/cds2024_2025.pdf",
+"y": "2024-25"
+},
+"217864": {
+"avg": 50659,
+"doc": "02fe8632-c79b-4cfc-9240-669c394676a1",
+"has": true,
+"merit": true,
+"n": 7,
+"need": false,
+"url": "https://www.citadel.edu/institutional-research/wp-content/uploads/sites/75/CDS-2025-26-Excel_For-Website.xlsx",
+"y": "2025-26"
+},
+"217882": {
+"doc": "0f478d91-308c-43a5-a4ba-205e5053604b",
+"has": false,
+"merit": null,
+"need": null,
+"url": "https://drive.usercontent.google.com/download?id=1lgFGWD7h6i7J0ZzYy1p-6c4d26Is1Kgj&export=download",
+"y": "2024-25"
+},
+"218070": {
+"avg": 61462,
+"doc": "5bdc1e5a-a095-480f-a5b9-34dac997c93e",
+"has": true,
+"merit": true,
+"n": 140,
+"need": true,
+"url": "https://www.furman.edu/offices-services/institutional-research/wp-content/uploads/sites/166/2026/06/CDS-PDF-2025-2026.pdf",
+"y": "2025-26"
+},
+"218539": {
+"doc": "1671b7c5-034a-41de-b586-b510d7e6ee47",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.presby.edu/doc/IR/CDS-2025-2026.pdf",
+"y": "2025-26"
+},
+"218663": {
+"doc": "b0e0f869-6cfa-42d4-95e9-b916179a6aba",
+"has": true,
+"merit": true,
+"need": false,
+"url": "http://oiraa.dw.sc.edu/cds/cds2024/CDS_2024-2025.pdf",
+"y": "2024-25"
+},
+"218724": {
+"doc": "3a283582-7921-4aed-8354-e17dd472e1d4",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.coastal.edu/media/2024siteassets/contentassets/documents/iraa/datareportsdashboards/externalandpublicresources/cdsf25.pdf",
+"y": "2025-26"
+},
+"219000": {
+"avg": 27797,
+"doc": "b4afd9ff-16ef-4517-8ea6-768cff66edee",
+"has": true,
+"merit": true,
+"n": 242,
+"need": false,
+"url": "https://www.augie.edu/sites/default/files/documents/2026-06/2025-2026-CDS.xlsx",
+"y": "2025-26"
+},
+"219471": {
+"doc": "a516fd7a-4c70-4002-bde5-de0dd9a56189",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.usd.edu/-/media/Project/USD/DotEdu/About/Departments-Offices-and-Resources/Institutional-Research-Planning-and-Assessment/USD-Common-Data-Set.pdf?rev=1ddcb14196e140a9bec776ebd5bc7b88&hash=F12AD65AC125F221B48CB947AD4702C0",
+"y": "2024-25"
+},
+"219602": {
+"doc": "7ab8c927-c966-4beb-ad65-00b93e1b5ccf",
+"has": false,
+"merit": null,
+"need": null,
+"url": "https://www.apsu.edu/institutional-research/files/common-data-set-2025-2026.pdf",
+"y": "2025-26"
+},
+"219976": {
+"avg": 32849,
+"doc": "4122036a-03db-4145-9375-085e8d9be81b",
+"has": true,
+"merit": false,
+"n": 101,
+"need": true,
+"url": "https://lipscomb.edu/sites/default/files/2025-10/CDS%202024%202025%20Lipscomb%20University%20Complete.pdf",
+"y": "2024-25"
+},
+"220862": {
+"avg": 18732,
+"doc": "8a261626-ffc7-4a6e-8697-58c4695d0995",
+"has": true,
+"merit": false,
+"n": 165,
+"need": false,
+"url": "https://www.memphis.edu/oir/oirweb/WebReports/ProfilesAndFactbooks/cds2025-2026.pdf",
+"y": "2025-26"
+},
+"220978": {
+"avg": 15064,
+"doc": "c7cacf97-d70f-489d-8388-678e4dafbfd8",
+"has": true,
+"merit": true,
+"n": 296,
+"need": false,
+"url": "https://iepr.mtsu.edu/wp-content/uploads/sites/23/2026/07/CDS_2025-2026.pdf",
+"y": "2025-26"
+},
+"221351": {
+"avg": 51370,
+"doc": "687b9a0f-060f-412f-8aa8-8ecbae450b35",
+"has": true,
+"merit": true,
+"n": 154,
+"need": true,
+"url": "https://www.rhodes.edu/sites/default/files/2026-11/CDS_2026-2027.xlsx",
+"y": "2026-27"
+},
+"221519": {
+"avg": 63559,
+"doc": "94d3c85f-c447-4196-8714-6b90696a55b9",
+"has": true,
+"merit": true,
+"n": 57,
+"need": true,
+"url": "https://new.sewanee.edu/files/resources/sewanee-cds-2025-2026.pdf",
+"y": "2025-26"
+},
+"221740": {
+"avg": 1269,
+"doc": "9c0b8079-461d-4a75-acb1-122380966945",
+"has": true,
+"merit": true,
+"n": 15,
+"need": false,
+"url": "https://www.utc.edu/sites/default/files/2026-09/cds-2025-2026.pdf",
+"y": "2025-26"
+},
+"221759": {
+"doc": "9a3c0f7d-3eb4-432d-ab3e-f6f94d7fe884",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://irsa.utk.edu/wp-content/uploads/sites/5/2026/07/CDS_2025-26_All__-1.pdf",
+"y": "2025-26"
+},
+"221999": {
+"avg": 79879,
+"doc": "a3da94ae-94f9-4d8f-aa0a-41b7aa3d32c5",
+"has": true,
+"merit": false,
+"n": 266,
+"need": false,
+"url": "https://cdn.vanderbilt.edu/vu-wpfsx/wp-content/uploads/sites/70/2026/07/CDS_2025-2026.xlsx",
+"y": "2025-26"
+},
+"222831": {
+"avg": 8347,
+"doc": "63b50905-66e6-415f-a407-9304573cfd83",
+"has": true,
+"merit": true,
+"n": 13,
+"need": true,
+"url": "https://www.angelo.edu/live/files/29768-common-data-set-2025-2026",
+"y": "2025-26"
+},
+"222983": {
+"doc": "03e704a9-1cf4-4a96-8482-a1f09b2b2169",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://resources.finalsite.net/images/v1791496993/austincollegeedu/austincollegeedu/qfseyvgfiugcabtgawum/CDS_2025-2026.pdf",
+"y": "2025-26"
+},
+"223232": {
+"doc": "634c0b78-26f7-442a-b113-bc16241af0c3",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://ir.web.baylor.edu/sites/g/files/ecbvkj1621/files/2026-04/cds-pdf-2025-2026-final.pdf",
+"y": "2025-26"
+},
+"224554": {
+"avg": 9622,
+"doc": "d31a0ee7-5275-4219-891b-f50f82e60466",
+"has": true,
+"merit": true,
+"n": 24,
+"need": true,
+"url": "https://www.etamu.edu/wp-content/uploads/2026/07/CDS_2025-2026-2.pdf",
+"y": "2025-26"
+},
+"225399": {
+"avg": 31106,
+"doc": "56abd7e4-f010-4ba5-95c3-a7c2dc59665d",
+"has": true,
+"merit": true,
+"n": 113,
+"need": true,
+"url": "https://hc.edu/publications/IRE/ire2526/HCU-CDS-2025-2026_PDF_Publish_07-17-2026.pdf",
+"y": "2025-26"
+},
+"225432": {
+"doc": "d84cdae6-d519-4894-b518-56411878f3e8",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.uhd.edu/documents/provost/ie/institutional-research/common-data-set/cds-2025-2026.pdf",
+"y": "2025-26"
+},
+"225511": {
+"avg": 4355,
+"doc": "a6acea59-e771-4358-94fb-421ac46101e1",
+"has": true,
+"merit": true,
+"n": 684,
+"need": true,
+"url": "https://www.uh.edu/ir/reports/common-data-sets/cds-data/common_data_set_2025-2026_final.xlsx",
+"y": "2025-26"
+},
+"225627": {
+"avg": 28829,
+"doc": "982fceb6-e8fe-461f-b186-552857315f88",
+"has": true,
+"merit": true,
+"n": 150,
+"need": true,
+"url": "https://my.uiw.edu/ir/_docs/cds-24-25.pdf",
+"y": "2024-25"
+},
+"227216": {
+"avg": 5928,
+"doc": "f416e911-4eef-4359-8410-be52055b8f0b",
+"has": true,
+"merit": true,
+"n": 1075,
+"need": false,
+"url": "https://institutionalresearch.unt.edu/cds_univnorthtx_2025-2026.pdf",
+"y": "2025-26"
+},
+"227757": {
+"avg": 79444,
+"doc": "a4d5c735-05f3-4e9f-8cbc-37d207031271",
+"has": true,
+"merit": true,
+"n": 164,
+"need": true,
+"url": "https://ideas.rice.edu/wp-content/uploads/2026/10/CDS_2025-26_WEBSITE_Updated_10-7-2026.pdf",
+"y": "2025-26"
+},
+"227881": {
+"doc": "7129097a-81fc-4424-8cf8-ca8027c14811",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.shsu.edu/offices-departments/data-analytics-decision-support/documents/fall-2025-cds-final_v2.pdf",
+"y": "2025-26"
+},
+"228149": {
+"avg": 42263,
+"doc": "c00772d8-1590-4659-bea2-2d6e2c817484",
+"has": true,
+"merit": false,
+"n": 55,
+"need": false,
+"url": "https://cdn.stmarytx.edu/wp-content/uploads/2026/05/CDS_Completed-2025-2026-PDF.pdf",
+"y": "2025-26"
+},
+"228431": {
+"doc": "28fe3101-9ade-4992-9334-f239e09de760",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.sfasu.edu/docs/institutional-research/common-data-set-complete-25-26.pdf",
+"y": "2025-26"
+},
+"228723": {
+"avg": 34321,
+"doc": "86a20b19-d040-4f08-be99-9d0ca01ca6d2",
+"has": true,
+"merit": true,
+"n": 237,
+"need": true,
+"url": "https://abpa.tamu.edu/getattachment/3ef3380e-0c01-4ac3-bad5-185eb51fa208/CDS-PDF-2025-2026_TAMU_FINAL.pdf",
+"y": "2025-26"
+},
+"228787": {
+"avg": 8728,
+"doc": "1b87e9b6-91e1-4ae3-a9c7-bf252c2ae3bd",
+"has": true,
+"merit": true,
+"n": 282,
+"need": false,
+"url": "https://drive.usercontent.google.com/download?id=1cigaguVyYb-5dDGoizNviBdvfunLmx4n&export=download",
+"y": "2024-25"
+},
+"228796": {
+"doc": "f549b1ce-a119-401f-bcce-d5d19849e993",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.utep.edu/planning/cierp/_files/docs/common-data-set/cds%202025-26%20-masked%20-%20v2.pdf",
+"y": "2025-26"
+},
+"228802": {
+"doc": "ce41f6f0-ca48-449b-a881-76cf95eb3aa0",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.uttyler.edu/offices/information-analysis/files/cds-2025-26-20260418.pdf",
+"y": "2025-26"
+},
+"228875": {
+"doc": "6b5e4348-b42b-42b6-81ea-a85432155b11",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://ir.tcu.edu/wp-content/uploads/2026/03/CDS-2025-26-TCU.pdf",
+"y": "2025-26"
+},
+"229018": {
+"doc": "57e3c590-a8f9-4f48-9b6a-a462a115a4b2",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.utpb.edu/university-offices/institutional-research-and-effectiveness/docs/comondataset2026-accessible-final.pdf",
+"y": "2025-26"
+},
+"229179": {
+"doc": "d32953e3-4480-4dfa-b6f7-34ea326ea647",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://twu.edu/media/documents/irdm/CDS_2025-2026-(1).pdf",
+"y": "2025-26"
+},
+"230038": {
+"doc": "89f95c9e-244f-43a2-a068-ecdeabcd2343",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://data.byu.edu/0000019d-e4b4-df27-a1df-eef579b00001/cds-2025-2026-pdf",
+"y": "2025-26"
+},
+"230728": {
+"doc": "e0023c08-2fdd-4105-9ed9-067e79372cd7",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.usu.edu/oda/files/common-data-sets/CDS2025-26.pdf",
+"y": "2025-26"
+},
+"230737": {
+"avg": 11802,
+"doc": "1a27cc4d-9ec0-41a9-ba4b-5c5b628de4fc",
+"has": true,
+"merit": true,
+"n": 100,
+"need": true,
+"url": "https://www.uvu.edu/data/docs/common-data-sets/cds2025-26.pdf",
+"y": "2025-26"
+},
+"230764": {
+"avg": 10340,
+"doc": "5ef6ea5f-8e93-47cb-bd6a-391d016dfd4c",
+"has": true,
+"merit": true,
+"n": 776,
+"need": true,
+"url": "https://data.utah.edu/wp-content/uploads/2026/08/CDS_2025-2026.pdf",
+"y": "2025-26"
+},
+"230807": {
+"avg": 34814,
+"doc": "fdf8b6d0-3aab-4d25-af16-dcd0b403c1e4",
+"has": true,
+"merit": true,
+"n": 22,
+"need": true,
+"url": "https://westminsteru.edu/_resources/files/default-source/common-data-set-2025-2026.xlsx",
+"y": "2025-26"
+},
+"231174": {
+"avg": 39655,
+"doc": "8f560801-883e-41a5-b82c-ec3f3666e55f",
+"has": true,
+"merit": true,
+"n": 119,
+"need": false,
+"url": "https://www.uvm.edu/d10-files/documents/2026-06/CDS_2025-2026_C.pdf",
+"y": "2025-26"
+},
+"231624": {
+"doc": "66074c70-9cc6-47c3-be3c-7337025b1350",
+"has": false,
+"merit": null,
+"need": null,
+"url": "https://www.wm.edu/offices/ir/university_data/cds/wm-2025-2026-cds1.xlsx",
+"y": "2025-26"
+},
+"231651": {
+"doc": "21d8977e-156f-4076-b952-100bc263b9b8",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://cdn.regent.edu/wp-content/uploads/2026/11/Regent-University-Common-Data-Set-2025-2026.pdf",
+"y": "2025-26"
+},
+"232043": {
+"avg": 30376,
+"doc": "e51f3ec8-27db-41ac-9d2b-04de737dcac8",
+"has": true,
+"merit": true,
+"n": 48,
+"need": true,
+"url": "https://emu.edu/ir/docs/EMU%20CDS%202025-2026%20public.pdf",
+"y": "2025-26"
+},
+"232186": {
+"avg": 13501,
+"doc": "bbc817ce-c9c4-46ba-b47e-140ccf1909c1",
+"has": true,
+"merit": true,
+"n": 476,
+"need": false,
+"url": "https://oiep.gmu.edu/wp-content/uploads/2026/02/CDS-PDF-2025-2026_PDF_Template_Final_02_19.pdf",
+"y": "2025-26"
+},
+"232308": {
+"avg": 36899,
+"doc": "b6c721df-8e16-4dec-a079-5c6cddc52c9a",
+"has": true,
+"merit": true,
+"n": 32,
+"need": true,
+"url": "https://www.hollins.edu/wp-content/uploads/2026/07/CDS-2025-2026-Hollins-University.pdf",
+"y": "2025-26"
+},
+"232681": {
+"avg": 5248,
+"doc": "843d7f17-b696-4ff6-93a0-6393bee43f48",
+"has": true,
+"merit": true,
+"n": 65,
+"need": false,
+"url": "https://academics.umw.edu/iae/files/2026/05/CDS-2025-2026_guides.xlsx",
+"y": "2025-26"
+},
+"232982": {
+"doc": "e885c225-1599-4cc1-ab1c-ffd67fbea927",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.odu.edu/sites/default/files/2026/documents/cds-2025-2026.pdf",
+"y": "2025-26"
+},
+"233541": {
+"doc": "14b8b791-de73-4c2f-ad83-dde15f28697a",
+"has": false,
+"merit": null,
+"need": null,
+"url": "https://www.su.edu/wp-content/uploads/2014/11/CDS-2425-Final.pdf",
+"y": "2024-25"
+},
+"233921": {
+"doc": "2870a60d-a5c0-4d21-a725-db56252f20e6",
+"has": false,
+"merit": null,
+"need": null,
+"url": "https://aie.vt.edu/content/dam/aie_vt_edu/common-data-set/25-26/2025-2026-CDS.xlsx",
+"y": "2025-26"
+},
+"234030": {
+"avg": 11928,
+"doc": "f6311145-2210-4774-8919-2307bbd7b0a0",
+"has": true,
+"merit": true,
+"n": 158,
+"need": true,
+"url": "https://irds.vcu.edu/media/decision-support/pdf/commondatasets/CDS-PDF-2025-2026.pdf",
+"y": "2025-26"
+},
+"234207": {
+"doc": "9d67308b-f1d1-4888-9d70-92d2f2f3c636",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.wlu.edu/Business%20Units%20and%20Administrative%20Offices/Accreditation%20and%20Institutional%20Research/Common%20Data%20Set/2025-common-data-set.pdf",
+"y": "2025-26"
+},
+"235167": {
+"doc": "8c8af911-6ce0-485e-a313-9bfd40fa456a",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.evergreen.edu/sites/default/files/2026-04/2025-2026_Common_Data_Set_Evergreen.pdf",
+"y": "2025-26"
+},
+"236328": {
+"doc": "0aedf647-1ddd-442a-bc0a-bed8a28774a5",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.pugetsound.edu/sites/default/files/2026-04/CDS2025-26.pdf",
+"y": "2025-26"
+},
+"236939": {
+"avg": 10094,
+"doc": "d37b54e7-7145-45d2-8815-461fa34e37d1",
+"has": true,
+"merit": true,
+"n": 216,
+"need": false,
+"url": "https://wpcdn.web.wsu.edu/wp-provost/uploads/sites/3285/2026/05/CDS_2025-2026-PDF_For-Website.pdf",
+"y": "2025-26"
+},
+"236948": {
+"doc": "96f80d84-4ff9-49b1-bec2-5a2099c63df2",
+"has": false,
+"merit": null,
+"need": null,
+"url": "https://finance.uw.edu/iads/files/docs/ipeds/common_data_set/cds_2025-2026_seattle.pdf",
+"y": "2025-26"
+},
+"237011": {
+"doc": "fb185b46-20ab-42a4-a478-9875aa1f7ca5",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://bpb-us-e1.wpmucdn.com/wp.wwu.edu/dist/d/4572/files/2026/02/CDS_2025-26.pdf",
+"y": "2025-26"
+},
+"237057": {
+"doc": "0a56a8f2-a2a0-46f1-a359-dfde979e6a20",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.whitman.edu/documents/offices/institutional-research/2026/CDS-2025-26-Whitman-College-Final-V2.pdf",
+"y": "2025-26"
+},
+"237330": {
+"avg": 13795,
+"doc": "7771875b-fe36-4089-8bf8-7750fd03e364",
+"has": true,
+"merit": true,
+"n": 53,
+"need": true,
+"url": "https://www.concord.edu/wp-content/uploads/CDS_2025-2026_ConcordUniversity.pdf",
+"y": "2025-26"
+},
+"237525": {
+"doc": "4cb53747-8289-44aa-a2a5-017c2a2ccc0a",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.marshall.edu/wp-content/uploads/sites/458/CDS-PDF-2025-2026-Excel_finalaccess.pdf",
+"y": "2025-26"
+},
+"238333": {
+"doc": "f545aaca-6239-4aca-b702-30245eba4002",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.beloit.edu/live/files/1104-common-data-set-cds-2025-26",
+"y": "2025-26"
+},
+"239017": {
+"avg": 40919,
+"doc": "ad648f75-137e-42fe-932a-75a8a2100c2f",
+"has": true,
+"merit": true,
+"n": 153,
+"need": true,
+"url": "https://inside.lawrence.edu/sites/default/files/2025-02/CDS%202024-25_0.pdf",
+"y": "2024-25"
+},
+"239318": {
+"doc": "0dc6670f-e431-40af-8d4d-30f456ae3fc4",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://msoe.s3.amazonaws.com/files/resources/cds-final-pdf-25-26-1.pdf",
+"y": "2025-26"
+},
+"240268": {
+"doc": "2f2f1f82-784f-4ac3-b046-0f58b3d54307",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.uwec.edu/sites/default/files/2025-11/CDS2025-2026.pdf",
+"y": "2025-26"
+},
+"240277": {
+"doc": "1e3133ad-dd20-427b-91a8-8379166a33ab",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.uwgb.edu/getmedia/e4d65779-195e-47a8-95a8-b4e72bc34978/CDS-2025-2026.xlsx",
+"y": "2025-26"
+},
+"240365": {
+"doc": "45cfa867-9daf-4d67-bcb3-b2fd421e127e",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.uwosh.edu/oir/wp-content/uploads/sites/109/2026/11/UW-Oshkosh-CDS-2025-2026.pdf",
+"y": "2025-26"
+},
+"240444": {
+"doc": "676b3aac-cd5e-49a9-bc15-cf3ced6bee61",
+"has": false,
+"merit": null,
+"need": null,
+"url": "https://public.boxcloud.com/d/1/b1!HkGPlrdp5hGStwnHyErVlpnkZOJBvYfOqsmMdszZlA1dYGgc_molS1EVDpebEXldjBx8flNyYyBWTIsMXQGps_suqx32HVSRqc65KBMfyvZyP86LMu-Vda3qyGZyIX2mcW1Q9wHH5ie-E1_QQ8ggFcwcItNYmlrLyyXuCyHF8_KrotjjZb0hNpYHtVRonvE7CJsUsaw-1fwS9MPimxenoAsOTEAEjb_K74lTmiNl8EdpLOPbQIkDcQsZEWHixGclIXgfDiNgce_33vHXoXJkqESa0dfeMra1PydRg_nXqLViUZ9R57HJ8TYwXRQ8rGbpnMfLWXy_r8wZt80CwzDVRgyFM6Taa8vUfB6_-GmJTx2jqkBQr2a3k4uz2LhN49zIhMp4pnRXkTaz_w7O7vWO284dddM6rzL22whR4gL7e9rN5Gs3bctevg7Gc0bw-bPbuC6pVkdgpZ3a02NBTjh7XEIaqJbi_uoO8QiiwUAVhov6GShXDBB56scQJ2AuhblrTzTlE4vexFU0WVxM_CqyO-nudHeHGLbebO235UI2rKLSt1vmDjy2BH8kfm1tVF4e51Qu9wSrNvOwyyS7iM_IqMr6pqRzj4RU81_kQo9aoFfWOO-ZTTpLeZ33gZnivcb2mg5r_NHdFinseQ1GFI2iBfi2BDGstq_9JnNq8bXJFxxzj37v1d07iN09L-lbdYpUrxKLMp2ZfgCXaeVodVOg02Br2LcaWVsUx80XqL5pEOEyWq5MLOYWOsNrsgzJCm5lhGUTPY-PYARf9xeolmFjQKs6oSboEcycyWevqTxCeCK8QBLJh9jqN83Jxy8ZTJC2GEOITaRcsmt7flbNEtxnDLjOILOU7XKBs-xde2icyrkCmLQUV91C6vpBX0xEnuSEuErTPkBZM2zplQp5lTLSO21lRkZOLvblt3KkWbG_NsRDIUsY6-AWYsS2Zk46c3VGkCAV41kyBkuIfJwa18KCltE535QTjoYwUAdi93Q8YcMrQn1buB5PPkF-rvNG-jSTkk-fCowfnnReHkUuoxQfrdar-6H-OyW3gq_aL5-JKmdQ1n_BrqeL6m4mn5CCJAdZ9M9kY6HZ5sZkFhKUOeLGcqQ1d8loygHfv5pMDlRnitsiF-AOknerPJcE7O74tHqnGVyP7_qgt7KXCyClbsyCem31ZyjimBoZkuzNClTM3tSuI9-yx0Ye78PFSgKKHG5UHvYi76Zb6PgooqXcYN7l5hXEII70qCdCvvohcNVyHGF49gGbSZIWnImapjf0YPVAuZRbY7GX51qBbvReyb3YfQq2II0K5hBn0o_EhWxesut993MpT41Owd5A18yn8iako7RNiJnIANsXAlJwRsKeHz7B3kmerCj0dnzkbZfO3JoviagEjQWlc8bvIPynPsuZYiidMdUF3R39MA94v8-JE55iDe7kU5_mxWvl6lScnTs-_JV-3IjXTwsCLE3LN9oh58mGCqr_1km4VB0ULN9khDOznlbBYCNAusUcw06maylH3eNXykOxd5cOdIAdbKwtXWCpTpLq33_J-XflI8ZO7PoNFKSTjQ9c3nx0kufRLKKecUPf1bHd-ZR0XQbggopqEuSL8vxF_ydlqom9639CN0DahZKETKrwggAaL1A-lg../download",
+"y": "2025-26"
+},
+"240480": {
+"doc": "d70cb6e7-c293-4f10-a9fe-3361d36b20eb",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.uwsp.edu/office-of-institutional-research-and-effectiveness/wp-content/uploads/sites/86/2026/08/UWSP-CDS-2025-26.pdf",
+"y": "2025-26"
+},
+"366711": {
+"doc": "f2c0f6be-6dff-4abf-a550-81365592baee",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://www.csusm.edu/ipa/cds-files/cds-doc/cds_2025-2026.xlsx",
+"y": "2025-26"
+},
+"377555": {
+"doc": "53541e18-b3ea-4222-a796-bf5feab45887",
+"has": false,
+"merit": null,
+"need": null,
+"url": "https://finance.uw.edu/iads/files/docs/ipeds/common_data_set/cds_2025-2026_bothell.pdf",
+"y": "2025-26"
+},
+"377564": {
+"doc": "d5cec390-df79-4f8f-8536-cbcd4c6fafbc",
+"has": false,
+"merit": null,
+"need": null,
+"url": "https://finance.uw.edu/iads/files/docs/ipeds/common_data_set/cds_2025-2026_tacoma.pdf",
+"y": "2025-26"
+},
+"433660": {
+"doc": "5914e53a-c95d-46cb-bac6-17db8daacbe6",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://www.fgcu.edu/planning/institutionalresearch/files/cds-2024-2025-ada.pdf",
+"y": "2024-25"
+},
+"459949": {
+"avg": 13713,
+"doc": "e04e82d9-7974-4d04-9290-65dcd8fc2924",
+"has": true,
+"merit": true,
+"n": 40,
+"need": true,
+"url": "https://www.tamusa.edu/office-institutional-research/documents/CDS-PDF-2025-2026-Excel_Template_updated_final_2.xlsx",
+"y": "2025-26"
+},
+"482680": {
+"doc": "fa89dc1f-2b00-419a-8dbe-be0c874a16bf",
+"has": true,
+"merit": true,
+"need": true,
+"url": "https://ung.edu/institutional-effectiveness-research-administration/_uploads/files/common-data-sets/cds-2025-2026.xlsx",
+"y": "2025-26"
+},
+"482936": {
+"doc": "1c3dcdfb-1e69-4792-abc0-2301cd957324",
+"has": true,
+"merit": true,
+"need": false,
+"url": "https://floridapoly.edu/wp-content/uploads/2026/10/CDS-2025-26-Final-Draft.pdf",
+"y": "2025-26"
+},
+"487524": {
+"avg": 16283,
+"doc": "36e9e4d2-4aa1-4e5c-a1cf-559754d1e400",
+"has": true,
+"merit": true,
+"n": 66,
+"need": false,
+"url": "https://www.husson.edu/about/office-of-institutional-effectiveness/institutional-research/assets/CDS_2025-2026%20-%20Husson%20University.pdf",
+"y": "2025-26"
+}
+}
+}
