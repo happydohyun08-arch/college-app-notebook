@@ -22,7 +22,7 @@ try {
 } catch {
   data = loadData(null);
 }
-let lang = data.lang || (navigator.language?.startsWith("ko") ? "ko" : "en");
+let lang = window.displayPreferences.lang;
 const t = (k) => STR[lang][k] ?? k;
 
 // stamp=false: 서버에서 받은 자료를 그대로 적을 때 (저장 시각을 바꾸지 않고 다시 올리지 않는다)
@@ -53,13 +53,14 @@ function applyLang() {
 function toggleLang() {
   lang = lang === "ko" ? "en" : "ko";
   data.lang = lang;
-  if (data.ageOk) save(); // 나이 확인 전에는 아무것도 저장하지 않는다
+  window.displayPreferences.setLang(lang);
+  if (data.ageOk) save(); // 노트 자료는 나이 확인 뒤에만 저장한다
   applyLang();
 }
 $("#langBtn").addEventListener("click", toggleLang);
 
 // ---------- 화면 모드 (밝게/어둡게) ----------
-// 저장은 가입한 뒤에만 한다 (동의 전에는 아무것도 저장하지 않는다).
+// 화면 설정은 가입 여부와 무관하게 두 페이지에서 공유한다.
 const THEME_KEY = "college-app.theme";
 try { const th = localStorage.getItem(THEME_KEY); if (th === "dark" || th === "light") document.documentElement.dataset.theme = th; } catch {}
 const isDark = () => (document.documentElement.dataset.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
@@ -70,7 +71,7 @@ function paintThemeBtn() {
 $("#themeBtn").addEventListener("click", () => {
   const next = isDark() ? "light" : "dark";
   document.documentElement.dataset.theme = next;
-  if (signedUp(data)) try { localStorage.setItem(THEME_KEY, next); } catch {}
+  window.displayPreferences.setTheme(next);
   paintThemeBtn();
 });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paintThemeBtn);
