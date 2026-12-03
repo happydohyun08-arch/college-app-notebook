@@ -10,6 +10,8 @@
 | `schools.json` | 학교 자료 (출처·연도 포함) |
 | `worker/` | AI 평가 서버 (Cloudflare Worker), 채점 기준표 `rubric.md` |
 | `check.mjs` | 자가 검사: `node check.mjs` |
+| `recommendation-demo.html` | 맞춤 대학 찾기. 추천은 `recommend.js`(계산)와 `recommend.json`(IPEDS 2023-24 전공별 학사 졸업생·학부생 수·소재지·타주 학비+기숙사비)로 실제 학교를 고른다. 성적이 내 노트에 있으면 Reach/Target/Safety도 표시. 에세이·활동·체크리스트 패널은 아직 연습용 |
+| `build-recommend.mjs` | `recommend.json` 다시 만들기: IPEDS의 C2024_A·HD2024·DRVEF2023·IC2023_AY CSV를 한 폴더에 풀고 `node build-recommend.mjs <폴더>` |
 | `scripts/build-school-pages.mjs` | 검색 유입용 학교별 공개 페이지(`schools/`)와 `sitemap.xml` 생성. `schools.json`을 고친 뒤 `node scripts/build-school-pages.mjs` 다시 실행 |
 
 ## 내 컴퓨터에서 보기
