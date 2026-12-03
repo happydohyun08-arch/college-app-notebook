@@ -45,6 +45,13 @@ for (const r of rows(find(/^ic2023_ay\.csv$/i))) {
   if (num(r.CHG5AY3)) out[r.UNITID].rb = num(r.CHG5AY3);
 }
 for (const o of Object.values(out)) if (!Object.keys(o.m).length) delete o.m;
+// 유학생 장학금 (CDS H6, Quadfile 추출). schools.json의 aid(학교 페이지로 확인한 151곳)가 있으면 화면이 그쪽을 먼저 쓴다.
+const H6 = "research/intl-aid-cds-h6-2026-12-03.json";
+const h6 = JSON.parse(fs.readFileSync(new URL("./" + H6, import.meta.url), "utf8")).s;
+for (const [id, r] of Object.entries(h6)) {
+  if (!out[id] || r.has == null) continue;
+  out[id].ia = { h: r.has ? 1 : 0, y: r.y, ...(r.need ? { nd: 1 } : {}), ...(r.merit ? { mr: 1 } : {}), ...(r.avg ? { a: r.avg, n: r.n } : {}) };
+}
 
 const meta = {
   built: new Date().toISOString().slice(0, 10),
@@ -55,9 +62,10 @@ const meta = {
     ug: "IPEDS Fall Enrollment 2023 derived (DRVEF2023) EFUG",
     tf: "IPEDS Institutional Characteristics 2023-24 (IC2023_AY) CHG3AY3, out-of-state tuition and fees",
     rb: "IPEDS Institutional Characteristics 2023-24 (IC2023_AY) CHG5AY3, on-campus room and board",
+    ia: "CDS H6 institutional aid for nonresident undergraduates (H601 need-based, H602 non-need-based, H603 none; H604-H606 number, average, total), Quadfile extraction, see " + H6,
   },
   url: "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
 };
 fs.writeFileSync(new URL("./recommend.json", import.meta.url), JSON.stringify({ meta, s: out }));
 const vals = Object.values(out);
-console.log(JSON.stringify({ schools: vals.length, with_majors: vals.filter((o) => o.m).length, with_size: vals.filter((o) => o.ug != null).length, with_setting: vals.filter((o) => o.set).length, with_cost: vals.filter((o) => o.tf && o.rb).length }));
+console.log(JSON.stringify({ schools: vals.length, with_majors: vals.filter((o) => o.m).length, with_size: vals.filter((o) => o.ug != null).length, with_setting: vals.filter((o) => o.set).length, with_cost: vals.filter((o) => o.tf && o.rb).length, with_intl_aid: vals.filter((o) => o.ia).length }));

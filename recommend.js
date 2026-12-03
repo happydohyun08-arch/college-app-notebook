@@ -1,5 +1,5 @@
 // 맞춤 대학 찾기(recommendation-demo.html)의 계산. 화면과 상관없는 부분만 둔다. check.mjs가 검사한다.
-// ponytail: 선호 적합도만 본다. 합격 가능성·순위·장학금은 계산에 넣지 않는다 (합격 가능성은 logic.js classify가 따로 표시).
+// ponytail: 선호 적합도·합격 가능성(성적 구간)·정가·유학생 평균 장학금만 본다. 순위·에세이·활동·개인 재정 상황은 넣지 않는다.
 
 /** 희망 전공 → IPEDS CIP 코드 앞자리. 2023-24년에 그 CIP로 학사 학위(AWLEVEL 5)를 1명 이상 낸 학교를 '과정이 있는 학교'로 본다. */
 // [id, 분야, 영어 이름, 한국어 이름, CIP 앞자리]
@@ -70,17 +70,65 @@ export const FIELDS = {
 export const WEIGHTS = { major: 3, budget: 3, region: 2, size: 1, setting: 1 };
 
 /**
- * 선호 적합도 순위. a = { major, budget(숫자), region, size, setting, priority }.
+ * 유학생 장학금(학교 자체 지원금). 학교 페이지로 확인한 schools.json aid가 먼저, 없으면 CDS H6(recommend.json ia).
+ * has: true 있음 / false 없음 / null 정보 없음. avg: 받은 유학생 1인 평균(있을 때만).
+ */
+export function aidOf(s, x) {
+  const a = s.aid;
+  if (a && a.intl_aid != null) return { has: a.intl_aid, avg: a.intl_aid ? a.intl_avg || null : null, n: a.intl_n || null, full: a.intl_full_need === true, src: "site", year: a.cds_year ?? null };
+  const i = x?.ia;
+  if (i) return { has: i.h === 1, avg: i.a ?? null, n: i.n ?? null, full: false, need: !!i.nd, merit: !!i.mr, src: "cds", year: i.y ?? null };
+  return { has: null, avg: null, n: null, full: false, src: null, year: null };
+}
+export const AID_KINDS = ["yes", "no", "unknown"];
+export const aidKind = (aid) => (aid.has === true ? "yes" : aid.has === false ? "no" : "unknown");
+
+/**
+ * 종합평가. 적합도 + 합격 가능성(성적이 있을 때) + 비용(장학금이 필요하면 장학금까지)을 점수로 더해 4단계로 나눈다.
+ * grade 3 적극 추천(4점 이상) / 2 추천(2~3) / 1 고려(0~1) / 0 신중(음수). notes는 화면 문장 키(i18n)와 값.
+ */
+export function overall(r, a) {
+  const notes = [];
+  let pts = 0;
+  const add = (p, k, v) => { pts += p; notes.push(v == null ? { k } : { k, v }); };
+  if (r.score == null) add(0, "ov_fit_hold");
+  else if (r.score >= 8) add(2, "ov_fit_high", r.score);
+  else if (r.score >= 5) add(1, "ov_fit_mid", r.score);
+  else add(-1, "ov_fit_low", r.score);
+  if (!r.label) add(0, "ov_noscore");
+  else if (r.label === "Safety") add(1, "ov_safety");
+  else if (r.label === "Target") add(1, "ov_target");
+  else if (r.label === "Reach") r.s.admit_rate < 0.15 ? add(-2, "ov_reach_sel", Math.round(r.s.admit_rate * 100)) : add(-1, "ov_reach");
+  else add(0, "ov_label_unknown");
+  if (r.cost == null) add(-1, "ov_cost_unknown");
+  else if (r.cost <= a.budget) add(1, "ov_in_budget", a.budget - r.cost);
+  else if (r.aid.full) add(0, "ov_full_need");
+  else if (r.net != null) add(0, "ov_aid_closes", r.aid.avg);
+  else add(-1, "ov_aid_amt_unknown");
+  if (a.aid) {
+    if (r.aid.has === true) { if (r.cost != null && r.cost <= a.budget) add(1, r.aid.avg ? "ov_aid_yes_avg" : "ov_aid_yes", r.aid.avg ?? undefined); }
+    else if (r.aid.has === false) add(-1, "ov_no_aid");
+    else add(-1, "ov_aid_unknown");
+  }
+  return { pts, grade: pts >= 4 ? 3 : pts >= 2 ? 2 : pts >= 0 ? 1 : 0, notes };
+}
+
+/**
+ * 선호 적합도 순위. a = { major, budget(숫자), region, size, setting, priority, aid(장학금 필요 여부), scores({gpa,sat,act}) }.
  * 점수 = 맞는 가중치 ÷ 확인 가능한 가중치 × 10 (가장 중요한 조건은 ×1.5). 확인률 80% 미만이면 점수 보류(null).
  * 전공 과정이 없거나(전공 자료가 없는 학교 포함) 1년 정가가 예산을 넘는 학교는 뺀다. 조건을 몰래 완화하지 않는다.
+ * 단, 장학금이 필요하다고 했고 그 학교가 유학생에게 장학금을 주면: 필요한 만큼 다 지원하거나(full need),
+ * 평균 장학금을 빼면 예산 안이거나, 금액 자료가 없으면 남겨 두고 종합평가에서 따로 따진다.
  * 누구나 붙는 학교(전원 입학·합격률 100%)와 합격률 자료가 없는 학교도 뺀다.
+ * classify(logic.js)를 주고 a.scores가 있으면 Reach/Target/Safety(label)를 붙인다. 순서는 종합평가 점수 → 적합도.
  */
-export function fitRank(a, schools, extra) {
+export function fitRank(a, schools, extra, classify) {
   if (!MAJOR_KEYS.includes(a.major)) return { error: "majorRequired", rows: [] };
   if (!(Number(a.budget) > 0)) return { error: "budgetInvalid", rows: [] };
   const active = Object.keys(WEIGHTS).filter((k) => k === "major" || k === "budget" || (a[k] && a[k] !== "any" && FIELDS[k].includes(a[k])));
   const w = Object.fromEntries(active.map((k) => [k, WEIGHTS[k] * (a.priority === k ? 1.5 : 1)]));
   const total = Object.values(w).reduce((x, y) => x + y, 0);
+  const scores = a.scores && ["gpa", "sat", "act"].some((k) => Number(a.scores[k]) > 0) ? a.scores : null;
   const rows = [];
   for (const s of schools) {
     if (s.open_admission || s.admit_rate == null || s.admit_rate >= 1) continue;
@@ -88,8 +136,15 @@ export function fitRank(a, schools, extra) {
     const grads = x.m?.[a.major] ?? 0;
     if (!grads) continue;
     const cost = x.tf && x.rb ? x.tf + x.rb : null;
-    if (cost != null && cost > a.budget) continue;
-    const have = { major: true, budget: cost == null ? null : true, region: regionOf(s.state) === a.region, size: x.ug == null ? null : sizeOf(x.ug) === a.size, setting: x.set == null ? null : settingOf(x.set) === a.setting };
+    const aid = aidOf(s, x);
+    const net = cost != null && aid.has && aid.avg ? Math.max(0, cost - aid.avg) : null;
+    let budgetOk = cost == null ? null : cost <= a.budget;
+    if (budgetOk === false) {
+      if (!a.aid || aid.has !== true) continue;
+      if (!aid.full && net != null && net > a.budget) continue;
+      budgetOk = aid.full || net != null; // 금액을 모르면 '불일치'로 두고 종합평가에서 깎는다
+    }
+    const have = { major: true, budget: budgetOk, region: regionOf(s.state) === a.region, size: x.ug == null ? null : sizeOf(x.ug) === a.size, setting: x.set == null ? null : settingOf(x.set) === a.setting };
     let known = 0, earned = 0;
     const parts = active.map((k) => {
       const match = have[k];
@@ -98,9 +153,12 @@ export function fitRank(a, schools, extra) {
     });
     const coverage = known / total;
     const score = coverage >= 0.8 ? Math.round((100 * earned) / known) / 10 : null;
-    rows.push({ s, parts, coverage, score, known, cost, grads, ug: x.ug ?? null, set: x.set ?? null, region: regionOf(s.state) });
+    const label = scores && classify ? classify(scores, s).label : null;
+    const r = { s, parts, coverage, score, known, cost, net, aid, label, grads, ug: x.ug ?? null, set: x.set ?? null, region: regionOf(s.state) };
+    r.ov = overall(r, a);
+    rows.push(r);
   }
-  // 점수가 같으면 확인률, 그다음 그 전공 학사 졸업생이 많은 곳(과정이 큰 곳)을 먼저.
-  rows.sort((p, q) => (q.score ?? -1) - (p.score ?? -1) || q.coverage - p.coverage || q.grads - p.grads || p.s.name.localeCompare(q.s.name));
+  // 종합평가 점수 → 적합도 → 확인률 → 그 전공 학사 졸업생이 많은 곳(과정이 큰 곳).
+  rows.sort((p, q) => q.ov.pts - p.ov.pts || (q.score ?? -1) - (p.score ?? -1) || q.coverage - p.coverage || q.grads - p.grads || p.s.name.localeCompare(q.s.name));
   return { error: null, rows };
 }
