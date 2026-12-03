@@ -1282,3 +1282,47 @@ for (const id of ["ko-4", "en-4"]) assert.ok(fs.readFileSync(new URL("./privacy.
   assert.ok(/noindex/.test(page) && !/localStorage|sessionStorage/.test(page), "admin page is not indexed and keeps the token in memory");
   console.log("admin stats check passed");
 }
+
+// 맞춤 대학 찾기(recommendation-demo.html): 실제 학교 자료로 선호 적합도 순위를 낸다.
+{
+  const { MAJORS, MAJOR_KEYS, majorsOfCip, regionOf, sizeOf, fitRank, FIELDS } = await import("./recommend.js");
+  const schools = JSON.parse(fs.readFileSync(new URL("./schools.json", import.meta.url), "utf8"));
+  const rec = JSON.parse(fs.readFileSync(new URL("./recommend.json", import.meta.url), "utf8"));
+  assert.equal(new Set(MAJOR_KEYS).size, MAJORS.length, "major ids are unique");
+  assert.deepEqual(rec.meta.majors, MAJOR_KEYS, "recommend.json was built with the current major list");
+  assert.ok(MAJORS.every((m) => ["cs", "engineering", "business", "arts"].includes(m.field) && m.ko && m.en && m.cip.length));
+  assert.deepEqual(majorsOfCip("11.0701"), ["cs"]);
+  assert.deepEqual(majorsOfCip("45.0601"), ["econ"]);
+  assert.ok(majorsOfCip("14.4701").includes("ce") && majorsOfCip("14.4701").includes("ee"));
+  assert.equal(regionOf("MA"), "northeast"); assert.equal(regionOf("TX"), "south"); assert.equal(regionOf("PR"), "other");
+  assert.equal(sizeOf(4999), "small"); assert.equal(sizeOf(15000), "medium"); assert.equal(sizeOf(15001), "large"); assert.equal(sizeOf(null), null);
+  const ids = new Set(schools.map((s) => s.id));
+  assert.ok(Object.keys(rec.s).every((id) => ids.has(id)), "every recommend.json row is a known school");
+  assert.ok(Object.values(rec.s).filter((x) => x.m).length > 1500, "major data for most schools");
+  assert.ok(Object.values(rec.s).every((x) => !x.m || Object.keys(x.m).every((k) => MAJOR_KEYS.includes(k) && x.m[k] > 0)));
+  // 계산 규칙 (가짜 학교 3곳)
+  const fake = [
+    { id: "1", name: "A", state: "MA", admit_rate: 0.3 }, { id: "2", name: "B", state: "CA", admit_rate: 0.6 },
+    { id: "3", name: "C", state: "MA", admit_rate: 0.5 }, { id: "4", name: "D", state: "MA", admit_rate: 1 }, { id: "5", name: "E", state: "MA", admit_rate: 0.4, open_admission: true },
+  ];
+  const x = { 1: { m: { cs: 50 }, ug: 4000, set: "city", tf: 40000, rb: 15000 }, 2: { m: { cs: 500 }, ug: 30000, set: "suburb", tf: 30000, rb: 10000 }, 3: { m: { econ: 9 }, ug: 2000, tf: 1, rb: 1 }, 4: { m: { cs: 9 } }, 5: { m: { cs: 9 } } };
+  const ans = { major: "cs", budget: 60000, region: "northeast", size: "small", setting: "any", priority: "balanced" };
+  let out = fitRank(ans, fake, x);
+  assert.deepEqual(out.rows.map((r) => r.s.name), ["A", "B"], "no-program, 100% admit and open-admission schools are left out");
+  assert.equal(out.rows[0].score, 10); assert.equal(out.rows[1].score, 6.7, "major 3 + budget 3 of 9");
+  assert.deepEqual(fitRank({ ...ans, budget: 50000 }, fake, x).rows.map((r) => r.s.name), ["B"], "over budget is left out");
+  out = fitRank({ ...ans, budget: 50000 }, [{ ...fake[0] }], { 1: { m: { cs: 1 } } });
+  assert.equal(out.rows[0].cost, null); assert.equal(out.rows[0].score, null, "coverage below 80% withholds the score");
+  assert.equal(fitRank({ ...ans, priority: "region" }, fake, x).rows[1].score, 6, "priority weighs ×1.5 (6 of 10)");
+  assert.equal(fitRank({ ...ans, major: "" }, fake, x).error, "majorRequired");
+  assert.equal(fitRank({ ...ans, budget: 0 }, fake, x).error, "budgetInvalid");
+  assert.equal(fitRank({ ...ans, region: "mars" }, fake, x).rows[1].parts.length, 3, "unknown answers are ignored");
+  // 실제 자료로 한 번
+  const real = fitRank({ major: "cs", budget: 90000, region: "northeast", size: "any", setting: "any", priority: "balanced" }, schools, rec.s);
+  assert.ok(real.rows.length > 100 && real.rows.every((r) => r.grads > 0 && (r.cost == null || r.cost <= 90000)));
+  // 페이지는 가짜 목록이 아니라 이 계산과 자료를 쓴다
+  const page = fs.readFileSync(new URL("./recommendation-demo.html", import.meta.url), "utf8");
+  assert.ok(/from '\.\/recommend\.js'/.test(page) && page.includes("getJSON('recommend.json')") && !/const catalog=/.test(page), "fit page uses real data");
+  for (const v of [...FIELDS.region, ...FIELDS.size, ...FIELDS.setting]) assert.ok(new RegExp(`[{,]${v}:'`).test(page), `fit page label ${v}`);
+  console.log(`fit page check passed (${real.rows.length} CS schools within $90,000)`);
+}
