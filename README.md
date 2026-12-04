@@ -10,7 +10,7 @@
 | `schools.json` | 학교 자료 (출처·연도 포함) |
 | `worker/` | AI 평가 서버 (Cloudflare Worker), 채점 기준표 `rubric.md` |
 | `check.mjs` | 자가 검사: `node check.mjs` |
-| `recommendation-demo.html` | 맞춤 대학 찾기. 추천은 `recommend.js`(계산)와 `recommend.json`(IPEDS 2023-24 전공별 학사 졸업생·학부생 수·소재지·타주 학비+기숙사비)로 실제 학교를 고른다. 성적을 넣으면(내 노트 성적을 미리 채움) Reach/Target/Safety로 나누고, 적합도·합격 가능성·비용·유학생 장학금(필요하다고 체크했을 때)으로 종합평가(`overall`)를 낸다. 유학생 장학금은 `schools.json` aid 우선, 없으면 `research/intl-aid-cds-h6-2026-12-03.json`(CDS H6, Quadfile 추출, 원문 대조 전). 에세이·활동·체크리스트 패널은 아직 연습용 |
+| `recommendation-demo.html` | 맞춤 대학 찾기. 추천은 `recommend.js`(계산)와 `recommend.json`(IPEDS 2023-24 전공별 학사 졸업생·학부생 수·소재지·타주 학비+기숙사비)로 실제 학교를 고른다. 성적을 넣으면(내 노트 성적을 미리 채움) Reach/Target/Safety로 나누고, 적합도·합격 가능성·비용·유학생 장학금(필요하다고 체크했을 때)으로 종합평가(`overall`)를 낸다. 유학생 장학금은 `schools.json` aid 우선, 없으면 `research/intl-aid-cds-h6-2026-12-03.json`(CDS H6, Quadfile 추출, 원문 대조 전). U.S. News 2027 Best Colleges 순위(`research/usnews-best-colleges-2027.json`, U.S. News가 밝힌 IPEDS ID로 맞춤, 2026-12-04 수집)를 표시하고 순위순 정렬을 제공한다. 순위는 U.S. News 저작물이라 출처와 원문 링크를 함께 단다. 에세이·활동·체크리스트 패널은 아직 연습용 |
 | `build-recommend.mjs` | `recommend.json` 다시 만들기: IPEDS의 C2024_A·HD2024·DRVEF2023·IC2023_AY CSV를 한 폴더에 풀고 `node build-recommend.mjs <폴더>` |
 | `scripts/build-school-pages.mjs` | 검색 유입용 학교별 공개 페이지(`schools/`)와 `sitemap.xml` 생성. `schools.json`을 고친 뒤 `node scripts/build-school-pages.mjs` 다시 실행 |
 

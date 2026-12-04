@@ -84,7 +84,25 @@ export const AID_KINDS = ["yes", "no", "unknown"];
 export const aidKind = (aid) => (aid.has === true ? "yes" : aid.has === false ? "no" : "unknown");
 
 /**
+ * U.S. News 2027 Best Colleges 순위 (recommend.json us = [분류, 순위, 공동]). 분류: NU 전국 종합대, LAC 전국 리버럴 아츠,
+ * RU·RC + N/S/M/W 지역 종합대·지역 칼리지(북·남·중서·서부). 순위가 숫자가 아니면 '#382-422'(하위 구간) 또는 'Unranked'.
+ * 분류가 다르면 순위 숫자를 서로 비교할 수 없다 (지역 1위 ≠ 전국 1위).
+ */
+export function rankOf(x) {
+  const u = x?.us;
+  if (!Array.isArray(u)) return null;
+  const [cat, r, tie] = u;
+  const num = typeof r === "number" ? r : null;
+  return { cat, num, label: num == null ? String(r) : null, tie: !!tie, national: cat === "NU" || cat === "LAC" };
+}
+// 순위순 정렬 열쇠: 전국(NU·LAC) 숫자 순위 → 지역 숫자 순위 → 하위 구간 → Unranked → 순위 자료 없음
+const rankKey = (rk) => (!rk ? [5, 0] : rk.num != null ? [rk.national ? 0 : 1, rk.num] : [rk.label === "Unranked" ? 4 : rk.national ? 2 : 3, 0]);
+/** 순위순 비교 함수. 같은 순위면 종합평가 점수가 높은 쪽. */
+export const byRank = (p, q) => { const a = rankKey(p.rank), b = rankKey(q.rank); return a[0] - b[0] || a[1] - b[1] || q.ov.pts - p.ov.pts; };
+
+/**
  * 종합평가. 적합도 + 합격 가능성(성적이 있을 때) + 비용(장학금이 필요하면 장학금까지)을 점수로 더해 4단계로 나눈다.
+ * U.S. News 전국 순위(종합대·리버럴 아츠) 50위 안이면 +1.
  * grade 3 적극 추천(4점 이상) / 2 추천(2~3) / 1 고려(0~1) / 0 신중(음수). notes는 화면 문장 키(i18n)와 값.
  */
 export function overall(r, a) {
@@ -100,6 +118,7 @@ export function overall(r, a) {
   else if (r.label === "Target") add(1, "ov_target");
   else if (r.label === "Reach") r.s.admit_rate < 0.15 ? add(-2, "ov_reach_sel", Math.round(r.s.admit_rate * 100)) : add(-1, "ov_reach");
   else add(0, "ov_label_unknown");
+  if (r.rank?.national && r.rank.num != null && r.rank.num <= 50) add(1, r.rank.cat === "NU" ? "ov_rank_nu" : "ov_rank_lac", r.rank.num);
   if (r.cost == null) add(-1, "ov_cost_unknown");
   else if (r.cost <= a.budget) add(1, "ov_in_budget", a.budget - r.cost);
   else if (r.aid.full) add(0, "ov_full_need");
@@ -154,7 +173,7 @@ export function fitRank(a, schools, extra, classify) {
     const coverage = known / total;
     const score = coverage >= 0.8 ? Math.round((100 * earned) / known) / 10 : null;
     const label = scores && classify ? classify(scores, s).label : null;
-    const r = { s, parts, coverage, score, known, cost, net, aid, label, grads, ug: x.ug ?? null, set: x.set ?? null, region: regionOf(s.state) };
+    const r = { s, parts, coverage, score, known, cost, net, aid, label, rank: rankOf(x), grads, ug: x.ug ?? null, set: x.set ?? null, region: regionOf(s.state) };
     r.ov = overall(r, a);
     rows.push(r);
   }

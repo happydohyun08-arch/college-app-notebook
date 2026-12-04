@@ -1341,6 +1341,20 @@ for (const id of ["ko-4", "en-4"]) assert.ok(fs.readFileSync(new URL("./privacy.
   assert.equal(sel.pts, 2 - 2 + 1 - 1, "very selective Reach and no aid while aid is needed"); assert.equal(sel.grade, 1);
   assert.equal(overall({ score: 3, label: "Reach", s: { admit_rate: 0.4 }, cost: null, aid: { has: null } }, { budget: 60000, aid: true }).grade, 0);
   assert.ok(Object.values(rec.s).filter((v) => v.ia).length > 300, "CDS H6 aid for 300+ schools");
+  // U.S. News 순위: 분류가 다르면 숫자를 섞어 비교하지 않는다
+  const { rankOf, byRank } = await import("./recommend.js");
+  assert.deepEqual(rankOf({ us: ["NU", 31, 1] }), { cat: "NU", num: 31, label: null, tie: true, national: true });
+  assert.equal(rankOf({ us: ["RUN", "#141-155", 0] }).label, "#141-155");
+  assert.equal(rankOf({}), null);
+  const rr = (us, pts = 0) => ({ rank: rankOf({ us }), ov: { pts } });
+  const sorted = [rr(["RUN", 1, 0]), rr(null), rr(["NU", "Unranked", 0]), rr(["LAC", 5, 0]), rr(["NU", "#382-422", 0]), rr(["NU", 3, 0])].sort(byRank).map((r) => r.rank ? r.rank.cat + (r.rank.num ?? r.rank.label) : "none");
+  assert.deepEqual(sorted, ["NU3", "LAC5", "RUN1", "NU#382-422", "NUUnranked", "none"], "national ranks, regional ranks, ranges, unranked, none");
+  const top = overall({ score: 10, label: "Target", s: { admit_rate: 0.3 }, cost: 1, aid: { has: null }, rank: rankOf({ us: ["NU", 20, 0] }) }, { budget: 2 });
+  assert.ok(top.notes.some((n) => n.k === "ov_rank_nu" && n.v === 20) && top.pts === 5, "national top 50 adds 1");
+  assert.equal(overall({ score: 10, label: "Target", s: { admit_rate: 0.3 }, cost: 1, aid: { has: null }, rank: rankOf({ us: ["RUN", 1, 0] }) }, { budget: 2 }).pts, 4, "regional ranks add nothing");
+  const usn = JSON.parse(fs.readFileSync(new URL("./research/usnews-best-colleges-2027.json", import.meta.url), "utf8"));
+  assert.ok(Object.keys(usn.s).length > 1500 && Object.keys(usn.s).every((id) => ids.has(id) && rec.s[id].us), "U.S. News ranks for 1,500+ known schools, all in recommend.json");
+  assert.deepEqual(usn.s["166683"], ["NU", 1, 0], "MIT is No. 1 National University");
   // 실제 자료로 한 번
   const real = fitRank({ major: "cs", budget: 90000, region: "northeast", size: "any", setting: "any", priority: "balanced" }, schools, rec.s);
   assert.ok(real.rows.length > 100 && real.rows.every((r) => r.grads > 0 && (r.cost == null || r.cost <= 90000)));

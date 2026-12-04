@@ -53,6 +53,10 @@ for (const [id, r] of Object.entries(h6)) {
   out[id].ia = { h: r.has ? 1 : 0, y: r.y, ...(r.need ? { nd: 1 } : {}), ...(r.merit ? { mr: 1 } : {}), ...(r.avg ? { a: r.avg, n: r.n } : {}) };
 }
 
+// U.S. News 2027 Best Colleges 순위 (U.S. News가 밝힌 IPEDS ID로 맞춤). [분류, 순위 또는 구간 글자, 공동 여부]
+const USN = "research/usnews-best-colleges-2027.json";
+for (const [id, r] of Object.entries(JSON.parse(fs.readFileSync(new URL("./" + USN, import.meta.url), "utf8")).s)) if (out[id]) out[id].us = r;
+
 const meta = {
   built: new Date().toISOString().slice(0, 10),
   majors: MAJOR_KEYS,
@@ -62,10 +66,11 @@ const meta = {
     ug: "IPEDS Fall Enrollment 2023 derived (DRVEF2023) EFUG",
     tf: "IPEDS Institutional Characteristics 2023-24 (IC2023_AY) CHG3AY3, out-of-state tuition and fees",
     rb: "IPEDS Institutional Characteristics 2023-24 (IC2023_AY) CHG5AY3, on-campus room and board",
+    us: "U.S. News & World Report 2027 Best Colleges rankings, see " + USN,
     ia: "CDS H6 institutional aid for nonresident undergraduates (H601 need-based, H602 non-need-based, H603 none; H604-H606 number, average, total), Quadfile extraction, see " + H6,
   },
   url: "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
 };
 fs.writeFileSync(new URL("./recommend.json", import.meta.url), JSON.stringify({ meta, s: out }));
 const vals = Object.values(out);
-console.log(JSON.stringify({ schools: vals.length, with_majors: vals.filter((o) => o.m).length, with_size: vals.filter((o) => o.ug != null).length, with_setting: vals.filter((o) => o.set).length, with_cost: vals.filter((o) => o.tf && o.rb).length, with_intl_aid: vals.filter((o) => o.ia).length }));
+console.log(JSON.stringify({ schools: vals.length, with_majors: vals.filter((o) => o.m).length, with_size: vals.filter((o) => o.ug != null).length, with_setting: vals.filter((o) => o.set).length, with_cost: vals.filter((o) => o.tf && o.rb).length, with_intl_aid: vals.filter((o) => o.ia).length, with_usnews: vals.filter((o) => o.us).length }));
