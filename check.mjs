@@ -1360,7 +1360,10 @@ for (const id of ["ko-4", "en-4"]) assert.ok(fs.readFileSync(new URL("./privacy.
   assert.ok(real.rows.length > 100 && real.rows.every((r) => r.grads > 0 && (r.cost == null || r.cost <= 90000)));
   // 페이지는 가짜 목록이 아니라 이 계산과 자료를 쓴다
   const page = fs.readFileSync(new URL("./recommendation-demo.html", import.meta.url), "utf8");
-  assert.ok(/from '\.\/recommend\.js'/.test(page) && page.includes("getJSON('recommend.json')") && !/const catalog=/.test(page), "fit page uses real data");
+  assert.ok(/from '\.\/recommend\.js\?v=/.test(page) && /getJSON\('recommend\.json\?v=/.test(page) && !/const catalog=/.test(page), "fit page uses real data");
+  // 고친 모듈·자료가 옛 캐시와 섞이지 않게 버전 꼬리표를 같이 붙인다 (Pages는 10분 캐시)
+  const vers = [...page.matchAll(/(?:from '\.\/(?:recommend|logic)\.js|getJSON\('(?:recommend|schools)\.json)\?v=(\w+)'/g)].map((m) => m[1]);
+  assert.equal(vers.length, 4); assert.equal(new Set(vers).size, 1, "one cache version for the fit page's modules and data");
   for (const v of [...FIELDS.region, ...FIELDS.size, ...FIELDS.setting]) assert.ok(new RegExp(`[{,]${v}:'`).test(page), `fit page label ${v}`);
   const code = page.slice(page.indexOf('<script type="module">') + 22, page.lastIndexOf("</script>")).replace(/^import .*$/gm, "");
   assert.doesNotThrow(() => new Function(code), "fit page script parses");
