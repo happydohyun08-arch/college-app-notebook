@@ -1,5 +1,5 @@
 import { buildSnapshot, parseSnapshot, localizeEval, localizeOrder, SCHOOL_FIELDS, matchesSchoolField, classify, addEstimates, dday, loadData, signedUp, syncPlan, TERMS_VERSION, roleOf, outSaveState, signinSteps, roleAfterSignin, tabVisible, homeTab, wordCheck, essayKind, ESSAY_KINDS, newApp, addAppOnce, STATUSES, CHECK_ITEMS, CHECK_STATES, appProgress, readyCount, findSchool, itemGroups, studentSummary, totalHours, MAX_ACTIVITIES, MAX_HONORS } from "./logic.js";
-import { STR, ACTIVITY_TYPES, GRADES, RECOGNITION } from "./i18n.js";
+import { STR, ACTIVITY_TYPES, GRADES, RECOGNITION } from "./i18n.js?v=studio-live-20261207";
 
 // Worker 주소. 바꾸면 worker/wrangler.toml의 ALLOWED_ORIGIN도 사이트 주소와 맞아야 한다.
 const WORKER_URL = "https://college-essay-eval.personalcollegemanager.workers.dev";
@@ -1190,33 +1190,12 @@ function renderAll() {
   if (lastOrder) showOrder(lastOrder.box, lastOrder.out, lastOrder.actIds, lastOrder.honIds);
   showTab(tab);
 }
-// ---------- 3D 모션 (시작 페이지) ----------
-// 미리보기 카드는 스크롤하면 눕혀진 상태에서 일어서고, 카드들은 마우스 쪽으로 살짝 기운다.
+// Subtle entry motion without tilting the working surface.
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const frame = $(".preview .frame");
-  const lift = () => {
-    const r = frame.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.85)));
-    frame.style.setProperty("--rx", `${((1 - p) * 22).toFixed(2)}deg`);
-  };
-  addEventListener("scroll", lift, { passive: true });
-  addEventListener("resize", lift);
-  for (const card of [frame, ...document.querySelectorAll(".tile")]) {
-    const max = card === frame ? 4 : 7;
-    card.addEventListener("pointermove", (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--ty", `${(((e.clientX - r.left) / r.width - 0.5) * 2 * max).toFixed(2)}deg`);
-      card.style.setProperty("--tx", `${(-((e.clientY - r.top) / r.height - 0.5) * 2 * max).toFixed(2)}deg`);
-    });
-    card.addEventListener("pointerleave", () => { card.style.setProperty("--tx", "0deg"); card.style.setProperty("--ty", "0deg"); });
-  }
-  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { const n = e.target; n.classList.add("in"); io.unobserve(n); setTimeout(() => (n.style.transitionDelay = ""), 1200); } }, { threshold: 0.15 });
-  document.querySelectorAll("#landing .preview .frame, #landing .band > h2, #landing .band > p.sub, .tile, .steps > div, .closing h2").forEach((n, i) => {
-    n.classList.add("reveal");
-    n.style.transitionDelay = n.classList.contains("tile") || n.parentElement.classList.contains("steps") ? `${(i % 4) * 80}ms` : "";
-    io.observe(n);
-  });
-  requestAnimationFrame(lift);
+  const io = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
+  }, { threshold: 0.1 });
+  document.querySelectorAll("#landing .preview .frame, #landing .band > h2, .tile").forEach(node => { node.classList.add("reveal"); io.observe(node); });
 }
 
 applyLang();

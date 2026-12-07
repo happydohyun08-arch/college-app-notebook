@@ -11,7 +11,7 @@
   if (!['light', 'dark'].includes(theme)) theme = null;
   const apply = () => {
     document.documentElement.lang = lang;
-    document.documentElement.dataset.theme = theme || (media.matches ? 'dark' : 'light');
+    document.documentElement.dataset.theme = theme || 'dark';
     document.documentElement.style.colorScheme = document.documentElement.dataset.theme;
   };
   const save = (key, value) => { try { localStorage.setItem(key, value); } catch {} };

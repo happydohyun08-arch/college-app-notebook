@@ -136,8 +136,8 @@ export const STR = {
     aid_h: "유학생 장학금·학비", aid_cost: "1년 비용", aid_tuition: "학비+필수 수수료", aid_rb: "기숙사+식비", aid_intl: "유학생 교내 장학금", aid_people: "{n}명", aid_avg: "평균", aid_policy: "유학생 입학 심사", aid_need_blind: "재정 상황을 보지 않음 (need-blind)", aid_need_aware: "재정 상황을 함께 봄 (need-aware)", aid_full: "합격하면 필요 금액 전액 지원", aid_merit: "성적 장학금 (가정 형편과 무관, 1학년 전체)", aid_named: "유학생도 받을 수 있는 장학금", aid_page: "학교 유학생 재정지원 안내 ↗", aid_yes: "있음", aid_no: "없음", aid_note: "숫자는 학교가 공개한 공식 Common Data Set({y}) G·H 항목의 평균값이에요. 외부 장학금은 포함하지 않았고, 실제 금액은 가정 형편과 해마다 달라져요. 성적 장학금 수는 유학생만이 아니라 1학년 전체 기준이에요.",
     k_liberal_arts: "리버럴 아츠 칼리지", k_research: "연구중심 대학", k_doctoral: "박사과정 대학", k_masters: "석사과정 중심 대학", k_baccalaureate: "학부 중심 대학", k_special_arts: "특수 분야: 예술·음악·디자인", k_special_tech: "특수 분야: 공학·기술", k_special_business: "특수 분야: 경영", k_special_health: "특수 분야: 의료·보건", k_special_faith: "특수 분야: 신학·종교", k_special_tribal: "특수 분야: 원주민 부족 대학", k_special_other: "특수 분야: 기타", k_other: "기타",
     land_eyebrow: "미국 대학 지원 준비",
-    land_h_html: "에세이는 직접 쓰고,<br><span>피드백은 근거와 함께.</span>",
-    land_sub: "활동·성적·마감일을 한곳에 정리하고, 에세이는 입학사정관의 평가 기준으로 점검합니다. 글은 끝까지 학생이 씁니다.",
+    land_h_html: "대학 지원의 모든 과정,<br><span>하나의 정돈된 공간에서.</span>",
+    land_sub: "학교를 고르고, 나의 이야기를 쓰고, 다음 할 일을 정하세요. 복잡한 지원 준비를 차분히 이어갈 수 있도록.",
     land_cta: "시작하기",
     land_student: "Google로 학생 로그인", land_counselor: "Google로 카운슬러 로그인", head_student: "학생 로그인", head_counselor: "카운슬러 로그인",
     acct: "계정", out_h: "로그아웃", out_as_student: "학생으로 쓰는 중", out_as_counselor: "카운슬러로 쓰는 중", out_checking: "최근 수정이 서버에 저장됐는지 확인하는 중…",
@@ -319,8 +319,8 @@ export const STR = {
     aid_h: "Aid for international students", aid_cost: "Yearly cost", aid_tuition: "Tuition + required fees", aid_rb: "Room + board", aid_intl: "Institutional aid to international students", aid_people: "{n} students", aid_avg: "avg", aid_policy: "International admission review", aid_need_blind: "Need-blind", aid_need_aware: "Need-aware (ability to pay can be considered)", aid_full: "Meets full demonstrated need if admitted", aid_merit: "Merit aid (no need, all first-years)", aid_named: "Merit scholarship open to international students", aid_page: "School's international aid page ↗", aid_yes: "Yes", aid_no: "No", aid_note: "Numbers are averages from the school's official Common Data Set ({y}), sections G and H. External scholarships are not included, and actual awards vary by family finances and year. Merit counts cover all first-years, not only international students.",
     k_liberal_arts: "Liberal arts college", k_research: "Research university", k_doctoral: "Doctoral university", k_masters: "Master's university", k_baccalaureate: "Baccalaureate college", k_special_arts: "Special focus: arts, music & design", k_special_tech: "Special focus: engineering & technology", k_special_business: "Special focus: business", k_special_health: "Special focus: health & medicine", k_special_faith: "Special focus: faith-related", k_special_tribal: "Special focus: tribal college", k_special_other: "Special focus: other", k_other: "Other",
     land_eyebrow: "US college applications",
-    land_h_html: "Everything for your applications.<br><span>Essay feedback included.</span>",
-    land_sub: "Organize scores, activities and deadlines, and get essay feedback grounded in what admissions readers look for. It never writes for you.",
+    land_h_html: "Your college application journey,<br><span>in one considered workspace.</span>",
+    land_sub: "Find your colleges, tell your story, and know what comes next. A calmer way to move from the first idea to the final application.",
     land_cta: "Get started free",
     land_student: "Sign in with Google as student", land_counselor: "Sign in with Google as counselor", head_student: "Student sign-in", head_counselor: "Counselor sign-in",
     acct: "Account", out_h: "Sign out", out_as_student: "Using as a student", out_as_counselor: "Using as a counselor", out_checking: "Checking that your latest changes are saved…",
@@ -380,3 +380,6 @@ export const STR = {
     footer: "College App Manager · A guide only; it does not predict admission results.", lang_btn: "한국어",
   },
 };
+
+Object.assign(STR.ko, { studio_example:"작업 화면 예시 · 실제 저장 자료가 아닙니다", studio_private:"나만의 작업 공간", studio_heading:"내 목소리로, 한 문장씩.", studio_sub:"이야기는 직접 쓰고, 피드백은 근거와 함께 살펴보세요.", studio_draft:"에세이 초안 · 예시", studio_story:"나를 바꾼 작은 선택", studio_author:"글을 쓰는 사람은 끝까지 나입니다." });
+Object.assign(STR.en, { studio_example:"Workspace preview · Sample content, not saved data", studio_private:"Private workspace", studio_heading:"Your voice. One sentence at a time.", studio_sub:"Write your own story, then explore feedback grounded in your words.", studio_draft:"Essay draft · Example", studio_story:"A small choice that changed me", studio_author:"You remain the author, from first draft to last." });

@@ -28,6 +28,7 @@ assert.equal(blocked.root.dataset.theme, 'dark');
 storage.set('college-app.lang', 'invalid'); storage.set('college-app.theme', 'invalid');
 assert.equal(page({ systemDark: true }).prefs.theme, 'dark');
 assert.equal(page().prefs.lang, 'ko');
+assert.equal(page({ systemDark: false }).prefs.theme, 'dark', 'new visitors get Studio dark mode');
 storage.set('college-app.v1', JSON.stringify({ lang: 'en' }));
 assert.equal(page().prefs.lang, 'en', 'migrates existing notebook language');
 console.log('Display preference navigation and storage checks passed');

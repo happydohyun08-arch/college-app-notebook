@@ -61,3 +61,11 @@ select { height:46px; }
  .footer { padding:16px 20px; }
 }
 .q .aidcheck { display:flex; align-items:center; gap:9px; }
+
+/* Match the approved Studio surfaces across the recommendation workspace. */
+:root { --page-bg:#fafafa; --page-fg:#202124; --page-muted:#64666e; --page-line:#dedee3; --page-tile:#f2f2f4; --page-blue:#655bb5; }
+:root[data-theme="dark"] { --page-bg:#08090a; --page-fg:#eeeef0; --page-muted:#96979e; --page-line:#292a2e; --page-tile:#141517; --page-blue:#aaa7eb; }
+.main h1 { font-weight:500; letter-spacing:-.035em; }
+.side button.active { box-shadow:none; border-radius:5px; }
+.top { height:78px; }
+.result { border-radius:7px; }
