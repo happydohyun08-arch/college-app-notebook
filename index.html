@@ -184,10 +184,10 @@ footer { max-width:1024px; margin:0 auto; padding:20px 22px 40px; color:var(--fa
 :root {
   --fg:#0f172a; --muted:#5b6478; --faint:#8a92a6; --line:#d9dde6; --hair:#eceef3; --bg-2:#f6f7f9;
   --accent:#4f46e5; --accent-hover:#4338ca; --link:#4338ca;
-  --grad:linear-gradient(100deg, #4f46e5 0%, #2563eb 55%, #0891b2 100%);
   --tint:#f4f5fb; --glow:rgb(79 70 229 / .18);
 }
-.hero h2 span, .score b { background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.hero h2 span { color:var(--faint); }
+.score b { color:var(--fg); }
 .btn:not(.ghost) { background:var(--fg); color:var(--bg); box-shadow:0 1px 2px rgb(15 23 42 / .12); transition:background-color .15s, transform .15s; }
 .btn:not(.ghost):hover { background:var(--accent); color:#fff; }
 .btn:not(.ghost):disabled { box-shadow:none; }
@@ -196,10 +196,6 @@ header { border-bottom:1px solid var(--hair); }
 .brand h1 { color:var(--fg); font-weight:700; letter-spacing:-0.03em; }
 nav button[aria-current="true"] { color:var(--fg); font-weight:600; }
 .ribbon { background:var(--bg-2); color:var(--muted); font-size:13px; }
-/* 시작 페이지: 위쪽에 옅은 인디고 빛 한 줄기 */
-#landing { position:relative; overflow:hidden; }
-#landing::before { content:""; position:absolute; left:50%; top:-320px; width:1100px; height:700px; transform:translateX(-50%); z-index:-1; pointer-events:none;
-  background:radial-gradient(50% 50% at 50% 50%, rgb(79 70 229 / .16) 0%, rgb(37 99 235 / .06) 45%, transparent 70%); }
 .eyebrow { color:var(--muted); font-size:14px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
 .preview .frame { background:var(--bg); border:1px solid var(--hair); box-shadow:0 24px 60px -24px rgb(15 23 42 / .25); }
 .tile { background:var(--bg); border:1px solid var(--hair); transition:border-color .2s, box-shadow .2s; }
@@ -208,7 +204,6 @@ nav button[aria-current="true"] { color:var(--fg); font-weight:600; }
 .steps div { border-top:1px solid var(--line); }
 .steps div::before { color:var(--accent); font-weight:600; }
 .closing { background:#0b1020; color:#fff; position:relative; overflow:hidden; }
-.closing::before { content:""; position:absolute; inset:-40% 20% auto; height:120%; pointer-events:none; background:radial-gradient(50% 50% at 50% 50%, rgb(79 70 229 / .35), transparent 70%); }
 .closing > * { position:relative; }
 .closing h2, .hero h2 { margin-left:auto; margin-right:auto; } .closing h2 { color:#fff; } .closing .muted, .closing p { color:rgb(255 255 255 / .65); }
 .closing .btn:not(.ghost) { background:#fff; color:#0b1020; }
