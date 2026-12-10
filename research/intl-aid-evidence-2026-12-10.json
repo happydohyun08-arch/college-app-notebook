@@ -1,0 +1,3723 @@
+[
+  {
+    "id": "106397",
+    "name": "University of Arkansas",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://osai.uark.edu/datasets/cds/cds25-26v4.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 p.35"
+      },
+      "intl_n": {
+        "value": 184,
+        "where": "H6 p.35"
+      },
+      "intl_avg": {
+        "value": 17917,
+        "where": "H6 p.35"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 184,
+      "avg": 17917
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "110422",
+    "name": "California Polytechnic State University-San Luis Obispo",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://content-calpoly-edu.s3.amazonaws.com/ir/1/images/CDS-PDF-2025-2026_final_web_0.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 p.35"
+      },
+      "intl_n": {
+        "value": 39,
+        "where": "H6 p.35"
+      },
+      "intl_avg": {
+        "value": 31628,
+        "where": "H6 p.35"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 39,
+      "avg": 31628
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "110592",
+    "name": "California State University-Los Angeles",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.calstatela.edu/sites/default/files/CDS2526_CalStateLA.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 8,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 9042,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "9042"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": false,
+      "n": 8,
+      "avg": 9042
+    },
+    "form_fields": {
+      "INTL_NB": null,
+      "INTL_NN": null,
+      "INTL_NO": null,
+      "INTL_RECD_N": "8",
+      "INTL_AVG_D": "9042",
+      "INTL_TOT_D": "72335"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "110617",
+    "name": "California State University-Sacramento",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.csus.edu/information-resources-technology/institutional-research/common-data-set/cds_2025-2026-final1.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": false,
+        "where": "H6 form field INTL_NB/INTL_NN/INTL_NO"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": false,
+      "need": null,
+      "merit": null,
+      "n": null,
+      "avg": null
+    },
+    "form_fields": {
+      "INTL_NB": null,
+      "INTL_NN": null,
+      "INTL_NO": "/X",
+      "INTL_RECD_N": null,
+      "INTL_AVG_D": null,
+      "INTL_TOT_D": null
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "113698",
+    "name": "Dominican University of California",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2024-25",
+    "source": "https://www.dominican.edu/sites/default/files/2021-12/CDS_2021-2022_Dominican%20University%20of%20California.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 p.22"
+      },
+      "intl_n": {
+        "value": 13,
+        "where": "H6 p.22"
+      },
+      "intl_avg": {
+        "value": 28648,
+        "where": "H6 p.22"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 13,
+      "avg": 28648
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "120403",
+    "name": "Otis College of Art and Design",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2024-25",
+    "source": "https://otis.edu/about/documents/CDS%202024-2025_03282025_FINALv2.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 p.21"
+      },
+      "intl_n": {
+        "value": 207,
+        "where": "H6 p.21"
+      },
+      "intl_avg": {
+        "value": 16411,
+        "where": "H6 p.21"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 207,
+      "avg": 16411
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "120883",
+    "name": "University of the Pacific",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.pacific.edu/sites/default/files/users/user777/2025_26_CDS_Full_Form_.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 172,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 44931,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "44930.64192"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 172,
+      "avg": 44931
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "172",
+      "INTL_AVG_D": "44930.64192",
+      "INTL_TOT_D": "7728070.41"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "122409",
+    "name": "San Diego State University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://asir.sdsu.edu/Documents/CommonDataSets/CDS_2025-2026_updated%207-28.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 p.26"
+      },
+      "intl_n": {
+        "value": 73,
+        "where": "H6 p.26"
+      },
+      "intl_avg": {
+        "value": 29537,
+        "where": "H6 p.26"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": false,
+      "n": 73,
+      "avg": 29537
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "122612",
+    "name": "University of San Francisco",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2024-25",
+    "source": "https://myusf.usfca.edu/sites/default/files/users/ncain/CDS%202024-2025.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 p.24"
+      },
+      "intl_n": {
+        "value": 371,
+        "where": "H6 p.24"
+      },
+      "intl_avg": {
+        "value": 26650,
+        "where": "H6 p.24"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 371,
+      "avg": 26650
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "126562",
+    "name": "University of Colorado Denver/Anschutz Medical Campus",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2024-25",
+    "source": "https://www.ucdenver.edu/docs/librariesprovider192/default-document-library/cds-24-25.pdf?sfvrsn=fe11edb4_1",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 p.24"
+      },
+      "intl_n": {
+        "value": 129,
+        "where": "H6 p.24"
+      },
+      "intl_avg": {
+        "value": 8675,
+        "where": "H6 p.24"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 129,
+      "avg": 8675
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "126678",
+    "name": "Colorado College",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.coloradocollege.edu/offices/ipe/documents/CDS-2025-2026_PDF_Final.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_NB/INTL_NN/INTL_NO"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": null,
+      "avg": null
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "73",
+      "INTL_AVG_D": "52713",
+      "INTL_TOT_D": "5113171"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "126775",
+    "name": "Colorado School of Mines",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://ir.mines.edu/wp-content/uploads/sites/66/2026/11/CDS-PDF-2025-2026_CSM_V2.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 67,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 12096,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "$12,096"
+      }
+    },
+    "need_based": false,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 67,
+      "avg": 12096
+    },
+    "form_fields": {
+      "INTL_NB": null,
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "67",
+      "INTL_AVG_D": "$12,096",
+      "INTL_TOT_D": "$810,450"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "127918",
+    "name": "Regis University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.regis.edu/_documents/about/cds-data-2025.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_NB/INTL_NN/INTL_NO"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": null,
+      "avg": null
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "10",
+      "INTL_AVG_D": "26454",
+      "INTL_TOT_D": "2645400"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "128771",
+    "name": "Central Connecticut State University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://docs.ccsu.edu/oira/institutionalData/commonDataSet/Common_Data_Set_2025-2026.xlsx",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_n": {
+        "value": 115,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_avg": {
+        "value": 9918,
+        "where": "H6 sheet \"CDS-H\""
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 115,
+      "avg": 9918
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "130314",
+    "name": "University of Saint Joseph",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.usj.edu/wp-content/uploads/2026/07/2026.04.07-CDS-for-US-News-Upload-25-26-v02-1.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 12,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 26543,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "26,543"
+      }
+    },
+    "need_based": false,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 12,
+      "avg": 26543
+    },
+    "form_fields": {
+      "INTL_NB": null,
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "12",
+      "INTL_AVG_D": "26,543",
+      "INTL_TOT_D": "318,512"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "130493",
+    "name": "Southern Connecticut State University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://go.southernct.edu/docs/drupal/CDS_2025-2026.xlsx",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_n": {
+        "value": 27,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_avg": {
+        "value": 14198,
+        "where": "H6 sheet \"CDS-H\""
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 27,
+      "avg": 14198
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "131520",
+    "name": "Howard University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://ira.howard.edu/sites/ira.howard.edu/files/2026-06/CDS%20PDF%202526_06.25.26.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 447,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 27544,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "27544"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 447,
+      "avg": 27544
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "447",
+      "INTL_AVG_D": "27544",
+      "INTL_TOT_D": "12312337"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "132602",
+    "name": "Bethune-Cookman University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2024-25",
+    "source": "https://bcutemp.omniweb.cloud/ie/_files/cds-2024-2025.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 44,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 16815,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "16815"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 44,
+      "avg": 16815
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "44",
+      "INTL_AVG_D": "16815",
+      "INTL_TOT_D": "739861"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "134945",
+    "name": "Jacksonville University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.ju.edu/institutionalresearch/CDS-PDF-2025-2026_PDF_Template.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 119,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 30724,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "30724"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 119,
+      "avg": 30724
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "119",
+      "INTL_AVG_D": "30724",
+      "INTL_TOT_D": "3656178"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "137546",
+    "name": "Stetson University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.stetson.edu/administration/institutional-research/media/cds-2025-2026.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 182,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 62570,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "62569.52"
+      }
+    },
+    "need_based": false,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 182,
+      "avg": 62570
+    },
+    "form_fields": {
+      "INTL_NB": null,
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "182",
+      "INTL_AVG_D": "62569.52",
+      "INTL_TOT_D": "11387653"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "139393",
+    "name": "Covenant College",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://covenant.edu/pdf/IR/common-dataset.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 35,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 31721,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "31721"
+      }
+    },
+    "need_based": true,
+    "non_need_based": false,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": false,
+      "n": 35,
+      "avg": 31721
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": null,
+      "INTL_NO": null,
+      "INTL_RECD_N": "35",
+      "INTL_AVG_D": "31721",
+      "INTL_TOT_D": "1110242"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "140696",
+    "name": "Oglethorpe University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://oglethorpe.edu/wp-content/uploads/2026/04/Common-Data-Set-2025-2026.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 243,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 37157,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "37157"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 243,
+      "avg": 37157
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "243",
+      "INTL_AVG_D": "37157",
+      "INTL_TOT_D": "9029116"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "143084",
+    "name": "Augustana College",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.augustana.edu/files/2026-04/2025-26_CDS_Augustana_College_IL_V2.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 p.35"
+      },
+      "intl_n": {
+        "value": 506,
+        "where": "H6 p.35"
+      },
+      "intl_avg": {
+        "value": 39902,
+        "where": "H6 p.35"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 506,
+      "avg": 39902
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "143118",
+    "name": "Aurora University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://aurora.edu/documents/about/cds-2025-2026.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 p.35"
+      },
+      "intl_n": {
+        "value": 41,
+        "where": "H6 p.35"
+      },
+      "intl_avg": {
+        "value": 14152,
+        "where": "H6 p.35"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 41,
+      "avg": 14152
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "145619",
+    "name": "Benedictine University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2024-25",
+    "source": "https://ben.edu/wp-content/uploads/2025/04/Benedictine-University-Common-Data-Set-2024-2025.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_NB/INTL_NN/INTL_NO"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": null,
+      "avg": null
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": null,
+      "INTL_AVG_D": null,
+      "INTL_TOT_D": null
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "145725",
+    "name": "Illinois Institute of Technology",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.iit.edu/sites/default/files/2026-11/complete-common_data_set_2025-26.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 338,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 25884,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "25884"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": false,
+      "n": 338,
+      "avg": 25884
+    },
+    "form_fields": {
+      "INTL_NB": null,
+      "INTL_NN": null,
+      "INTL_NO": null,
+      "INTL_RECD_N": "338",
+      "INTL_AVG_D": "25884",
+      "INTL_TOT_D": "8748714"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "146481",
+    "name": "Lake Forest College",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.lakeforest.edu/Public/Administration/Institutional%20Research/2025-26%20CDS_Lake%20Forest%20College.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 362,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 35840,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "35840"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 362,
+      "avg": 35840
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "362",
+      "INTL_AVG_D": "35840",
+      "INTL_TOT_D": "12973815"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "148016",
+    "name": "Principia College",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2024-25",
+    "source": "https://files.us-siteglide.com/instances/116/assets/theme/principia/docs/2025CommonDataSetCDS-1792421036934.pdf?updated=1792421040",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 140,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 43480,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "43480"
+      }
+    },
+    "need_based": false,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 140,
+      "avg": 43480
+    },
+    "form_fields": {
+      "INTL_NB": null,
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "140",
+      "INTL_AVG_D": "43480",
+      "INTL_TOT_D": "6087217"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "150455",
+    "name": "Earlham College",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://earlham.edu/wp-content/uploads/2026/04/Earlham-College_CDS-2025-2026_PDF.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 120,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 42042,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "42042"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": false,
+      "n": 120,
+      "avg": 42042
+    },
+    "form_fields": {
+      "INTL_NB": null,
+      "INTL_NN": null,
+      "INTL_NO": null,
+      "INTL_RECD_N": "120",
+      "INTL_AVG_D": "42042",
+      "INTL_TOT_D": "5045070"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "152673",
+    "name": "Wabash College",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.wabash.edu/institutional_research/docs/cds-2025-2026.xlsx",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_n": {
+        "value": 67,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_avg": {
+        "value": 44685,
+        "where": "H6 sheet \"CDS-H\""
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 67,
+      "avg": 44685
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "153269",
+    "name": "Drake University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2024-25",
+    "source": "https://web.archive.org/web/20250621010721id_/https://www.drake.edu/media/departmentsoffices/institutionalresearch/cds/CDS-2024-2025-Drake.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 103,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 27677,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "27677"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 103,
+      "avg": 27677
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "103",
+      "INTL_AVG_D": "27677",
+      "INTL_TOT_D": "2850740"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "154095",
+    "name": "University of Northern Iowa",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://ie.uni.edu/sites/default/files/inline-uploads/CDS-2025-2026%20Updated%208.18.26.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 68,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 5771,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "5771.03"
+      }
+    },
+    "need_based": false,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 68,
+      "avg": 5771
+    },
+    "form_fields": {
+      "INTL_NB": null,
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "68",
+      "INTL_AVG_D": "5771.03",
+      "INTL_TOT_D": "392430.28"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "156286",
+    "name": "Bellarmine University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://bellarmine.edu/institutional-research-and-effectiveness/docs/common-data-sets/CDS-PDF-2025-2026_For_Publication.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 40,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 45317,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "45317"
+      }
+    },
+    "need_based": true,
+    "non_need_based": false,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": false,
+      "n": 40,
+      "avg": 45317
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": null,
+      "INTL_NO": null,
+      "INTL_RECD_N": "40",
+      "INTL_AVG_D": "45317",
+      "INTL_TOT_D": "1812685"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "156408",
+    "name": "Centre College",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.centre.edu/documents/2025-2026-common-data",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 72,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 48909,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "48909"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 72,
+      "avg": 48909
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "72",
+      "INTL_AVG_D": "48909",
+      "INTL_TOT_D": "3521466"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "157058",
+    "name": "Kentucky State University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.kysu.edu/documents/institutional-research/CDS%202025-2026.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 40,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 5135,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "5135"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": false,
+      "n": 40,
+      "avg": 5135
+    },
+    "form_fields": {
+      "INTL_NB": null,
+      "INTL_NN": null,
+      "INTL_NO": null,
+      "INTL_RECD_N": "40",
+      "INTL_AVG_D": "5135",
+      "INTL_TOT_D": "205405"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "157085",
+    "name": "University of Kentucky",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://irads.uky.edu/sites/default/files/2026-07/university-of-kentucky-cds-2025-2026-flat.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 p.33"
+      },
+      "intl_n": {
+        "value": 252,
+        "where": "H6 p.33"
+      },
+      "intl_avg": {
+        "value": 25415,
+        "where": "H6 p.33"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": false,
+      "n": 252,
+      "avg": 25415
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "162654",
+    "name": "Goucher College",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.goucher.edu/institutional-effectiveness/documents/Common-Data-Set-2025-2026.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 88,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 50411,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "50411"
+      }
+    },
+    "need_based": true,
+    "non_need_based": false,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": false,
+      "n": 88,
+      "avg": 50411
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": null,
+      "INTL_NO": null,
+      "INTL_RECD_N": "88",
+      "INTL_AVG_D": "50411",
+      "INTL_TOT_D": "4436127"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "163046",
+    "name": "Loyola University Maryland",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.loyola.edu/_media/department/institutional-research/documents/cds/CDS_2025-2026-PDF_FINAL_20260715.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 79,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 54967,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "54967"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 79,
+      "avg": 54967
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "79",
+      "INTL_AVG_D": "54967",
+      "INTL_TOT_D": "4342376"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "163912",
+    "name": "St. Mary's College of Maryland",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.smcm.edu/app/uploads/sites/60/2026/05/CDS_25-26.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 5,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 7090,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "7090"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": false,
+      "n": 5,
+      "avg": 7090
+    },
+    "form_fields": {
+      "INTL_NB": null,
+      "INTL_NN": null,
+      "INTL_NO": null,
+      "INTL_RECD_N": "5",
+      "INTL_AVG_D": "7090",
+      "INTL_TOT_D": "35450"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "164748",
+    "name": "Berklee College of Music",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.berklee.edu/sites/default/files/2026-02/CDS_2025-2026.pdf?fv=b45dCYjY",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 p.23"
+      },
+      "intl_n": {
+        "value": 2568,
+        "where": "H6 p.23"
+      },
+      "intl_avg": {
+        "value": 1255,
+        "where": "H6 p.23"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 2568,
+      "avg": 1255
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "167899",
+    "name": "Springfield College",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://springfield.edu/sites/default/files/springfield-college-common-data-set-2025-26.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 61,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 37721,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "37721"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 61,
+      "avg": 37721
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "61",
+      "INTL_AVG_D": "37721",
+      "INTL_TOT_D": "2300999"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "168786",
+    "name": "Aquinas College",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2024-25",
+    "source": "https://www.aquinas.edu/_files/Aquinas%20College%20cds-2024-2025.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 47,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 30799,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "30799"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 47,
+      "avg": 30799
+    },
+    "form_fields": {
+      "INTL_NB": "X",
+      "INTL_NN": "X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "47",
+      "INTL_AVG_D": "30799",
+      "INTL_TOT_D": "1447571"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "168847",
+    "name": "Baker College",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://my.baker.edu/icsfileserver/docs/docs/about_us/institutional_effectiveness/common_data_set/Common%20Data%20Set%202025-2026.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_NB/INTL_NN/INTL_NO"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": null,
+      "avg": null
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "0",
+      "INTL_AVG_D": "0",
+      "INTL_TOT_D": "0"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "169248",
+    "name": "Central Michigan University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.cmich.edu/docs/default-source/academic-affairs-division/academic-administration/academic-planning-analysis/reports-(public)/common-data-sets/cds-2024-2025.pdf?sfvrsn=b0421437_16",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 27,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 16805,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "16805"
+      }
+    },
+    "need_based": false,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 27,
+      "avg": 16805
+    },
+    "form_fields": {
+      "INTL_NB": null,
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "27",
+      "INTL_AVG_D": "16805",
+      "INTL_TOT_D": "453738"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "169910",
+    "name": "Ferris State University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.ferris.edu/admissions/testing/resources/common/CDS2025-2026.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 p.34"
+      },
+      "intl_n": {
+        "value": 68,
+        "where": "H6 p.34"
+      },
+      "intl_avg": {
+        "value": 12130,
+        "where": "H6 p.34"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": false,
+      "n": 68,
+      "avg": 12130
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "170301",
+    "name": "Hope College",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://hope.edu/offices/data-assessment-accreditation/institutional-research/data-resources/common-data-sets/2025-2026-common-data-set.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 60,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 29481,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "29481"
+      }
+    },
+    "need_based": false,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 60,
+      "avg": 29481
+    },
+    "form_fields": {
+      "INTL_NB": null,
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "60",
+      "INTL_AVG_D": "29481",
+      "INTL_TOT_D": "1768885"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "171128",
+    "name": "Michigan Technological University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.mtu.edu/institutional-research/cds/files/cds-2025-2026.xlsx",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_n": {
+        "value": 48,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_avg": {
+        "value": 45456,
+        "where": "H6 sheet \"CDS-H\""
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 48,
+      "avg": 45456
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "171571",
+    "name": "Oakland University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2024-25",
+    "source": "https://www.oakland.edu/media/Oakland/Assets/OIRA/files/Publications/CDS_2024-2025.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 p.24"
+      },
+      "intl_n": {
+        "value": 127,
+        "where": "H6 p.24"
+      },
+      "intl_avg": {
+        "value": 5851,
+        "where": "H6 p.24"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 127,
+      "avg": 5851
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "172051",
+    "name": "Saginaw Valley State University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.svsu.edu/media/officeofinstitutionalresearch/CDS%202025-2026.xlsx",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_n": {
+        "value": 245,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_avg": {
+        "value": 11403,
+        "where": "H6 sheet \"CDS-H\""
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 245,
+      "avg": 11403
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "172644",
+    "name": "Wayne State University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://irda.wayne.edu/common-data-set/2025-2026-cds.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 287,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 10539,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "10538.9721254355"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 287,
+      "avg": 10539
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "287",
+      "INTL_AVG_D": "10538.9721254355",
+      "INTL_TOT_D": "3024685"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "177968",
+    "name": "Lindenwood University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.lindenwood.edu/wp-content/uploads/2026/04/cds_2025-2026.xlsx",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_n": {
+        "value": 257,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_avg": {
+        "value": 15485,
+        "where": "H6 sheet \"CDS-H\""
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 257,
+      "avg": 15485
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "178341",
+    "name": "Missouri Southern State University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.mssu.edu/academics/institutional-effectiveness/files/CDS-2025-2026-Missouri-Southern-State-University-Final.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 99,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 7899,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "7899"
+      }
+    },
+    "need_based": false,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 99,
+      "avg": 7899
+    },
+    "form_fields": {
+      "INTL_NB": null,
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "99",
+      "INTL_AVG_D": "7899",
+      "INTL_TOT_D": "782033"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "178387",
+    "name": "Missouri Western State University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.missouriwestern.edu/ir/wp-content/uploads/sites/169/2026/05/CDS-PDF-2025-2026_MWSU_Final.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_NB/INTL_NN/INTL_NO"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": null,
+      "avg": null
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "26",
+      "INTL_AVG_D": "25259.77",
+      "INTL_TOT_D": "606234.48"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "178411",
+    "name": "Missouri University of Science and Technology",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://data.mst.edu/media/administrative/data/documents/cds/CDS%202025-26%20Gold%20for%20Posting.xlsx",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_n": {
+        "value": 186,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_avg": {
+        "value": 12175,
+        "where": "H6 sheet \"CDS-H\""
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 186,
+      "avg": 12175
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "183044",
+    "name": "University of New Hampshire-Main Campus",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.unh.edu/institutional-research/sites/default/files/media/2026-09/CDS%202025-2026%20UNH%20Published%209.2.26.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 90,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 39852,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "39852"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 90,
+      "avg": 39852
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "90",
+      "INTL_AVG_D": "39852",
+      "INTL_TOT_D": "3586723"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "183080",
+    "name": "Plymouth State University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2024-25",
+    "source": "https://www.plymouth.edu/sites/default/files/media/2025-07/FINAL%20CDS-2024-2025-Plymouth.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 17,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 1471,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "1471"
+      }
+    },
+    "need_based": false,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 17,
+      "avg": 1471
+    },
+    "form_fields": {
+      "INTL_NB": null,
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "17",
+      "INTL_AVG_D": "1471",
+      "INTL_TOT_D": "25000"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "188340",
+    "name": "Vaughn College of Aeronautics and Technology",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2024-25",
+    "source": "https://www.vaughn.edu/wp-content/uploads/2026/09/CommonDataSet-2024-2025.pdf?v=1788399482",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 13,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 6965,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "6965"
+      }
+    },
+    "need_based": false,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 13,
+      "avg": 6965
+    },
+    "form_fields": {
+      "INTL_NB": null,
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "13",
+      "INTL_AVG_D": "6965",
+      "INTL_TOT_D": "90540"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "192819",
+    "name": "Marist University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.marist.edu/documents/d/guest/cds_2025-2026",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_n": {
+        "value": 185,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_avg": {
+        "value": 23147,
+        "where": "H6 sheet \"CDS-H\""
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 185,
+      "avg": 23147
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "194578",
+    "name": "Pratt Institute-Main",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.pratt.edu/wp-content/uploads/2026/02/2025-2026-CDS.xlsx",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_n": {
+        "value": 620,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_avg": {
+        "value": 19224,
+        "where": "H6 sheet \"CDS-H\""
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 620,
+      "avg": 19224
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "195304",
+    "name": "Sarah Lawrence College",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://assets.sarahlawrence.io/pdf/cds-2025-26.final.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 69,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 50153,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "50153"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 69,
+      "avg": 50153
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "69",
+      "INTL_AVG_D": "50153",
+      "INTL_TOT_D": "3460570"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "197911",
+    "name": "Barton College",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.barton.edu/wp-content/uploads/2026/05/updated-5.26.26_barton-college_cdspdf20252026_02052026.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 31,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 31385,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "31385"
+      }
+    },
+    "need_based": false,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 31,
+      "avg": 31385
+    },
+    "form_fields": {
+      "INTL_NB": null,
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "31",
+      "INTL_AVG_D": "31385",
+      "INTL_TOT_D": "972948"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "198215",
+    "name": "Catawba College",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.catawba.edu/media/catawba-college/site-assets/pdf/CDS_2025-2026-PDF.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 84,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 38972,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "38972"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 84,
+      "avg": 38972
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "84",
+      "INTL_AVG_D": "38972",
+      "INTL_TOT_D": "3273650"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "199582",
+    "name": "Saint Augustine's University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2024-25",
+    "source": "https://www.st-aug.edu/wp-content/uploads/2025/04/CDS-Saint-Augustines-University_Updated.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 6,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 17403,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "17402.666"
+      }
+    },
+    "need_based": false,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 6,
+      "avg": 17403
+    },
+    "form_fields": {
+      "INTL_NB": null,
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "6",
+      "INTL_AVG_D": "17402.666",
+      "INTL_TOT_D": "104416"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "200800",
+    "name": "University of Akron Main Campus",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.uakron.edu/ir/docs/CDS/CDS%202025-2026%20University%20of%20Akron%20Main%20Campus.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 200,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 9112,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "9112"
+      }
+    },
+    "need_based": false,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 200,
+      "avg": 9112
+    },
+    "form_fields": {
+      "INTL_NB": null,
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "200",
+      "INTL_AVG_D": "9112",
+      "INTL_TOT_D": "1822425"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "208646",
+    "name": "Eastern Oregon University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://static.eou.edu/ir/CDS/CDS_2025_26.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 10,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 2430,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "2430.3"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 10,
+      "avg": 2430
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "10",
+      "INTL_AVG_D": "2430.3",
+      "INTL_TOT_D": "24303"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "209506",
+    "name": "Oregon Institute of Technology",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.oit.edu/sites/default/files/2026/documents/CDS_202526_0.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 p.35"
+      },
+      "intl_n": {
+        "value": 2,
+        "where": "H6 p.35"
+      },
+      "intl_avg": {
+        "value": 3000,
+        "where": "H6 p.35"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 2,
+      "avg": 3000
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "209825",
+    "name": "University of Portland",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.up.edu/office-directory/_documents/institutional-research/cds-2025-2026.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 78,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 59163,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "59163"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 78,
+      "avg": 59163
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "78",
+      "INTL_AVG_D": "59163",
+      "INTL_TOT_D": "4614733"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "210669",
+    "name": "Allegheny College",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://sites.allegheny.edu/institutional-effectiveness/files/2026/04/CDS-2025-26_AlleghenyCollege_Final.xlsx",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_n": {
+        "value": 67,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_avg": {
+        "value": 48272,
+        "where": "H6 sheet \"CDS-H\""
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": false,
+      "n": 67,
+      "avg": 48272
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "211556",
+    "name": "Chatham University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2024-25",
+    "source": "https://www.chatham.edu/_documents/_about/cds-2024-2025.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_NB/INTL_NN/INTL_NO"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": null,
+      "avg": null
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "11",
+      "INTL_AVG_D": "6976",
+      "INTL_TOT_D": "376379"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "212106",
+    "name": "Duquesne University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.duq.edu/documents/institutionalresearch/cds-2025-2026.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 p.21"
+      },
+      "intl_n": {
+        "value": 137,
+        "where": "H6 p.21"
+      },
+      "intl_avg": {
+        "value": 17845,
+        "where": "H6 p.21"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 137,
+      "avg": 17845
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "216366",
+    "name": "Thomas Jefferson University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.jefferson.edu/content/dam/academic/east-falls/institutional-research-and-planning/tju-common-data-set-2025-2026.xlsx",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_n": {
+        "value": 58,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_avg": {
+        "value": 20466,
+        "where": "H6 sheet \"CDS-H\""
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 58,
+      "avg": 20466
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "217819",
+    "name": "College of Charleston",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2024-25",
+    "source": "https://charleston.edu/institutional-research/files/documents/common-data/cds2024_2025.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 p.21"
+      },
+      "intl_n": {
+        "value": 59,
+        "where": "H6 p.21"
+      },
+      "intl_avg": {
+        "value": 10792,
+        "where": "H6 p.21"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 59,
+      "avg": 10792
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "217864",
+    "name": "Citadel Military College of South Carolina",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.citadel.edu/institutional-research/wp-content/uploads/sites/75/CDS-2025-26-Excel_For-Website.xlsx",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_n": {
+        "value": 7,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_avg": {
+        "value": 50659,
+        "where": "H6 sheet \"CDS-H\""
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 7,
+      "avg": 50659
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "218070",
+    "name": "Furman University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.furman.edu/offices-services/institutional-research/wp-content/uploads/sites/166/2026/06/CDS-PDF-2025-2026.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 140,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 61462,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "61462"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 140,
+      "avg": 61462
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "140",
+      "INTL_AVG_D": "61462",
+      "INTL_TOT_D": "8604691"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "218539",
+    "name": "Presbyterian College",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.presby.edu/doc/IR/CDS-2025-2026.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_NB/INTL_NN/INTL_NO"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": null,
+      "avg": null
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "873",
+      "INTL_AVG_D": "22276",
+      "INTL_TOT_D": "824220"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "219000",
+    "name": "Augustana University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.augie.edu/sites/default/files/documents/2026-06/2025-2026-CDS.xlsx",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_n": {
+        "value": 242,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_avg": {
+        "value": 27797,
+        "where": "H6 sheet \"CDS-H\""
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 242,
+      "avg": 27797
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "219976",
+    "name": "Lipscomb University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2024-25",
+    "source": "https://lipscomb.edu/sites/default/files/2025-10/CDS%202024%202025%20Lipscomb%20University%20Complete.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 101,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 32849,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "32848.63"
+      }
+    },
+    "need_based": true,
+    "non_need_based": false,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": false,
+      "n": 101,
+      "avg": 32849
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": null,
+      "INTL_NO": null,
+      "INTL_RECD_N": "101",
+      "INTL_AVG_D": "32848.63",
+      "INTL_TOT_D": "3317711.66"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "220978",
+    "name": "Middle Tennessee State University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://iepr.mtsu.edu/wp-content/uploads/sites/23/2026/07/CDS_2025-2026.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 296,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 15064,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "15064.32"
+      }
+    },
+    "need_based": false,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 296,
+      "avg": 15064
+    },
+    "form_fields": {
+      "INTL_NB": null,
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "296",
+      "INTL_AVG_D": "15064.32",
+      "INTL_TOT_D": "4459039.00"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "221351",
+    "name": "Rhodes College",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2026-27",
+    "source": "https://www.rhodes.edu/sites/default/files/2026-11/CDS_2026-2027.xlsx",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_n": {
+        "value": 154,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_avg": {
+        "value": 51370,
+        "where": "H6 sheet \"CDS-H\""
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 154,
+      "avg": 51370
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "221519",
+    "name": "The University of the South",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://new.sewanee.edu/files/resources/sewanee-cds-2025-2026.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 57,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 63559,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "63559"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 57,
+      "avg": 63559
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "57",
+      "INTL_AVG_D": "63559",
+      "INTL_TOT_D": "3622890"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "221740",
+    "name": "The University of Tennessee-Chattanooga",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.utc.edu/sites/default/files/2026-09/cds-2025-2026.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 15,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 1269,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "1269"
+      }
+    },
+    "need_based": false,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 15,
+      "avg": 1269
+    },
+    "form_fields": {
+      "INTL_NB": null,
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "15",
+      "INTL_AVG_D": "1269",
+      "INTL_TOT_D": "19030"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "222831",
+    "name": "Angelo State University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.angelo.edu/live/files/29768-common-data-set-2025-2026",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_n": {
+        "value": 13,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_avg": {
+        "value": 8347,
+        "where": "H6 sheet \"CDS-H\""
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 13,
+      "avg": 8347
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "225511",
+    "name": "University of Houston",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.uh.edu/ir/reports/common-data-sets/cds-data/common_data_set_2025-2026_final.xlsx",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 sheet \"Financial Aid\""
+      },
+      "intl_n": {
+        "value": 684,
+        "where": "H6 sheet \"Financial Aid\""
+      },
+      "intl_avg": {
+        "value": 4355,
+        "where": "H6 sheet \"Financial Aid\""
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 684,
+      "avg": 4355
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "225627",
+    "name": "University of the Incarnate Word",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2024-25",
+    "source": "https://my.uiw.edu/ir/_docs/cds-24-25.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 p.26"
+      },
+      "intl_n": {
+        "value": 150,
+        "where": "H6 p.26"
+      },
+      "intl_avg": {
+        "value": 28829,
+        "where": "H6 p.26"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 150,
+      "avg": 28829
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "227216",
+    "name": "University of North Texas",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://institutionalresearch.unt.edu/cds_univnorthtx_2025-2026.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 p.33"
+      },
+      "intl_n": {
+        "value": 1075,
+        "where": "H6 p.33"
+      },
+      "intl_avg": {
+        "value": 5928,
+        "where": "H6 p.33"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 1075,
+      "avg": 5928
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "228149",
+    "name": "St. Mary's University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://cdn.stmarytx.edu/wp-content/uploads/2026/05/CDS_Completed-2025-2026-PDF.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 55,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 42263,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "42263"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": false,
+      "n": 55,
+      "avg": 42263
+    },
+    "form_fields": {
+      "INTL_NB": null,
+      "INTL_NN": null,
+      "INTL_NO": null,
+      "INTL_RECD_N": "55",
+      "INTL_AVG_D": "42263",
+      "INTL_TOT_D": "2324499"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "230737",
+    "name": "Utah Valley University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.uvu.edu/data/docs/common-data-sets/cds2025-26.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 100,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 11802,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "11802"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 100,
+      "avg": 11802
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "100",
+      "INTL_AVG_D": "11802",
+      "INTL_TOT_D": "1180246"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "231174",
+    "name": "University of Vermont",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.uvm.edu/d10-files/documents/2026-06/CDS_2025-2026_C.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 p.27"
+      },
+      "intl_n": {
+        "value": 119,
+        "where": "H6 p.27"
+      },
+      "intl_avg": {
+        "value": 39655,
+        "where": "H6 p.27"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 119,
+      "avg": 39655
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "232043",
+    "name": "Eastern Mennonite University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://emu.edu/ir/docs/EMU%20CDS%202025-2026%20public.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 p.35"
+      },
+      "intl_n": {
+        "value": 48,
+        "where": "H6 p.35"
+      },
+      "intl_avg": {
+        "value": 30376,
+        "where": "H6 p.35"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 48,
+      "avg": 30376
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "232308",
+    "name": "Hollins University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.hollins.edu/wp-content/uploads/2026/07/CDS-2025-2026-Hollins-University.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 32,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 36899,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "36899"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 32,
+      "avg": 36899
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "32",
+      "INTL_AVG_D": "36899",
+      "INTL_TOT_D": "1180772"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "232681",
+    "name": "University of Mary Washington",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://academics.umw.edu/iae/files/2026/05/CDS-2025-2026_guides.xlsx",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_n": {
+        "value": 65,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_avg": {
+        "value": 5248,
+        "where": "H6 sheet \"CDS-H\""
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 65,
+      "avg": 5248
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "233541",
+    "name": "Shenandoah University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2024-25",
+    "source": "https://www.su.edu/wp-content/uploads/2014/11/CDS-2425-Final.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": false,
+        "where": "H6 form field INTL_NB/INTL_NN/INTL_NO"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": false,
+      "need": null,
+      "merit": null,
+      "n": null,
+      "avg": null
+    },
+    "form_fields": {
+      "INTL_NB": null,
+      "INTL_NN": null,
+      "INTL_NO": "/X",
+      "INTL_RECD_N": null,
+      "INTL_AVG_D": null,
+      "INTL_TOT_D": null
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "234030",
+    "name": "Virginia Commonwealth University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://irds.vcu.edu/media/decision-support/pdf/commondatasets/CDS-PDF-2025-2026.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 158,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 11928,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "11928"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 158,
+      "avg": 11928
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "158",
+      "INTL_AVG_D": "11928",
+      "INTL_TOT_D": "1884593"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "236939",
+    "name": "Washington State University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://wpcdn.web.wsu.edu/wp-provost/uploads/sites/3285/2026/05/CDS_2025-2026-PDF_For-Website.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 p.35"
+      },
+      "intl_n": {
+        "value": 216,
+        "where": "H6 p.35"
+      },
+      "intl_avg": {
+        "value": 10094,
+        "where": "H6 p.35"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 216,
+      "avg": 10094
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "237330",
+    "name": "Concord University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.concord.edu/wp-content/uploads/CDS_2025-2026_ConcordUniversity.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 53,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 13795,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "13795"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 53,
+      "avg": 13795
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "53",
+      "INTL_AVG_D": "13795",
+      "INTL_TOT_D": "731146"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "239017",
+    "name": "Lawrence University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2024-25",
+    "source": "https://inside.lawrence.edu/sites/default/files/2025-02/CDS%202024-25_0.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 153,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 40919,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "40919"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 153,
+      "avg": 40919
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "153",
+      "INTL_AVG_D": "40919",
+      "INTL_TOT_D": "6260576"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "240365",
+    "name": "University of Wisconsin-Oshkosh",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.uwosh.edu/oir/wp-content/uploads/sites/109/2026/11/UW-Oshkosh-CDS-2025-2026.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_NB/INTL_NN/INTL_NO"
+      }
+    },
+    "need_based": true,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": null,
+      "avg": null
+    },
+    "form_fields": {
+      "INTL_NB": "/X",
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "381",
+      "INTL_AVG_D": "3707",
+      "INTL_TOT_D": "1600000"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "377555",
+    "name": "University of Washington-Bothell Campus",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://finance.uw.edu/iads/files/docs/ipeds/common_data_set/cds_2025-2026_bothell.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": false,
+        "where": "H6 form field INTL_NB/INTL_NN/INTL_NO"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": false,
+      "need": null,
+      "merit": null,
+      "n": null,
+      "avg": null
+    },
+    "form_fields": {
+      "INTL_NB": null,
+      "INTL_NN": null,
+      "INTL_NO": "/X",
+      "INTL_RECD_N": null,
+      "INTL_AVG_D": null,
+      "INTL_TOT_D": null
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "377564",
+    "name": "University of Washington-Tacoma Campus",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://finance.uw.edu/iads/files/docs/ipeds/common_data_set/cds_2025-2026_tacoma.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": false,
+        "where": "H6 form field INTL_NB/INTL_NN/INTL_NO"
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": false,
+      "need": null,
+      "merit": null,
+      "n": null,
+      "avg": null
+    },
+    "form_fields": {
+      "INTL_NB": null,
+      "INTL_NN": null,
+      "INTL_NO": "/X",
+      "INTL_RECD_N": null,
+      "INTL_AVG_D": null,
+      "INTL_TOT_D": null
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "459949",
+    "name": "Texas A&M University-San Antonio",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.tamusa.edu/office-institutional-research/documents/CDS-PDF-2025-2026-Excel_Template_updated_final_2.xlsx",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_n": {
+        "value": 40,
+        "where": "H6 sheet \"CDS-H\""
+      },
+      "intl_avg": {
+        "value": 13713,
+        "where": "H6 sheet \"CDS-H\""
+      }
+    },
+    "need_based": null,
+    "non_need_based": null,
+    "quadfile": {
+      "has": true,
+      "need": true,
+      "merit": true,
+      "n": 40,
+      "avg": 13713
+    },
+    "form_fields": null,
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  },
+  {
+    "id": "487524",
+    "name": "Husson University",
+    "checked_at": "2026-12-10",
+    "cds_year": "CDS 2025-26",
+    "source": "https://www.husson.edu/about/office-of-institutional-effectiveness/institutional-research/assets/CDS_2025-2026%20-%20Husson%20University.pdf",
+    "source_type": "official_cds",
+    "values": {
+      "intl_aid": {
+        "value": true,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_n": {
+        "value": 66,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D"
+      },
+      "intl_avg": {
+        "value": 16283,
+        "where": "H6 form field INTL_RECD_N/INTL_AVG_D",
+        "raw": "16283"
+      }
+    },
+    "need_based": false,
+    "non_need_based": true,
+    "quadfile": {
+      "has": true,
+      "need": false,
+      "merit": true,
+      "n": 66,
+      "avg": 16283
+    },
+    "form_fields": {
+      "INTL_NB": null,
+      "INTL_NN": "/X",
+      "INTL_NO": null,
+      "INTL_RECD_N": "66",
+      "INTL_AVG_D": "16283",
+      "INTL_TOT_D": "1074655"
+    },
+    "method": "Quadfile H6 values confirmed in the school-hosted CDS file (form fields INTL_RECD_N/INTL_AVG_D/INTL_NB/INTL_NN/INTL_NO, or H6 page text); averages rounded to whole dollars"
+  }
+]

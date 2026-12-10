@@ -1,17 +1,17 @@
 {
   "summary": {
     "total": 2370,
-    "cds_records": 315,
-    "reviewed_this_batch": 208,
+    "cds_records": 384,
+    "reviewed_this_batch": 277,
     "source_access_pending": 0,
-    "cds_review_pending": 2054,
+    "cds_review_pending": 1985,
     "missing_fields": {
       "admit_rate": 638,
-      "sat25": 1367,
-      "sat75": 1367,
-      "act25": 1384,
-      "act75": 1384,
-      "gpa_avg": 2260
+      "sat25": 1358,
+      "sat75": 1358,
+      "act25": 1376,
+      "act75": 1376,
+      "gpa_avg": 2141
     }
   },
   "schools": [
@@ -255,10 +255,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.agnesscott.edu/assets/documents/institutional-research/cds_2025_2026.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -383,9 +381,9 @@
     {
       "id": "168546",
       "name": "Albion College",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=168546",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2025-26",
+      "source": "https://www.albion.edu/wp-content/uploads/2026/04/UPDATED-4-13-26-FINAL-CDS-FALL-2025.xlsx",
       "missing_fields": [
         "sat25",
         "sat75",
@@ -393,7 +391,7 @@
         "act75",
         "gpa_avg"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "review_pending",
       "open_admission": false
     },
     {
@@ -488,10 +486,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://sites.allegheny.edu/institutional-effectiveness/files/2026/04/CDS-2025-26_AlleghenyCollege_Final.xlsx",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -530,17 +526,14 @@
     {
       "id": "168591",
       "name": "Alma College",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=168591",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2025-26",
+      "source": "https://www.alma.edu/wp-content/uploads/2026/05/CDS-First-Time-First-Year-Admission.pdf",
       "missing_fields": [
-        "sat25",
-        "sat75",
         "act25",
-        "act75",
-        "gpa_avg"
+        "act75"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -1052,10 +1045,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.angelo.edu/live/files/29768-common-data-set-2025-2026",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -1151,13 +1142,11 @@
     {
       "id": "168786",
       "name": "Aquinas College",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=168786",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://www.aquinas.edu/_files/Aquinas%20College%20cds-2024-2025.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -1448,17 +1437,16 @@
     {
       "id": "483124",
       "name": "Arizona State University Digital Immersion",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=483124",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2025-26",
+      "source": "https://uoia.asu.edu/sites/g/files/litvpz1436/files/2026-06/CDS%202025-26%20-%20ASU%20Campus%20Immersion.pdf",
       "missing_fields": [
         "sat25",
         "sat75",
         "act25",
-        "act75",
-        "gpa_avg"
+        "act75"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -1796,10 +1784,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.augie.edu/sites/default/files/documents/2026-06/2025-2026-CDS.xlsx",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -2052,10 +2038,9 @@
       "source": "https://my.baker.edu/icsfileserver/docs/docs/about_us/institutional_effectiveness/common_data_set/Common%20Data%20Set%202025-2026.pdf",
       "missing_fields": [
         "act25",
-        "act75",
-        "gpa_avg"
+        "act75"
       ],
-      "gpa_status": "review_pending",
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -2102,13 +2087,13 @@
     {
       "id": "150136",
       "name": "Ball State University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=150136",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2025-26",
+      "source": "https://www.bsu.edu/-/media/www/departmentalcontent/oirds/files/common-data-set/cds-2025-26.pdf",
       "missing_fields": [
         "gpa_avg"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "review_pending",
       "open_admission": false
     },
     {
@@ -2536,10 +2521,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.beloit.edu/live/files/1104-common-data-set-cds-2025-26",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -2583,17 +2566,11 @@
     {
       "id": "145619",
       "name": "Benedictine University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=145619",
-      "missing_fields": [
-        "sat25",
-        "sat75",
-        "act25",
-        "act75",
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://ben.edu/wp-content/uploads/2025/04/Benedictine-University-Common-Data-Set-2024-2025.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -2633,10 +2610,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.bennington.edu/sites/default/files/sources/docs/cds_2025-2026_bennington_final.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -2899,10 +2874,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.bethel.edu/institutional-data-research/institutional-data/common-data-set/history/cds-2526.xlsx",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -3965,10 +3938,9 @@
       "source": "https://ir.baruch.cuny.edu/wp-content/uploads/sites/23/2026/11/CDS_2025-2026-FINAL.pdf",
       "missing_fields": [
         "act25",
-        "act75",
-        "gpa_avg"
+        "act75"
       ],
-      "gpa_status": "review_pending",
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -4316,10 +4288,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.callutheran.edu/about/factbook/2025_2026_Common_Data_Set.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -4690,13 +4660,11 @@
     {
       "id": "169080",
       "name": "Calvin University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=169080",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2025-26",
+      "source": "https://calvin.edu/documents/common-data-set.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -5484,10 +5452,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.centre.edu/documents/2025-2026-common-data",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -5897,13 +5863,11 @@
     {
       "id": "211556",
       "name": "Chatham University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=211556",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://www.chatham.edu/_documents/_about/cds-2024-2025.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -6035,13 +5999,13 @@
     {
       "id": "231712",
       "name": "Christopher Newport University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=231712",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://cnu.edu/institutional-research/_documents/commondataset/cds_2024-2025.pdf",
       "missing_fields": [
         "gpa_avg"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "review_pending",
       "open_admission": false
     },
     {
@@ -6067,10 +6031,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.citadel.edu/institutional-research/wp-content/uploads/sites/75/CDS-2025-26-Excel_For-Website.xlsx",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -6408,10 +6370,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.coastal.edu/media/2024siteassets/contentassets/documents/iraa/datareportsdashboards/externalandpublicresources/cdsf25.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -6602,25 +6562,25 @@
     {
       "id": "217819",
       "name": "College of Charleston",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=217819",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://charleston.edu/institutional-research/files/documents/common-data/cds2024_2025.pdf",
       "missing_fields": [
         "gpa_avg"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "review_pending",
       "open_admission": false
     },
     {
       "id": "139250",
       "name": "College of Coastal Georgia",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=139250",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2025-26",
+      "source": "https://www.ccga.edu/wp-content/uploads/2026/08/CCGA-CDS-2025-26.pdf",
       "missing_fields": [
         "gpa_avg"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "review_pending",
       "open_admission": false
     },
     {
@@ -6838,10 +6798,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.coloradocollege.edu/offices/ipe/documents/CDS-2025-2026_PDF_Final.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -6896,10 +6854,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://ir.mines.edu/wp-content/uploads/sites/66/2026/11/CDS-PDF-2025-2026_CSM_V2.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -7201,10 +7157,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.concord.edu/wp-content/uploads/CDS_2025-2026_ConcordUniversity.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -7721,9 +7675,9 @@
     {
       "id": "190725",
       "name": "Daemen University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=190725",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://www.daemen.edu/sites/daemen/files/CDS%202024-2025_Final_Daemen_University.xlsx",
       "missing_fields": [
         "sat25",
         "sat75",
@@ -7731,7 +7685,7 @@
         "act75",
         "gpa_avg"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "review_pending",
       "open_admission": false
     },
     {
@@ -7969,10 +7923,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.desales.edu/_files/pdfs/ier/Common-Data-Set-2025-2026.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -8424,13 +8376,11 @@
     {
       "id": "113698",
       "name": "Dominican University of California",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=113698",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://www.dominican.edu/sites/default/files/2021-12/CDS_2021-2022_Dominican%20University%20of%20California.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -8482,13 +8432,11 @@
     {
       "id": "153269",
       "name": "Drake University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=153269",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://web.archive.org/web/20250621010721id_/https://www.drake.edu/media/departmentsoffices/institutionalresearch/cds/CDS-2024-2025-Drake.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -8521,10 +8469,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.drury.edu/wp-content/uploads/files/academic-affairs/pdf/CDS-PDF-2025-2026_PDF_Template%20with%20data.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -8578,10 +8524,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.duq.edu/documents/institutionalresearch/cds-2025-2026.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -8737,10 +8681,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://earlham.edu/wp-content/uploads/2026/04/Earlham-College_CDS-2025-2026_PDF.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -8904,15 +8846,11 @@
     {
       "id": "144892",
       "name": "Eastern Illinois University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=144892",
-      "missing_fields": [
-        "act25",
-        "act75",
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2025-26",
+      "source": "https://www.eiu.edu/ir/docs/common_data_sets/25-26.xlsx",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -9004,10 +8942,9 @@
         "sat25",
         "sat75",
         "act25",
-        "act75",
-        "gpa_avg"
+        "act75"
       ],
-      "gpa_status": "review_pending",
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -9581,10 +9518,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.fairfield.edu/_files/documents/pdfs/4447623414_about_offices-and-departments_institutional-research_common-data-sheet-2025-26_09212026.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -9699,18 +9634,16 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.farmingdale.edu/institutional-research/pdf/cds_2025-2026_fsc.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
       "id": "191126",
       "name": "Fashion Institute of Technology",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=191126",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2025-26",
+      "source": "https://www.fitnyc.edu/documents/ire/cds-2025-26-updated3.pdf",
       "missing_fields": [
         "sat25",
         "sat75",
@@ -9718,7 +9651,7 @@
         "act75",
         "gpa_avg"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "review_pending",
       "open_admission": false
     },
     {
@@ -9938,13 +9871,11 @@
     {
       "id": "433660",
       "name": "Florida Gulf Coast University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=433660",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://www.fgcu.edu/planning/institutionalresearch/files/cds-2024-2025-ada.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -10437,10 +10368,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.furman.edu/offices-services/institutional-research/wp-content/uploads/sites/166/2026/06/CDS-PDF-2025-2026.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -11266,10 +11195,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.gvsu.edu/cms4/asset/EFAB4AD2-A926-8D16-A5685AB71E0C7DC3/cds_2025-2026.xlsx",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -11538,15 +11465,14 @@
     {
       "id": "212832",
       "name": "Gwynedd Mercy University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=212832",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://www.gmercyu.edu/pdfs/legacy-cds_2024-2025_updated_4_11_2025_compressed.pdf",
       "missing_fields": [
         "act25",
-        "act75",
-        "gpa_avg"
+        "act75"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -12306,10 +12232,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.hollins.edu/wp-content/uploads/2026/07/CDS-2025-2026-Hollins-University.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -12394,10 +12318,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://hope.edu/offices/data-assessment-accreditation/institutional-research/data-resources/common-data-sets/2025-2026-common-data-set.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -12490,10 +12412,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://ira.howard.edu/sites/ira.howard.edu/files/2026-06/CDS%20PDF%202526_06.25.26.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -12670,10 +12590,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.iit.edu/sites/default/files/2026-11/complete-common_data_set_2025-26.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -12778,17 +12696,11 @@
     {
       "id": "151324",
       "name": "Indiana State University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=151324",
-      "missing_fields": [
-        "sat25",
-        "sat75",
-        "act25",
-        "act75",
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://indianastate.edu/sites/default/files/2025-03/CDS24_1.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -13429,17 +13341,16 @@
     {
       "id": "198756",
       "name": "Johnson C Smith University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=198756",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2025-26",
+      "source": "https://www.jcsu.edu/sites/default/files/2026-11/2025-2026%20Common%20Data%20Set.pdf",
       "missing_fields": [
         "sat25",
         "sat75",
         "act25",
-        "act75",
-        "gpa_avg"
+        "act75"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -13680,13 +13591,11 @@
     {
       "id": "486840",
       "name": "Kennesaw State University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=486840",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://campus.kennesaw.edu/offices-services/data-strategy/institutional-research/publications/common-data-set/docs/cds-2024-2025-06232025.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -14480,29 +14389,21 @@
     {
       "id": "170675",
       "name": "Lawrence Technological University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=170675",
-      "missing_fields": [
-        "sat25",
-        "sat75",
-        "act25",
-        "act75",
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2026-27",
+      "source": "https://ltu.edu/wp-content/uploads/2026/11/CDS_2026-2027-EXTERNAL.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
       "id": "239017",
       "name": "Lawrence University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=239017",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://inside.lawrence.edu/sites/default/files/2025-02/CDS%202024-25_0.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -14582,10 +14483,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.leeuniversity.edu/wp-content/uploads/2025-2026-CDS-1-1.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -14723,13 +14622,11 @@
     {
       "id": "140252",
       "name": "Life University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=140252",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://data.life.edu/wp-content/uploads/2025/01/Legacy-CDS_2024-2025.xlsx",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -14871,13 +14768,11 @@
     {
       "id": "219976",
       "name": "Lipscomb University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=219976",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://lipscomb.edu/sites/default/files/2025-10/CDS%202024%202025%20Lipscomb%20University%20Complete.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -15207,10 +15102,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.loyola.edu/_media/department/institutional-research/documents/cds/CDS_2025-2026-PDF_FINAL_20260715.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -15500,10 +15393,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://content.manhattan.edu/institutional-research/2025-26-CDS.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -15825,10 +15716,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.maryville.edu/administrative-offices/wp-content/uploads/sites/28/2026/07/CDS_2025-2026_Final_v3.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -16040,13 +15929,13 @@
     {
       "id": "140447",
       "name": "Mercer University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=140447",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://oie.mercer.edu/www/mu-oie/research/upload/CDS-2024-2025_complete-2.pdf",
       "missing_fields": [
         "gpa_avg"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "review_pending",
       "open_admission": false
     },
     {
@@ -16289,13 +16178,13 @@
     {
       "id": "127565",
       "name": "Metropolitan State University of Denver",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=127565",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://www.msudenver.edu/wp-content/uploads/2026/06/CDS_2024-2025_Updated_06-29-26_jjb3.pdf",
       "missing_fields": [
         "gpa_avg"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "review_pending",
       "open_admission": false
     },
     {
@@ -16479,10 +16368,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://iepr.mtsu.edu/wp-content/uploads/sites/23/2026/07/CDS_2025-2026.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -16936,10 +16823,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.mssu.edu/academics/institutional-effectiveness/files/CDS-2025-2026-Missouri-Southern-State-University-Final.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -17979,13 +17864,11 @@
     {
       "id": "185828",
       "name": "New Jersey Institute of Technology",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=185828",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://www.njit.edu/oie/sites/njit.edu.oie/files/CDS_2024-2025_v12.xlsx",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -18008,13 +17891,13 @@
     {
       "id": "187967",
       "name": "New Mexico Institute of Mining and Technology",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=187967",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2025-26",
+      "source": "https://www.nmt.edu/academicaffairs/research/files/cds/CDS_DRAFT_2025-26.pdf",
       "missing_fields": [
         "gpa_avg"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "review_pending",
       "open_admission": false
     },
     {
@@ -18294,13 +18177,11 @@
     {
       "id": "199102",
       "name": "North Carolina A & T State University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=199102",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://www.ncat.edu/provost/ospie/cds_2024-2025_-final-20251201.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -18391,15 +18272,13 @@
     {
       "id": "200332",
       "name": "North Dakota State University-Main Campus",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=200332",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://www.ndsu.edu/sites/default/files/fileadmin/oira/Common_Data_Set/NDSU_CDS_2024-2025.xlsx",
       "missing_fields": [
-        "sat25",
-        "sat75",
         "gpa_avg"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "review_pending",
       "open_admission": false
     },
     {
@@ -18596,10 +18475,9 @@
         "sat25",
         "sat75",
         "act25",
-        "act75",
-        "gpa_avg"
+        "act75"
       ],
-      "gpa_status": "review_pending",
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -19044,15 +18922,11 @@
     {
       "id": "171571",
       "name": "Oakland University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=171571",
-      "missing_fields": [
-        "act25",
-        "act75",
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://www.oakland.edu/media/Oakland/Assets/OIRA/files/Publications/CDS_2024-2025.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -19133,10 +19007,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://oglethorpe.edu/wp-content/uploads/2026/04/Common-Data-Set-2025-2026.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -19489,10 +19361,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.odu.edu/sites/default/files/2026/documents/cds-2025-2026.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -19552,10 +19422,7 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://institutionalresearch.oregonstate.edu/sites/institutionalresearch.oregonstate.edu/files/2026-06/CDS-2025-26_1.pdf",
-      "missing_fields": [
-        "sat25",
-        "sat75"
-      ],
+      "missing_fields": [],
       "gpa_status": "reported",
       "open_admission": false
     },
@@ -19595,17 +19462,16 @@
     {
       "id": "120403",
       "name": "Otis College of Art and Design",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=120403",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://otis.edu/about/documents/CDS%202024-2025_03282025_FINALv2.pdf",
       "missing_fields": [
         "sat25",
         "sat75",
         "act25",
-        "act75",
-        "gpa_avg"
+        "act75"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -20705,15 +20571,14 @@
     {
       "id": "155681",
       "name": "Pittsburg State University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=155681",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://www.pittstate.edu/oie/_files/documents/cds-final-2024-2025-for-psu-website1.pdf",
       "missing_fields": [
         "sat25",
-        "sat75",
-        "gpa_avg"
+        "sat75"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -20834,17 +20699,16 @@
     {
       "id": "183080",
       "name": "Plymouth State University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=183080",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://www.plymouth.edu/sites/default/files/media/2025-07/FINAL%20CDS-2024-2025-Plymouth.pdf",
       "missing_fields": [
         "sat25",
         "sat75",
         "act25",
-        "act75",
-        "gpa_avg"
+        "act75"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -21154,13 +21018,11 @@
     {
       "id": "148016",
       "name": "Principia College",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=148016",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://files.us-siteglide.com/instances/116/assets/theme/principia/docs/2025CommonDataSetCDS-1792421036934.pdf?updated=1792421040",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -21277,13 +21139,13 @@
     {
       "id": "151102",
       "name": "Purdue University Fort Wayne",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=151102",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2025-26",
+      "source": "https://www.pfw.edu/sites/default/files/documents-2026/03/CDS-PDF-2025-2026_web.pdf",
       "missing_fields": [
         "gpa_avg"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "review_pending",
       "open_admission": false
     },
     {
@@ -21578,10 +21440,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.ramapo.edu/ir/wp-content/uploads/sites/52/2026/02/CDS-2025-2026-Final-Report-3.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -21757,13 +21617,13 @@
     {
       "id": "209922",
       "name": "Reed College",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=209922",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2025-26",
+      "source": "https://www.reed.edu/ir/cds/cds2526/CDS_secC_202526.pdf",
       "missing_fields": [
         "gpa_avg"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "review_pending",
       "open_admission": false
     },
     {
@@ -21818,10 +21678,9 @@
       "source": "https://www.regis.edu/_documents/about/cds-data-2025.pdf",
       "missing_fields": [
         "sat25",
-        "sat75",
-        "gpa_avg"
+        "sat75"
       ],
-      "gpa_status": "review_pending",
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -22640,10 +22499,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.svsu.edu/media/officeofinstitutionalresearch/CDS%202025-2026.xlsx",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -22687,9 +22544,9 @@
     {
       "id": "199582",
       "name": "Saint Augustine's University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=199582",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://www.st-aug.edu/wp-content/uploads/2025/04/CDS-Saint-Augustines-University_Updated.pdf",
       "missing_fields": [
         "sat25",
         "sat75",
@@ -22697,7 +22554,7 @@
         "act75",
         "gpa_avg"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "review_pending",
       "open_admission": false
     },
     {
@@ -22719,13 +22576,13 @@
     {
       "id": "174783",
       "name": "Saint Cloud State University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=174783",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2025-26",
+      "source": "https://www.stcloudstate.edu/air/_files/documents/common-data-sets/cds_2025-2026.pdf",
       "missing_fields": [
         "gpa_avg"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "review_pending",
       "open_admission": false
     },
     {
@@ -22916,13 +22773,11 @@
     {
       "id": "152390",
       "name": "Saint Mary's College",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=152390",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://www.saintmarys.edu/files/2025/09/2024-2025-CDSv3.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -22972,13 +22827,13 @@
     {
       "id": "231059",
       "name": "Saint Michael's College",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=231059",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2025-26",
+      "source": "https://www.smcvt.edu/wp-content/uploads/2026/06/CDS_2025-2026-Highlights-20260601-smcvtedu.pdf",
       "missing_fields": [
         "gpa_avg"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "review_pending",
       "open_admission": false
     },
     {
@@ -23424,10 +23279,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://assets.sarahlawrence.io/pdf/cds-2025-26.final.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -23784,17 +23637,11 @@
     {
       "id": "233541",
       "name": "Shenandoah University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=233541",
-      "missing_fields": [
-        "sat25",
-        "sat75",
-        "act25",
-        "act75",
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://www.su.edu/wp-content/uploads/2014/11/CDS-2425-Final.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -24051,13 +23898,11 @@
     {
       "id": "216038",
       "name": "Slippery Rock University of Pennsylvania",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=216038",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2025-26",
+      "source": "https://www.sru.edu/documents/offices/analytics-decision-support/CDS_2025-2026_SRU.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -24519,10 +24364,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://semo.edu/institutional-research/_pdfs/accessible_version_cds-pdf-2025-2026-southeastmissouristateuniversity.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -25091,10 +24934,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://springarbor.edu/_resources/images/reports/Spring_Arbor_University_2025-2026_Common_Data_Set.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -25119,10 +24960,9 @@
       "source": "https://springfield.edu/sites/default/files/springfield-college-common-data-set-2025-26.pdf",
       "missing_fields": [
         "act25",
-        "act75",
-        "gpa_avg"
+        "act75"
       ],
-      "gpa_status": "review_pending",
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -25382,10 +25222,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://cdn.stmarytx.edu/wp-content/uploads/2026/05/CDS_Completed-2025-2026-PDF.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -25473,22 +25311,19 @@
         "sat25",
         "sat75",
         "act25",
-        "act75",
-        "gpa_avg"
+        "act75"
       ],
-      "gpa_status": "review_pending",
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
       "id": "196176",
       "name": "State University of New York at New Paltz",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=196176",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://www.newpaltz.edu/media/institutional-research/CDS_2024-2025.xlsx",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -25579,10 +25414,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.stetson.edu/administration/institutional-research/media/cds-2025-2026.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -26068,10 +25901,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.susqu.edu/wp-content/uploads/2025/05/Common-Data-Set.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -26101,13 +25932,13 @@
     {
       "id": "196413",
       "name": "Syracuse University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=196413",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2025-26",
+      "source": "https://effectiveness.syr.edu/wp-content/uploads/2026/09/CDS_2025-26_Complete.pdf",
       "missing_fields": [
         "gpa_avg"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "review_pending",
       "open_admission": false
     },
     {
@@ -27069,10 +26900,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.utpb.edu/university-offices/institutional-research-and-effectiveness/docs/comondataset2026-accessible-final.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -27126,25 +26955,25 @@
     {
       "id": "228796",
       "name": "The University of Texas at El Paso",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=228796",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2025-26",
+      "source": "https://www.utep.edu/planning/cierp/_files/docs/common-data-set/cds%202025-26%20-masked%20-%20v2.pdf",
       "missing_fields": [
         "gpa_avg"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "review_pending",
       "open_admission": false
     },
     {
       "id": "229027",
       "name": "The University of Texas at San Antonio",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=229027",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://www.utsa.edu/ir/docs/resources/commonDataSet/CDS_2024-2025.xlsx",
       "missing_fields": [
         "gpa_avg"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "review_pending",
       "open_admission": false
     },
     {
@@ -27236,10 +27065,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.jefferson.edu/content/dam/academic/east-falls/institutional-research-and-planning/tju-common-data-set-2025-2026.xlsx",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -27371,13 +27198,11 @@
     {
       "id": "164076",
       "name": "Towson University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=164076",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://www.towson.edu/ir/documents/cds_all_2425.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -27891,13 +27716,11 @@
     {
       "id": "197036",
       "name": "United States Military Academy",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=197036",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://s3.amazonaws.com/usma-media/inline-images/about/g5/G5OIR_CDS_2024-2025.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -28269,22 +28092,18 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.uab.edu/institutionaleffectiveness/images/documents/cds/CDS-2025-26.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
       "id": "100706",
       "name": "University of Alabama in Huntsville",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=100706",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2025-26",
+      "source": "https://www.uah.edu/images/administrative/provost/oir/university_of_alabama_in_huntsville_cds_2025-2026.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -28433,15 +28252,15 @@
     {
       "id": "161873",
       "name": "University of Baltimore",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=161873",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://www.ubalt.edu/about/offices-and-services/institutional-research/Ubalt_CDS_2024-2025_Submission.xlsx",
       "missing_fields": [
         "act25",
         "act75",
         "gpa_avg"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "review_pending",
       "open_admission": false
     },
     {
@@ -28618,24 +28437,20 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://analytics.ucf.edu/wp-content/uploads/2026/07/Common-Data-Set-2025-2026.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
       "id": "176965",
       "name": "University of Central Missouri",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=176965",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2025-26",
+      "source": "https://www.ucmo.edu/offices/university-analytics-and-institutional-research/common-data-set/common-data-set-2025-2026.pdf",
       "missing_fields": [
-        "sat25",
-        "sat75",
         "gpa_avg"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "review_pending",
       "open_admission": false
     },
     {
@@ -28749,13 +28564,11 @@
     {
       "id": "126562",
       "name": "University of Colorado Denver/Anschutz Medical Campus",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=126562",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://www.ucdenver.edu/docs/librariesprovider192/default-document-library/cds-24-25.pdf?sfvrsn=fe11edb4_1",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -28864,10 +28677,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.du.edu/sites/default/files/2026-02/DU_Common_Data_Set_2025_2026.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -29075,10 +28886,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.uh.edu/ir/reports/common-data-sets/cds-data/common_data_set_2025-2026_final.xlsx",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -29133,10 +28942,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://oir.uic.edu/wp-content/uploads/sites/213/2026/06/CDS_Final_2025_26.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -29794,13 +29601,11 @@
     {
       "id": "181215",
       "name": "University of Nebraska at Kearney",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=181215",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2025-26",
+      "source": "https://www.unk.edu/factbook/_files/cds-2025-26-pdf_final.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -29910,10 +29715,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.unh.edu/institutional-research/sites/default/files/media/2026-09/CDS%202025-2026%20UNH%20Published%209.2.26.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -29936,10 +29739,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://oia.unm.edu/resources/cds_25_26_updated.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -30018,10 +29819,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://ir.charlotte.edu/wp-content/uploads/sites/871/2026/06/CDS-2025-26.xlsx",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -30042,10 +29841,7 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.uncp.edu/_files/2025-2026-common-data-set.pdf",
-      "missing_fields": [
-        "act25",
-        "act75"
-      ],
+      "missing_fields": [],
       "gpa_status": "reported",
       "open_admission": false
     },
@@ -30083,10 +29879,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://ung.edu/institutional-effectiveness-research-administration/_uploads/files/common-data-sets/cds-2025-2026.xlsx",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -30128,13 +29922,11 @@
     {
       "id": "154095",
       "name": "University of Northern Iowa",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=154095",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2025-26",
+      "source": "https://ie.uni.edu/sites/default/files/inline-uploads/CDS-2025-2026%20Updated%208.18.26.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -30303,10 +30095,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.up.edu/office-directory/_documents/institutional-research/cds-2025-2026.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -30481,10 +30271,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.pugetsound.edu/sites/default/files/2026-04/CDS2025-26.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -30512,13 +30300,11 @@
     {
       "id": "233374",
       "name": "University of Richmond",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=233374",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2025-26",
+      "source": "https://ifx.richmond.edu/pdfs/CDS2025-2026SectionC.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -30570,10 +30356,9 @@
       "source": "https://www.usj.edu/wp-content/uploads/2026/07/2026.04.07-CDS-for-US-News-Upload-25-26-v02-1.pdf",
       "missing_fields": [
         "act25",
-        "act75",
-        "gpa_avg"
+        "act75"
       ],
-      "gpa_status": "review_pending",
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -30591,29 +30376,26 @@
     {
       "id": "122436",
       "name": "University of San Diego",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=122436",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://www.sandiego.edu/facts/documents/cds/cds_2024-25.pdf",
       "missing_fields": [
         "sat25",
         "sat75",
         "act25",
-        "act75",
-        "gpa_avg"
+        "act75"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
       "id": "122612",
       "name": "University of San Francisco",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=122612",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://myusf.usfca.edu/sites/default/files/users/ncain/CDS%202024-2025.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -30751,13 +30533,11 @@
     {
       "id": "219471",
       "name": "University of South Dakota",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=219471",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://www.usd.edu/-/media/Project/USD/DotEdu/About/Departments-Offices-and-Resources/Institutional-Research-Planning-and-Assessment/USD-Common-Data-Set.pdf?rev=1ddcb14196e140a9bec776ebd5bc7b88&hash=F12AD65AC125F221B48CB947AD4702C0",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -31001,10 +30781,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://uwf.edu/media/university-of-west-florida/academic-affairs/departments/institutional-research/docs/cds/CDS_2025_2026.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -31221,10 +30999,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.uwyo.edu/oia/_files/cds/cds2025-2026.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -31263,13 +31039,11 @@
     {
       "id": "225627",
       "name": "University of the Incarnate Word",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=225627",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://my.uiw.edu/ir/_docs/cds-24-25.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -31278,10 +31052,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://ozarks.edu/wp-content/uploads/CDS_2025-2026.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -31290,10 +31062,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.pacific.edu/sites/default/files/users/user777/2025_26_CDS_Full_Form_.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -31463,10 +31233,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.usu.edu/oda/files/common-data-sets/CDS2025-26.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -31633,17 +31401,13 @@
     {
       "id": "123651",
       "name": "Vanguard University of Southern California",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=123651",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2025-26",
+      "source": "https://www.vanguard.edu/uploaded/CDS-PDF-2025-2026_PDF_Template.pdf",
       "missing_fields": [
-        "sat25",
-        "sat75",
-        "act25",
-        "act75",
         "gpa_avg"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "review_pending",
       "open_admission": false
     },
     {
@@ -31758,10 +31522,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://irds.vcu.edu/media/decision-support/pdf/commondatasets/CDS-PDF-2025-2026.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -31789,13 +31551,11 @@
     {
       "id": "234155",
       "name": "Virginia State University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=234155",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2025-26",
+      "source": "https://www.vsu.edu/files/docs/instit-planning-effectiveness/2025-2026-vsu-common-data-set_20260828_dt.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -31888,10 +31648,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.wabash.edu/institutional_research/docs/cds-2025-2026.xlsx",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -32268,10 +32026,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://irda.wayne.edu/common-data-set/2025-2026-cds.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -32628,13 +32384,11 @@
     {
       "id": "238032",
       "name": "West Virginia University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=238032",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://dataoffice.wvu.edu/files/d/d0809710-b583-4b08-8214-e297d97326d5/cds-2024-2025-wvu-final.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -32697,13 +32451,11 @@
     {
       "id": "200004",
       "name": "Western Carolina University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=200004",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://www.wcu.edu/_files/learn/provost/2024-2025-CDS.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -32808,10 +32560,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://wne.edu/institutional-research/doc/CDS-2025-2026.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -32834,13 +32584,11 @@
     {
       "id": "210429",
       "name": "Western Oregon University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=210429",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2024-25",
+      "source": "https://cdn.wou.edu/institutionalresearch/files/2025/09/CDS-2024-2025.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -32883,10 +32631,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://bpb-us-e1.wpmucdn.com/wp.wwu.edu/dist/d/4572/files/2026/02/CDS_2025-26.pdf",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -33154,10 +32900,8 @@
       "status": "reviewed_this_batch",
       "year": "CDS 2025-26",
       "source": "https://www.wm.edu/offices/ir/university_data/cds/wm-2025-2026-cds1.xlsx",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "review_pending",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -33560,13 +33304,11 @@
     {
       "id": "160904",
       "name": "Xavier University of Louisiana",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=160904",
-      "missing_fields": [
-        "gpa_avg"
-      ],
-      "gpa_status": "not_reviewed",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2025-26",
+      "source": "https://www.xula.edu/opira/cds_2025-2026_pdf_xavier-university-of-louisiana_final-irdswebsite.pdf",
+      "missing_fields": [],
+      "gpa_status": "reported",
       "open_admission": false
     },
     {
@@ -34327,13 +34069,13 @@
     {
       "id": "217059",
       "name": "York College of Pennsylvania",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=217059",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2025-26",
+      "source": "https://virtual.ycp.edu/sites/default/files/2026-08/Common%20Data%20Set%202025-2026.pdf",
       "missing_fields": [
         "gpa_avg"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "review_pending",
       "open_admission": false
     },
     {
@@ -34367,13 +34109,13 @@
     {
       "id": "206695",
       "name": "Youngstown State University",
-      "status": "cds_review_pending",
-      "year": "IPEDS Fall 2023",
-      "source": "https://nces.ed.gov/collegenavigator/?id=206695",
+      "status": "reviewed_this_batch",
+      "year": "CDS 2025-26",
+      "source": "https://ysu.edu/sites/default/files/institutional-research/CDS_202526_UpdatedAnnualExpense.xlsx",
       "missing_fields": [
         "gpa_avg"
       ],
-      "gpa_status": "not_reviewed",
+      "gpa_status": "review_pending",
       "open_admission": false
     },
     {

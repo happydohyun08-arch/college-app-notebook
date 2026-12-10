@@ -457,6 +457,8 @@ console.log("CDS evidence check passed");
 // 2026-12-02 CDS 일괄 조사: C1 지원·합격 수는 학교 원문 추출값과 Quadfile 추출값이 같을 때만 반영한다.
 // SAT·ACT·GPA·등록자 수도 두 추출값이 같을 때만 바꾸고, 아니면 기존 값을 둔다.
 const batch1202 = JSON.parse(fs.readFileSync(new URL("./research/cds-evidence-2026-12-02.json", import.meta.url), "utf8"));
+// 2026-12-10 재확인: 학교 서버의 CDS 원문(양식 칸 또는 C1·C9·C12 쪽)에서 찾은 값만 반영 (research/cds-evidence-2026-12-10.json).
+const batch1210 = JSON.parse(fs.readFileSync(new URL("./research/cds-evidence-2026-12-10.json", import.meta.url), "utf8"));
 assert.equal(new Set(batch1202.map((e) => e.id)).size, batch1202.length, "one 2026-12-02 evidence row per school");
 for (const entry of batch1202) {
   const school = schools.find((s) => s.id === entry.id);
@@ -468,7 +470,8 @@ for (const entry of batch1202) {
   assert.equal(school.cds_checked, "2026-12-02");
   assert.equal(entry.field_status.applicants, "verified", `${school.name}: applicants verified twice`);
   assert.equal(entry.field_status.admitted, "verified", `${school.name}: admitted verified twice`);
-  for (const [field, value] of Object.entries(entry.verified)) assert.equal(school[field], value, `${school.name}: ${field}`);
+  const later = batch1210.find((e) => e.id === entry.id)?.applied ?? {};
+  for (const [field, value] of Object.entries(entry.verified)) if (!(field in later) && !(field === "gpa_status" && "gpa_avg" in later)) assert.equal(school[field], value, `${school.name}: ${field}`);
   assert.ok(school.applicants >= school.admitted && (school.enrolled == null || school.admitted >= school.enrolled));
   assert.ok(Math.abs(school.admit_rate - school.admitted / school.applicants) < 1e-10);
   assert.ok(school.cds_sections.admit_rate && school.cds_sections.sat && school.cds_sections.act && school.cds_sections.gpa);
@@ -477,6 +480,27 @@ for (const entry of batch1202) {
   assert.ok(!/drive\.google|docs\.google|boxcloud|sharepoint/.test(school.source), `${school.name}: school-hosted source`);
 }
 console.log(`CDS 2026-12-02 batch check passed (${batch1202.length} schools)`);
+assert.equal(new Set(batch1210.map((e) => e.id)).size, batch1210.length, "one 2026-12-10 evidence row per school");
+for (const entry of batch1210) {
+  const school = schools.find((s) => s.id === entry.id);
+  assert.ok(school && school.name === entry.name, `${entry.name} exists`);
+  assert.ok(!evidence.some((e) => e.id === entry.id), `${entry.name} not in an 11-11 batch`);
+  assert.equal(entry.batch === "upgrade_2026-12-02_row", batch1202.some((e) => e.id === entry.id), `${entry.name}: batch label`);
+  assert.equal(school.source, entry.source);
+  assert.equal(school.year, entry.year);
+  assert.match(school.year, /^CDS 20\d\d-\d\d$/);
+  assert.ok(!/drive\.google|docs\.google|boxcloud|sharepoint|box\.com/.test(school.source), `${school.name}: school-hosted source`);
+  assert.ok(Object.keys(entry.located).length && Object.values(entry.located).every((w) => /^(p\.\d+|sheet ".+"|form field [A-Z0-9_/]+)$/.test(w)), `${school.name}: location recorded`);
+  for (const [field, value] of Object.entries(entry.applied)) assert.equal(school[field], value, `${school.name}: ${field}`);
+  if (entry.batch === "new_cds_row") assert.ok("applicants" in entry.applied && school.cds_checked === "2026-12-10" && entry.located.C1);
+  assert.ok(school.applicants >= school.admitted && school.admitted > 0 && (school.enrolled == null || school.admitted >= school.enrolled));
+  assert.ok(Math.abs(school.admit_rate - school.admitted / school.applicants) < 1e-10);
+  if ("gpa_avg" in entry.applied) assert.ok(school.gpa_status === "reported" && school.gpa_avg > 0 && school.gpa_avg <= 5);
+  else if (school.gpa_status === "review_pending") assert.equal(school.gpa_avg, null);
+  if ("sat25" in entry.applied) assert.ok(school.sat_approx === false && school.sat25 <= school.sat75);
+  if ("act25" in entry.applied) assert.ok(school.act25 <= school.act75);
+}
+console.log(`CDS 2026-12-10 recheck passed (${batch1210.length} schools)`);
 
 const ucSchools = schools.filter((s) => s.test_policy === "not_considered");
 assert.equal(ucSchools.length, 9);
@@ -783,7 +807,19 @@ console.log("school field filter check passed");
 {
   const aidEv = JSON.parse(fs.readFileSync(new URL("./research/aid-evidence-2026-11-11.json", import.meta.url), "utf8"));
   const aidIds = new Set(aidEv.map((e) => e.id)), detail = { ...JSON.parse(fs.readFileSync(new URL("./research/school-detail-2026-11-15.json", import.meta.url), "utf8")), ...JSON.parse(fs.readFileSync(new URL("./research/school-detail-2026-11-18.json", import.meta.url), "utf8")) };
-  assert.ok(schools.filter((s) => s.aid).every((s) => aidIds.has(s.id) || detail[s.id]), "every aid block has evidence (61 + school-detail 40 + 50)");
+  const aid1210 = JSON.parse(fs.readFileSync(new URL("./research/intl-aid-evidence-2026-12-10.json", import.meta.url), "utf8"));
+  assert.ok(schools.filter((s) => s.aid).every((s) => aidIds.has(s.id) || detail[s.id] || aid1210.some((e) => e.id === s.id)), "every aid block has evidence (61 + school-detail 40 + 50 + H6 2026-12-10)");
+  // 2026-12-10: CDS H6 (Quadfile) 값을 학교 서버 원문에서 확인한 학교만 aid 블록을 새로 만든다. 유학생 항목 외에는 비워 둔다.
+  assert.equal(new Set(aid1210.map((e) => e.id)).size, aid1210.length, "one H6 evidence row per school");
+  for (const e of aid1210) {
+    const s = schools.find((x) => x.id === e.id), a = s?.aid;
+    assert.ok(a && s.name === e.name && !aidIds.has(e.id) && !detail[e.id], `${e.name}: new aid block only`);
+    assert.ok(/^https:\/\//.test(e.source) && !/drive\.google|docs\.google/.test(e.source) && e.source_type === "official_cds" && a.cds_year === e.cds_year && /^CDS 20\d\d-\d\d$/.test(a.cds_year), `${e.name}: official CDS source`);
+    for (const k of ["intl_aid", "intl_n", "intl_avg"]) assert.ok(a[k] == null ? !e.values[k] : e.values[k].value === a[k] && e.values[k].where.startsWith("H6 "), `${e.name}: ${k} evidence`);
+    for (const k of ["tuition_fees", "room_board", "merit_n", "merit_avg", "intl_policy", "intl_full_need", "merit_named", "aid_url"]) assert.equal(a[k], null, `${e.name}: ${k} not part of this batch`);
+    assert.ok(typeof a.intl_aid === "boolean" && (a.intl_aid || (a.intl_n == null && a.intl_avg == null)), `${e.name}: aid yes/no`);
+    assert.ok(a.intl_n == null || (Number.isInteger(a.intl_n) && a.intl_n > 0 && Number.isInteger(a.intl_avg) && a.intl_avg >= 100 && a.intl_avg <= 120000), `${e.name}: counts`);
+  }
   const withAid = schools.filter((s) => s.aid && aidIds.has(s.id));
   assert.equal(withAid.length, 61, "aid block on every CDS row");
   assert.equal(new Set(aidEv.map((e) => e.id)).size, aidEv.length, "one evidence row per school");
