@@ -383,3 +383,41 @@ export const STR = {
 
 Object.assign(STR.ko, { studio_example:"작업 화면 예시 · 실제 저장 자료가 아닙니다", studio_private:"나만의 작업 공간", studio_heading:"내 이야기를 한 문장씩 씁니다.", studio_sub:"이야기는 직접 쓰고, 피드백은 근거와 함께 살펴보세요.", studio_draft:"에세이 초안 · 예시", studio_story:"나를 바꾼 작은 선택", studio_author:"글을 쓰는 사람은 끝까지 나입니다." });
 Object.assign(STR.en, { studio_example:"Workspace preview · Sample content, not saved data", studio_private:"Private workspace", studio_heading:"Your voice. One sentence at a time.", studio_sub:"Write your own story, then explore feedback grounded in your words.", studio_draft:"Essay draft · Example", studio_story:"A small choice that changed me", studio_author:"You remain the author, from first draft to last." });
+
+// 원서 노트 첫 화면 (notebook-demo.html 시안을 적용). 아래 값이 위의 같은 키를 덮어쓴다.
+Object.assign(STR.ko, {
+  title: "원서 노트", footer: "원서 노트 · 입시 결과를 보장하지 않는 참고용 도구입니다.",
+  land_h_html: "미국 대학 원서 준비,<br>Common App 순서대로.",
+  land_sub: "활동과 수상, 대학별 마감일, 에세이 초안을 한 곳에서 관리합니다. 에세이 피드백에는 점수의 근거가 된 문장을 표시합니다.",
+  land_try: "로그인 없이 시작", nb_free: "무료, 만 14세 이상", nb_total: "총점",
+  nb_n_spec: "한 일을 순서대로 적어 장면이 구체적입니다.", nb_n_refl: "이후 달라진 점을 행동으로 보여 주세요.",
+  nb_fb_h: "에세이 피드백",
+  nb_fb_sub: "5개 항목을 20점씩 평가하고, 점수마다 근거 문장을 표시합니다. 노란색은 근거, 물결선은 수정 제안입니다. AI가 글을 대신 쓰지는 않습니다.",
+  nb_c1: "프롬프트가 묻는 것에 답했는지", nb_c2: "장면과 행동이 보이는지", nb_c3: "경험 뒤에 무엇을 알게 됐는지", nb_c4: "문단이 자연스럽게 이어지는지", nb_c5: "읽기 쉽고 정확한지",
+  nb_data_h: "대학 자료",
+  nb_data_sub: "2,370개 대학의 합격률, SAT·ACT 범위, 평균 GPA. 미국 교육부(IPEDS)와 각 대학 Common Data Set 기준이며, 모든 수치에 출처를 답니다. 성적을 입력하면 Reach, Target, Safety로 분류합니다. 합격 예측이 아닌 참고 자료입니다.",
+  nb_place: "Ann Arbor, MI · 공립", nb_admit: "합격률", nb_sat: "SAT 중간 50%", nb_act: "ACT 중간 50%", nb_gpa: "평균 GPA",
+  nb_src: "출처: Common Data Set 2025-26", nb_pdf: "원문 PDF 열기 ↗", nb_real: "서비스에 수록된 실제 자료입니다.",
+  nb_ah_h: "활동과 수상", nb_ah: "활동 10개, 수상 5개. Common App과 같은 항목과 글자 수 제한을 따릅니다. 희망 전공에 맞는 배치 순서를 AI가 제안합니다.",
+  nb_dl_h: "마감일과 진행 상황", nb_dl: "대학별 전형, 마감일, D-day, 제출 여부와 결과를 한 화면에서 확인합니다.",
+  nb_priv_h: "개인정보", nb_priv1: "서버 자료는 Google 로그인으로 본인 확인을 한 뒤에만 열립니다.", nb_priv2: "카운슬러는 학생이 공유한 항목만 볼 수 있습니다.", nb_priv3: "글은 AI 버튼을 누르고 동의한 경우에만 AI 제공사로 전송됩니다. 광고나 판매에 쓰지 않습니다.",
+  nb_end_h: "로그인 없이 바로 시작할 수 있습니다.",
+});
+Object.assign(STR.en, {
+  title: "College App Notebook", footer: "College App Notebook · A guide only; it does not predict admission results.",
+  land_h_html: "US college applications,<br>in Common App order.",
+  land_sub: "Keep activities, honors, college deadlines and essay drafts in one place. Essay feedback marks the sentences each score is based on.",
+  land_try: "Start without signing in", nb_free: "Free, ages 14+", nb_total: "Total",
+  nb_n_spec: "Each step is told in order, so the scene is concrete.", nb_n_refl: "Show through actions what changed afterward.",
+  nb_fb_h: "Essay feedback",
+  nb_fb_sub: "Five criteria, 20 points each, and every score marks the sentence it is based on. Yellow is evidence; a wavy line is a suggested fix. The AI never writes for you.",
+  nb_c1: "Answers what the prompt asks", nb_c2: "Shows scenes and actions", nb_c3: "What the experience taught you", nb_c4: "Paragraphs connect naturally", nb_c5: "Clear and correct sentences",
+  nb_data_h: "College data",
+  nb_data_sub: "Admit rates, SAT and ACT ranges and average GPA for 2,370 colleges, from IPEDS and each college's Common Data Set, with a source on every number. Enter your scores to sort colleges into Reach, Target and Safety. It is a reference, not an admission prediction.",
+  nb_place: "Ann Arbor, MI · Public", nb_admit: "Admit rate", nb_sat: "SAT middle 50%", nb_act: "ACT middle 50%", nb_gpa: "Average GPA",
+  nb_src: "Source: Common Data Set 2025-26", nb_pdf: "Open source PDF ↗", nb_real: "Real data from the service.",
+  nb_ah_h: "Activities and honors", nb_ah: "10 activities and 5 honors, with the same fields and character limits as the Common App. The AI suggests an order that fits your intended major.",
+  nb_dl_h: "Deadlines and progress", nb_dl: "Application plans, deadlines, countdowns, submission status and results for each college on one screen.",
+  nb_priv_h: "Privacy", nb_priv1: "Your saved data opens only after Google confirms it is you.", nb_priv2: "A counselor sees only what the student shares.", nb_priv3: "Your writing goes to the AI provider only when you press an AI button and agree. It is never used for ads or sold.",
+  nb_end_h: "You can start without signing in.",
+});

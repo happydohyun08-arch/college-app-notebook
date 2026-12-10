@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<script src="preferences.js?v=studio-live-20261207"></script>
+<script src="preferences.js?v=notebook-20261210"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>College App Manager · 미국 대학 지원 관리와 에세이 피드백</title>
 <meta name="description" content="미국 대학 지원 준비를 한곳에. 활동·성적·마감일을 정리하고, 에세이는 입학사정관 평가 기준으로 근거 있는 피드백을 받으세요. 2,370개 대학의 합격률·SAT·ACT·GPA 자료(IPEDS·CDS)로 Reach·Target·Safety를 참고할 수 있어요.">
@@ -260,15 +260,15 @@ dialog { border:1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
   @keyframes rise { from { opacity:0; transform:perspective(800px) rotateX(24deg) translateY(30px); } }
 }
 </style>
-<link rel="stylesheet" href="design.css?v=studio-live-20261207">
+<link rel="stylesheet" href="design.css?v=notebook-20261210">
 </head>
 <body>
 <header>
  <div class="bar">
-  <div class="brand" id="brand" role="link" tabindex="0"><h1 data-t="title"></h1><small data-t="tagline"></small></div>
+  <div class="brand" id="brand" role="link" tabindex="0"><svg class="nb-logo" width="22" height="27" viewBox="0 0 44 52" aria-hidden="true"><rect x="4" y="2" width="36" height="48" rx="3" fill="none" stroke="currentColor" stroke-width="3.5"/><line x1="11" y1="2" x2="11" y2="50" stroke="currentColor" stroke-width="2.5"/><rect class="nb-logo-mark" x="16" y="18" width="20" height="9"/><line x1="17" y1="22.5" x2="35" y2="22.5" stroke="currentColor" stroke-width="2.5"/><line x1="17" y1="33" x2="30" y2="33" stroke="currentColor" stroke-width="2.5"/></svg><h1 data-t="title"></h1><small data-t="tagline"></small></div>
   <div class="pills" id="landNav" role="navigation" aria-label="site">
     <a href="#how" data-t="nav_how"></a>
-    <a href="recommendation-demo.html?v=studio-live-20261207" data-t="nav_fit"></a>
+    <a href="recommendation-demo.html?v=notebook-20261210" data-t="nav_fit"></a>
   </div>
   <nav id="tabs" aria-label="menu">
     <button data-tab="about" data-t="tab_about"></button>
@@ -289,47 +289,78 @@ dialog { border:1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
  <div class="ribbon" data-t="tagline_long"></div>
 </header>
 <div id="landing">
-  <section class="hero">
-    <p class="eyebrow" data-t="land_eyebrow"></p>
-    <h2 data-t="land_h_html"></h2>
-    <p class="sub" data-t="land_sub"></p>
-    <div class="cta"><button class="btn" data-signup data-role="student" data-t="land_student"></button><button class="btn ghost" data-signup data-role="counselor" data-t="land_counselor"></button><button class="btn ghost" data-try data-t="land_try"></button><a href="#how" data-t="land_how_link"></a></div>
-  </section>
-  <div class="preview studio-preview"><p class="studio-caption" data-t="studio_example"></p><div class="frame">
-    <aside class="studio-side"><strong>College App Manager</strong><span data-t="tab_about"></span><span data-t="tab_profile"></span><span data-t="tab_activities"></span><span class="selected" data-t="tab_essays"></span><span data-t="tab_apps"></span><small data-t="studio_example"></small></aside>
-    <div class="studio-content"><div class="studio-breadcrumb"><span data-t="tab_essays"></span><span data-t="studio_private"></span></div><div class="studio-body"><h3 data-t="studio_heading"></h3><p data-t="studio_sub"></p><div class="studio-columns"><div class="studio-draft"><span class="studio-label" data-t="studio_draft"></span><h4 data-t="studio_story"></h4><p>“I timed myself, watched videos, and finally asked her to talk me through it.”</p><div class="studio-lines" aria-hidden="true"><i></i><i></i><i></i></div><span class="studio-label" data-t="studio_author"></span></div><div class="studio-feedback"><p class="tagline" data-t="land_demo"></p><div class="score"><b>72</b><span class="muted">/ 100</span></div><div class="crit"><b data-t="c_fit"></b><span>16 / 20</span><div class="meter"><i style="width:80%"></i></div></div><div class="crit"><b data-t="c_specific"></b><span>17 / 20</span><div class="meter"><i style="width:85%"></i></div></div><div class="crit"><b data-t="c_reflect"></b><span>12 / 20</span><div class="meter"><i style="width:60%"></i></div></div><p class="studio-fix" data-t="land_demo_fix"></p></div></div></div></div>
-  </div></div>
-  <section class="band">
-    <h2 data-t="land_f_h"></h2><p class="sub" data-t="land_f_sub"></p>
-    <div class="tiles">
-      <div class="tile"><p class="k">5</p><h3 data-t="land_t1_h"></h3><p data-t="land_t1"></p></div>
-      <div class="tile"><p class="k">2,370</p><h3 data-t="land_t2_h"></h3><p data-t="land_t2"></p></div>
-      <div class="tile"><p class="k">10 · 5</p><h3 data-t="land_t3_h"></h3><p data-t="land_t3"></p></div>
-      <div class="tile"><p class="k">D-30</p><h3 data-t="land_t4_h"></h3><p data-t="land_t4"></p></div>
+  <div class="nb-hero">
+    <div class="nb-wrap nb-hero-grid">
+      <div>
+        <h2 data-t="land_h_html"></h2>
+        <p class="nb-sub" data-t="land_sub"></p>
+        <button class="btn nb-main" data-try data-t="land_try"></button>
+        <p class="nb-alt"><button class="nb-link" data-signup data-role="student" data-t="land_student"></button> · <button class="nb-link" data-signup data-role="counselor" data-t="land_counselor"></button></p>
+        <p class="nb-fine" data-t="nb_free"></p>
+      </div>
+      <figure class="nb-essay">
+        <div class="nb-meta"><span data-t="studio_draft"></span><span><span data-t="nb_total"></span> <b>72</b> / 100</span></div>
+        <p class="nb-text" lang="en">I couldn't get it right for weeks. <span class="nb-hl">I timed myself, watched videos, and finally asked her to talk me through it.</span> <span class="nb-wv">After that, things were different.</span></p>
+        <div class="nb-notes">
+          <div class="nb-note"><i></i><div><b><span data-t="c_specific"></span> 17 / 20</b><br><span data-t="nb_n_spec"></span></div></div>
+          <div class="nb-note"><i class="nb-fixmark"></i><div><b><span data-t="c_reflect"></span> 12 / 20</b><br><span data-t="nb_n_refl"></span></div></div>
+        </div>
+      </figure>
     </div>
-  </section>
-  <section class="band" id="how">
-    <h2 data-t="land_s_h"></h2><p class="sub" data-t="land_s_sub"></p>
-    <div class="steps">
-      <div><h3 data-t="land_s1_h"></h3><p data-t="land_s1"></p></div>
-      <div><h3 data-t="land_s2_h"></h3><p data-t="land_s2"></p></div>
-      <div><h3 data-t="land_s3_h"></h3><p data-t="land_s3"></p></div>
+  </div>
+
+  <div class="nb-sec" id="how">
+    <div class="nb-wrap">
+      <h2 data-t="nb_fb_h"></h2>
+      <p class="nb-lead" data-t="nb_fb_sub"></p>
+      <div class="nb-crit">
+        <div><b data-t="c_fit"></b><span data-t="nb_c1"></span></div>
+        <div><b data-t="c_specific"></b><span data-t="nb_c2"></span></div>
+        <div><b data-t="c_reflect"></b><span data-t="nb_c3"></span></div>
+        <div><b data-t="c_structure"></b><span data-t="nb_c4"></span></div>
+        <div><b data-t="c_voice"></b><span data-t="nb_c5"></span></div>
+      </div>
     </div>
-  </section>
-  <section class="band">
-    <h2 data-t="land_p_h"></h2><p class="sub" data-t="land_p_sub"></p>
-    <div class="steps">
-      <div><h3 data-t="pt1_h"></h3><p data-t="pt1"></p></div>
-      <div><h3 data-t="pt2_h"></h3><p data-t="pt2"></p></div>
-      <div><h3 data-t="pt3_h"></h3><p data-t="pt3"></p></div>
+  </div>
+
+  <div class="nb-sec">
+    <div class="nb-wrap">
+      <h2 data-t="nb_data_h"></h2>
+      <p class="nb-lead" data-t="nb_data_sub"></p>
+      <div class="nb-school">
+        <div class="nb-school-head"><b>University of Michigan-Ann Arbor</b><span data-t="nb_place"></span></div>
+        <dl>
+          <div><dt data-t="nb_admit"></dt><dd>16.4%</dd></div>
+          <div><dt data-t="nb_sat"></dt><dd>1370–1530</dd></div>
+          <div><dt data-t="nb_act"></dt><dd>32–34</dd></div>
+          <div><dt data-t="nb_gpa"></dt><dd>3.9</dd></div>
+        </dl>
+        <div class="nb-src"><span data-t="nb_src"></span><a href="https://obp.umich.edu/wp-content/uploads/pubdata/cds/cds_2025-26_umaa.pdf" target="_blank" rel="noopener" data-t="nb_pdf"></a></div>
+      </div>
+      <p class="nb-cap"><span data-t="nb_real"></span> <a href="schools/" data-t="land_schools_link"></a></p>
     </div>
-  </section>
-  <section class="closing">
-    <h2 data-t="land_end_h"></h2>
-    <div class="cta"><button class="btn" data-signup data-role="student" data-t="land_student"></button><button class="btn ghost" data-signup data-role="counselor" data-t="land_counselor"></button><button class="btn ghost" data-try data-t="land_try"></button></div>
-    <p class="muted" data-t="land_end_note"></p>
-    <p><a href="schools/" data-t="land_schools_link"></a></p>
-  </section>
+  </div>
+
+  <div class="nb-sec">
+    <div class="nb-wrap nb-two">
+      <div><h3 data-t="nb_ah_h"></h3><p data-t="nb_ah"></p></div>
+      <div><h3 data-t="nb_dl_h"></h3><p data-t="nb_dl"></p></div>
+    </div>
+  </div>
+
+  <div class="nb-sec">
+    <div class="nb-wrap">
+      <h2 data-t="nb_priv_h"></h2>
+      <ul class="nb-priv"><li data-t="nb_priv1"></li><li data-t="nb_priv2"></li><li data-t="nb_priv3"></li></ul>
+    </div>
+  </div>
+
+  <div class="nb-sec">
+    <div class="nb-wrap">
+      <h2 data-t="nb_end_h"></h2>
+      <button class="btn nb-main" data-try data-t="land_try"></button>
+    </div>
+  </div>
 </div>
 <main>
   <div id="storeWarn" class="note" hidden data-t="store_warn"></div>
@@ -527,6 +558,6 @@ dialog { border:1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
 </dialog>
 
 <footer><span data-t="footer"></span> · <a href="privacy.html">개인정보처리방침 · Privacy</a> · <a href="terms.html">서비스 약관 · Terms</a></footer>
-<script type="module" src="app.js?v=studio-live-20261207"></script>
+<script type="module" src="app.js?v=notebook-20261210"></script>
 </body>
 </html>
