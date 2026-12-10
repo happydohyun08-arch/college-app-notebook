@@ -8,7 +8,7 @@
 <style>
 :root{
   --paper:#FFFFFF; --card:#FFFFFF; --ink:#1F2328; --muted:#5F6368; --faint:#8E9196; --line:#E4E5E7;
-  --mark:#F1E3A0; --fix:#CFE3F5;
+  --mark:#F1E3A0; --y1:#F8EAAE; --y2:#F4DF85; --y3:#EBC93E; --b1:#DCE8F7; --b2:#BFD7F3; --b3:#92BBEA;
   --reach:#c9341f; --target:#1F2328; --safety:#1d8a3a;
   --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
 }
@@ -45,12 +45,14 @@ h1{font:700 44px/1.3 var(--sans);letter-spacing:-.03em;margin:0 0 20px}
 .essay .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--faint);margin-bottom:14px}
 .essay .meta b{color:var(--ink);font-weight:600}
 .essay .text{font:400 17px/1.8 Georgia,"Times New Roman",serif;margin:0}
-.hl{background:linear-gradient(transparent 38%,var(--mark) 38%,var(--mark) 92%,transparent 92%);padding:0 2px}
-.wv{background:linear-gradient(transparent 38%,var(--fix) 38%,var(--fix) 92%,transparent 92%);padding:0 2px}
+.hl{background:linear-gradient(transparent 38%,var(--hl) 38%,var(--hl) 92%,transparent 92%);padding:0 2px}
+.y1{--hl:var(--y1)}.y2{--hl:var(--y2)}.y3{--hl:var(--y3)}.b1{--hl:var(--b1)}.b2{--hl:var(--b2)}.b3{--hl:var(--b3)}
+.scale{display:flex;align-items:center;gap:3px;margin-top:14px;font-size:12px;color:var(--faint)}
+.scale i{width:18px;height:10px;background:var(--hl)}
+.scale span:first-child{margin-right:6px}.scale span:last-child{margin-left:6px}
 .notes{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:12px}
 .note{display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14px;line-height:1.55}
-.note i{display:block;width:14px;height:14px;margin-top:4px;background:var(--mark)}
-.note i.fixmark{background:var(--fix)}
+.note i{display:block;width:14px;height:14px;margin-top:4px;background:var(--hl)}
 .note b{font-weight:600}
 .note span{color:var(--muted)}
 
@@ -140,10 +142,11 @@ footer a{color:var(--muted)}
 
       <figure class="essay" style="margin:0" aria-label="에세이 피드백 예시">
         <div class="meta"><span>에세이 초안 · 예시</span><span>총점 <b>72</b> / 100</span></div>
-        <p class="text">I couldn't get it right for weeks. <span class="hl">I timed myself, watched videos, and finally asked her to talk me through it.</span> <span class="wv">After that, things were different.</span></p>
+        <p class="text"><span class="hl y1">I couldn&#39;t get it right for weeks.</span> <span class="hl y3">I timed myself, watched videos, and finally asked her to talk me through it.</span> <span class="hl b3">After that, things were different.</span></p>
+        <div class="scale" aria-hidden="true"><span>잘 쓴 문장</span><i class="y3"></i><i class="y2"></i><i class="y1"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i><span>고칠 문장</span></div>
         <div class="notes">
-          <div class="note"><i></i><div><b>구체성 17 / 20</b><br><span>한 일을 순서대로 적어 장면이 구체적입니다.</span></div></div>
-          <div class="note"><i class="fixmark"></i><div><b>자기 성찰 12 / 20</b><br><span>이후 달라진 점을 행동으로 보여 주세요.</span></div></div>
+          <div class="note"><i class="y3"></i><div><b>구체성 17 / 20</b><br><span>한 일을 순서대로 적어 장면이 구체적입니다.</span></div></div>
+          <div class="note"><i class="b3"></i><div><b>자기 성찰 12 / 20</b><br><span>이후 달라진 점을 행동으로 보여 주세요.</span></div></div>
         </div>
       </figure>
     </div>
@@ -152,7 +155,7 @@ footer a{color:var(--muted)}
   <section>
     <div class="wrap">
       <h2>에세이 피드백</h2>
-      <p class="lead">5개 항목을 20점씩 평가하고, 점수마다 근거 문장을 표시합니다. 노란색은 근거, 하늘색은 수정 제안입니다. AI가 글을 대신 쓰지는 않습니다.</p>
+      <p class="lead">5개 항목을 20점씩 평가하고, 점수마다 근거 문장을 표시합니다. 잘 쓴 문장일수록 진한 노랑, 고칠 문장일수록 진한 파랑으로 칠합니다. AI가 글을 대신 쓰지는 않습니다.</p>
       <div class="crit">
         <div><b>질문 적합성</b><span>프롬프트가 묻는 것에 답했는지</span></div>
         <div><b>구체성</b><span>장면과 행동이 보이는지</span></div>
