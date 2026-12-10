@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>원서 노트 · 디자인 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --paper:#FBF9F4; --card:#FFFFFF; --ink:#1F2328; --muted:#66645E; --faint:#9A978F; --line:#E6E1D6;
+  --mark:#F6E27A; --fix:#C99A00;
+  --reach:#c9341f; --target:#1F2328; --safety:#1d8a3a;
+  --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",Georgia,serif;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+.demo-bar{background:var(--ink);color:var(--paper);font-size:13px;text-align:center;padding:8px 16px}
+.demo-bar a{text-decoration:underline}
+
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{font:700 19px/1 var(--serif);letter-spacing:-.01em}
+header nav{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:14px}
+header nav a{text-decoration:none;color:var(--muted)}
+header nav a:hover{color:var(--ink)}
+
+.btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;font-size:15px;font-weight:600;padding:12px 20px;border-radius:6px;border:1px solid var(--ink)}
+.btn:hover{background:#000}
+.btn.small{font-size:13px;padding:7px 12px}
+header nav .btn{color:var(--paper)}
+
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding-top:72px;padding-bottom:88px}
+h1{font:700 44px/1.25 var(--serif);letter-spacing:-.02em;margin:0 0 20px}
+.hero p.sub{font-size:18px;color:var(--muted);margin:0 0 28px;max-width:30em}
+.hero .alt{font-size:14px;color:var(--muted);margin:14px 0 0}
+.hero .alt a{color:var(--ink)}
+.hero .fine{font-size:13px;color:var(--faint);margin:6px 0 0}
+
+.essay{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:28px 28px 24px;box-shadow:0 1px 0 var(--line)}
+.essay .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--faint);margin-bottom:14px}
+.essay .meta b{color:var(--ink);font-weight:600}
+.essay .text{font:400 17px/1.8 Georgia,"Times New Roman",serif;margin:0}
+.hl{background:linear-gradient(transparent 38%,var(--mark) 38%,var(--mark) 92%,transparent 92%);padding:0 2px}
+.wv{text-decoration:underline wavy var(--fix);text-decoration-thickness:1.5px;text-underline-offset:5px}
+.notes{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:12px}
+.note{display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14px;line-height:1.55}
+.note i{display:block;width:14px;height:14px;margin-top:4px;background:var(--mark)}
+.note i.fixmark{background:none;border-bottom:2px dashed var(--fix);height:10px}
+.note b{font-weight:600}
+.note span{color:var(--muted)}
+
+section{padding:80px 0;border-top:1px solid var(--line)}
+h2{font:700 30px/1.35 var(--serif);letter-spacing:-.015em;margin:0 0 14px;max-width:22em}
+section p.lead{color:var(--muted);font-size:17px;margin:0 0 32px;max-width:36em}
+
+.crit{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.crit div{padding:18px 16px;border-left:1px solid var(--line)}
+.crit div:first-child{border-left:0}
+.crit b{display:block;font-size:15px;margin-bottom:4px}
+.crit span{font-size:13px;color:var(--muted);line-height:1.5;display:block}
+
+.school{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.school .head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.school .head b{font-size:17px}
+.school .head span{font-size:13px;color:var(--muted)}
+.school dl{display:grid;grid-template-columns:repeat(4,1fr);margin:0}
+.school dl div{padding:18px 22px;border-left:1px solid var(--line)}
+.school dl div:first-child{border-left:0}
+.school dt{font-size:12px;color:var(--muted);margin-bottom:4px}
+.school dd{margin:0;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.school .src{padding:12px 22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.school .src a{color:var(--ink)}
+.cap{font-size:13px;color:var(--faint);margin:10px 0 0}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.two h3{font:700 21px/1.4 var(--serif);margin:0 0 8px}
+.two p{margin:0;color:var(--muted)}
+
+.priv ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;max-width:40em}
+.priv li{display:grid;grid-template-columns:22px 1fr;gap:10px}
+.priv li::before{content:"✓";font-weight:700}
+
+.end{text-align:left}
+.end h2{margin-bottom:22px}
+
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color:var(--faint)}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;gap:40px;padding-top:48px;padding-bottom:64px}
+  h1{font-size:34px} h2{font-size:25px}
+  .crit{grid-template-columns:1fr 1fr}
+  .crit div{border-left:0;border-top:1px solid var(--line)}
+  .crit div:nth-child(-n+2){border-top:0}
+  .crit div:nth-child(even){border-left:1px solid var(--line)}
+  .school dl{grid-template-columns:1fr 1fr}
+  .school dl div{border-left:0;border-top:1px solid var(--line)}
+  .school dl div:nth-child(-n+2){border-top:0}
+  .school dl div:nth-child(even){border-left:1px solid var(--line)}
+  .two{grid-template-columns:1fr;gap:32px}
+  header nav a.hide-sm{display:none}
+  section{padding:60px 0}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">디자인 시안입니다. 버튼은 지금 서비스로 연결돼요. <a href="index.html">지금 서비스 보기</a></div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="notebook-demo.html" aria-label="원서 노트">
+      <svg width="24" height="30" viewBox="0 0 44 52" aria-hidden="true"><rect x="4" y="2" width="36" height="48" rx="3" fill="none" stroke="#1F2328" stroke-width="3.5"/><line x1="11" y1="2" x2="11" y2="50" stroke="#1F2328" stroke-width="2.5"/><rect x="16" y="18" width="20" height="9" fill="#F6E27A"/><line x1="17" y1="22.5" x2="35" y2="22.5" stroke="#1F2328" stroke-width="2.5"/><line x1="17" y1="33" x2="30" y2="33" stroke="#1F2328" stroke-width="2.5"/></svg>
+      <b>원서 노트</b>
+    </a>
+    <nav>
+      <a class="hide-sm" href="recommendation-demo.html">맞춤 대학 찾기</a>
+      <a class="hide-sm" href="index.html">로그인</a>
+      <a class="btn small" href="index.html">써 보기</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>원서 준비할 게 많을 때<br>펼쳐 두는 노트</h1>
+        <p class="sub">Common App에 넣을 활동과 수상, 학교별 마감일, 에세이 초안을 한곳에 적어 둡니다. 에세이를 넣으면 점수와 함께, 그 점수가 어느 문장 때문에 나왔는지도 보여 줘요.</p>
+        <a class="btn" href="index.html">로그인 없이 써 보기</a>
+        <p class="alt">이미 쓰고 있다면 <a href="index.html">학생 로그인</a> · <a href="index.html">카운슬러 로그인</a></p>
+        <p class="fine">무료예요. 만 14세 이상이면 쓸 수 있어요.</p>
+      </div>
+
+      <figure class="essay" style="margin:0" aria-label="에세이 피드백 예시">
+        <div class="meta"><span>에세이 초안 · 예시</span><span>총점 <b>72</b> / 100</span></div>
+        <p class="text">I couldn't get it right for weeks. <span class="hl">I timed myself, watched videos, and finally asked her to talk me through it.</span> <span class="wv">After that, things were different.</span></p>
+        <div class="notes">
+          <div class="note"><i></i><div><b>구체성 17 / 20</b><br><span>직접 해 본 일을 순서대로 적어서 장면이 보여요.</span></div></div>
+          <div class="note"><i class="fixmark"></i><div><b>자기 성찰 12 / 20</b><br><span>무엇이 달라졌는지 행동으로 한 문장 더 보여 주세요.</span></div></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>에세이를 넣으면, 근거가 된 문장에 줄이 그어져요.</h2>
+      <p class="lead">다섯 항목을 20점씩 봅니다. 노란 줄은 점수의 근거, 물결선은 고쳐 볼 곳이에요. 고치는 건 직접 하세요. 대신 써 주지는 않아요.</p>
+      <div class="crit">
+        <div><b>질문 적합성</b><span>프롬프트가 묻는 것에 답했는지</span></div>
+        <div><b>구체성</b><span>장면과 행동이 보이는지</span></div>
+        <div><b>자기 성찰</b><span>경험 뒤에 무엇을 알게 됐는지</span></div>
+        <div><b>구성</b><span>문단이 자연스럽게 이어지는지</span></div>
+        <div><b>문장</b><span>읽기 쉽고 정확한지</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>학교 숫자에는 출처를 붙였어요.</h2>
+      <p class="lead">2,370개 대학의 합격률, SAT·ACT 범위, 평균 GPA를 미국 교육부 자료(IPEDS)와 각 학교가 공개한 Common Data Set에서 가져왔어요. 내 성적을 넣으면 Reach·Target·Safety로 나눠 볼 수 있어요. 참고용이고, 합격을 예측하지는 않아요.</p>
+      <div class="school">
+        <div class="head"><b>University of Michigan-Ann Arbor</b><span>Ann Arbor, MI · 공립</span></div>
+        <dl>
+          <div><dt>합격률</dt><dd>16.4%</dd></div>
+          <div><dt>SAT 중간 50%</dt><dd>1370–1530</dd></div>
+          <div><dt>ACT 중간 50%</dt><dd>32–34</dd></div>
+          <div><dt>평균 GPA</dt><dd>3.9</dd></div>
+        </dl>
+        <div class="src"><span>출처: Common Data Set 2025-26</span><a href="https://obp.umich.edu/wp-content/uploads/pubdata/cds/cds_2025-26_umaa.pdf" target="_blank" rel="noopener">원문 PDF 열기 ↗</a></div>
+      </div>
+      <p class="cap">서비스에 들어 있는 실제 자료 한 줄이에요.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two">
+      <div>
+        <h3>활동 10개, 수상 5개</h3>
+        <p>Common App과 같은 칸, 같은 글자 수 제한으로 적어요. 희망 전공에 맞춰 어떤 순서로 둘지 AI가 제안해요.</p>
+      </div>
+      <div>
+        <h3>학교별 마감일</h3>
+        <p>학교마다 전형과 마감일, D-day, 제출했는지와 결과를 한 화면에서 봐요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="priv">
+    <div class="wrap">
+      <h2>내 글은 나만 봐요.</h2>
+      <ul>
+        <li>서버에 저장한 자료는 Google 로그인으로 본인 확인을 해야 열려요.</li>
+        <li>카운슬러는 내가 공유하겠다고 한 것만 볼 수 있어요.</li>
+        <li>AI 버튼을 누르고 동의할 때만 글이 AI 회사로 보내져요. 광고나 판매에는 쓰지 않아요.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="wrap">
+      <h2>써 보는 데 로그인은 필요 없어요.</h2>
+      <a class="btn" href="index.html">로그인 없이 써 보기</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>원서 노트 · 입시 결과를 보장하지 않는 참고용 도구예요.</span>
+    <a href="privacy.html">개인정보처리방침</a>
+    <a href="terms.html">서비스 약관</a>
+  </div>
+</footer>
+</body>
+</html>
