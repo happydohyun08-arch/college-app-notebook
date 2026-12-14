@@ -74,13 +74,19 @@ export function classify(st, sc) {
   return { label: "Target", reasons };
 }
 
-/** "2026-11-01" 같은 날짜까지 남은 날. 오늘이면 "D-day", 지났으면 "D+3". */
-export function dday(dateStr, today = new Date()) {
+/** "2026-11-01" 같은 날짜까지 남은 일수 (숫자). 날짜 형식이 아니면 null. */
+export function daysUntil(dateStr, today = new Date()) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr ?? "");
-  if (!m) return "";
+  if (!m) return null;
   const target = new Date(+m[1], +m[2] - 1, +m[3]);
   const t0 = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-  const d = Math.round((target - t0) / 86400000);
+  return Math.round((target - t0) / 86400000);
+}
+
+/** "2026-11-01" 같은 날짜까지 남은 날. 오늘이면 "D-day", 지났으면 "D+3". */
+export function dday(dateStr, today = new Date()) {
+  const d = daysUntil(dateStr, today);
+  if (d == null) return "";
   return d === 0 ? "D-day" : d > 0 ? `D-${d}` : `D+${-d}`;
 }
 
@@ -208,10 +214,20 @@ export const signinSteps = ({ signedUp, signedIn }) => [...(signedUp ? [] : ["co
 // 드라이브를 불러온 뒤 열 역할: 이번에 누른 역할. 안 눌렀으면(자동 로그인) 저장된 역할 그대로.
 export const roleAfterSignin = (picked, d) => (ROLES.includes(picked) ? picked : roleOf(d));
 export const roleOf = (d) => (d?.role === "counselor" ? "counselor" : "student");
-const COUNSELOR_TABS = ["class", "about", "backup"]; // 카운슬러는 학생용 탭(내 정보·활동·학교·지원 목록·에세이)을 안 본다
+const COUNSELOR_TABS = ["class", "about", "backup"]; // 카운슬러는 학생용 탭(홈·내 정보·활동·학교·지원 목록·에세이)을 안 본다
 export const tabVisible = (role, tab) => role !== "counselor" || COUNSELOR_TABS.includes(tab);
 /** 가입 직후·역할을 바꾼 뒤 처음 여는 탭. */
-export const homeTab = (role) => (role === "counselor" ? "class" : "profile");
+export const homeTab = (role) => (role === "counselor" ? "class" : "home");
+
+/** 학생 온보딩 3단계(내 정보·학교 3곳·첫 에세이) 완료 여부. */
+export function setupProgress(d) {
+  const p = d?.profile ?? {};
+  const hasProfile = ["gpa", "sat", "act"].some((k) => Number(p[k]) > 0) || Boolean(String(p.major ?? "").trim());
+  const hasApps = (d?.apps?.length ?? 0) >= 3;
+  const hasEssay = (d?.essays?.length ?? 0) >= 1;
+  const steps = [hasProfile, hasApps, hasEssay];
+  return { steps, done: steps.filter(Boolean).length, total: 3 };
+}
 // 로그아웃 창의 드라이브 상태: 올리다 실패 / 드라이브와 같음 / 이 기기에만 있음
 export const outSaveState = ({ savedAt = "", syncedAt = "", err = "" }) => (err ? "failed" : savedAt && savedAt === syncedAt ? "saved" : "local");
 
@@ -264,6 +280,7 @@ export function loadData(raw) {
     })).map(migrateApp),
     essays: arr(o.essays).map((e) => ({
       id: id(e?.id), kind: ESSAY_KINDS.includes(e?.kind) ? e.kind : "", title: s(e?.title, 200), college: s(e?.college, 200), prompt: s(e?.prompt, 2000), text: s(e?.text, 8000), done: e?.done === true,
+      resolved: Array.isArray(e?.resolved) ? [...new Set(e.resolved.map((x) => s(x, 24)).filter(Boolean))].slice(0, 100) : [],
       lastEval: e?.lastEval && typeof e.lastEval === "object" && !Array.isArray(e.lastEval) ? { ...e.lastEval, tr: cleanTr(e.lastEval.tr) } : null,
     })),
   };

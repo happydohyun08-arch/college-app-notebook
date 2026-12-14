@@ -1,5 +1,5 @@
-import { buildSnapshot, parseSnapshot, localizeEval, localizeOrder, SCHOOL_FIELDS, matchesSchoolField, classify, addEstimates, dday, loadData, signedUp, syncPlan, TERMS_VERSION, roleOf, outSaveState, signinSteps, roleAfterSignin, tabVisible, homeTab, wordCheck, essayKind, ESSAY_KINDS, newApp, addAppOnce, STATUSES, CHECK_ITEMS, CHECK_STATES, appProgress, readyCount, findSchool, itemGroups, studentSummary, totalHours, MAX_ACTIVITIES, MAX_HONORS, buildHighlights, highlightTone } from "./logic.js?v=notebook-20261214b";
-import { STR, ACTIVITY_TYPES, GRADES, RECOGNITION } from "./i18n.js?v=notebook-20261214c";
+import { buildSnapshot, parseSnapshot, localizeEval, localizeOrder, SCHOOL_FIELDS, matchesSchoolField, classify, addEstimates, daysUntil, dday, loadData, signedUp, syncPlan, TERMS_VERSION, roleOf, outSaveState, signinSteps, roleAfterSignin, tabVisible, homeTab, setupProgress, wordCheck, essayKind, ESSAY_KINDS, newApp, addAppOnce, STATUSES, CHECK_ITEMS, CHECK_STATES, appProgress, readyCount, findSchool, itemGroups, studentSummary, totalHours, MAX_ACTIVITIES, MAX_HONORS, buildHighlights, highlightTone } from "./logic.js?v=notebook-20261214d";
+import { STR, ACTIVITY_TYPES, GRADES, RECOGNITION } from "./i18n.js?v=notebook-20261214d";
 
 // Worker 주소. 바꾸면 worker/wrangler.toml의 ALLOWED_ORIGIN도 사이트 주소와 맞아야 한다.
 const WORKER_URL = "https://college-essay-eval.personalcollegemanager.workers.dev";
@@ -31,6 +31,8 @@ function save(stamp = true) {
     if (stamp) data.savedAt = new Date().toISOString();
     localStorage.setItem(KEY, JSON.stringify(data));
     $("#storeWarn").hidden = true;
+    renderSidebarMeta();
+    if (tab === "home") renderHome();
     if (stamp) cloudQueue();
   } catch {
     $("#storeWarn").hidden = false;
@@ -55,12 +57,7 @@ function toggleLang() {
   data.lang = lang;
   window.displayPreferences.setLang(lang);
   if (data.ageOk) save(); // 노트 자료는 나이 확인 뒤에만 저장한다
-  const headEl = $("header");
-if (headEl && typeof ResizeObserver === "function") {
-  new ResizeObserver(() => document.documentElement.style.setProperty("--head-h", `${headEl.offsetHeight}px`)).observe(headEl);
-}
-
-applyLang();
+  applyLang();
 }
 $("#langBtn").addEventListener("click", toggleLang);
 
@@ -82,12 +79,52 @@ $("#themeBtn").addEventListener("click", () => {
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paintThemeBtn);
 
 // ---------- 탭 ----------
-let tab = roleOf(data) === "counselor" ? "class" : "about"; // 카운슬러는 바로 카운슬러 탭으로
+let tab = homeTab(roleOf(data)); // 학생은 홈, 카운슬러는 카운슬러 탭으로
+function renderSidebarMeta() {
+  const actN = data.activities.length + data.honors.length;
+  const navAct = $("#navActN");
+  navAct.hidden = actN === 0;
+  navAct.textContent = String(actN);
+  const urgentN = data.apps.filter((a) => {
+    if (a.status !== "prep") return false;
+    const d = daysUntil(a.deadline);
+    return d != null && d <= 7;
+  }).length;
+  const navApps = $("#navAppsN");
+  navApps.hidden = data.apps.length === 0;
+  navApps.classList.toggle("hot", urgentN > 0);
+  navApps.textContent = String(urgentN > 0 ? urgentN : data.apps.length);
+  const navEssays = $("#navEssaysN");
+  navEssays.hidden = data.essays.length === 0;
+  navEssays.textContent = String(data.essays.length);
+  const sp = setupProgress(data);
+  $("#setupTxt").textContent = sp.done === sp.total ? t("setup_done") : t("setup_prog").replace("{n}", sp.done);
+  $("#setupBar").style.width = `${Math.round((sp.done / sp.total) * 100)}%`;
+}
+function renderHome() {
+  if (!schools && data.apps.length) loadSchools().then(() => tab === "home" && renderHome(), () => {});
+  const byDl = [...data.apps].filter((a) => a.status === "prep" && daysUntil(a.deadline) != null && daysUntil(a.deadline) >= 0)
+    .sort((a, b) => a.deadline.localeCompare(b.deadline));
+  const nxt = byDl[0];
+  $("#homeNextDl").textContent = nxt ? dday(nxt.deadline) : "–";
+  $("#homeNextSchool").textContent = nxt ? (nxt.school || t("school_ph")) : "";
+  const { ready, total } = readyCount(data.apps, data.essays, schools);
+  $("#homeReadyN").textContent = total ? `${ready} / ${total}` : "–";
+  $("#homeEssayN").textContent = String(data.essays.length);
+  const sp = setupProgress(data);
+  $("#homeStepTxt").textContent = `${sp.done} / ${sp.total}`;
+  sp.steps.forEach((done, i) => $(`#stepRow${i}`).classList.toggle("done", done));
+}
+$("#stepGo0").addEventListener("click", () => showTab("profile"));
+$("#stepGo1").addEventListener("click", () => showTab("schools"));
+$("#stepGo2").addEventListener("click", () => showTab("essays"));
+
 function showTab(id) {
   const role = roleOf(data);
   if (!tabVisible(role, id)) id = homeTab(role); // 카운슬러는 학생용 탭을 열 수 없다
   tab = id;
   for (const b of document.querySelectorAll("#tabs button")) b.toggleAttribute("data-role-off", !tabVisible(role, b.dataset.tab));
+  for (const g of document.querySelectorAll('#tabs [data-grp="student"]')) g.toggleAttribute("data-role-off", role === "counselor");
   $("#clStudent").toggleAttribute("data-role-off", role === "counselor"); // 클래스 참여는 학생만
   $("#roleNow").textContent = t(`role_now_${role}`);
   $("#roleSwitch").textContent = t(role === "counselor" ? "role_to_student" : "role_to_counselor");
@@ -95,12 +132,17 @@ function showTab(id) {
   $("#modeBtn").title = t(role === "counselor" ? "role_to_student" : "role_to_counselor");
   for (const b of document.querySelectorAll("#tabs button")) b.setAttribute("aria-current", String(b.dataset.tab === id));
   for (const s of document.querySelectorAll("main > section")) s.hidden = s.id !== id;
+  renderSidebarMeta();
+  if (id === "home") renderHome();
   if (id === "schools") renderSchools();
   if (id === "apps") renderApps();
   if (id === "class") { gdScript(); renderClass(); }
   if (id === "backup") gdScript(); // 드라이브 가져오기 버튼을 누를 때 팝업이 막히지 않도록 미리 불러 둔다
 }
-$("#tabs").addEventListener("click", (e) => e.target.dataset.tab && showTab(e.target.dataset.tab));
+$("#tabs").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-tab]");
+  if (btn) showTab(btn.dataset.tab);
+});
 
 // ---------- 시작 페이지와 가입 (약관 동의) ----------
 // 가입 = 서버 계정이 아니라 이 브라우저에 내 노트를 만드는 것. 동의 전에는 아무것도 저장하지 않는다.
@@ -282,7 +324,7 @@ function itemHead(i, title, list, rerender) {
 
 // ---------- 활동 (Common App 10개) ----------
 function renderActivities() {
-  $("#actList").replaceChildren(...data.activities.map((a, i) => {
+  $("#actList").replaceChildren(...(data.activities.length ? data.activities.map((a, i) => {
     const head = itemHead(i, [a.position, a.org].filter(Boolean).join(" · "), data.activities, renderActivities);
     const retitle = () => (head.querySelector("b").textContent = [a.position, a.org].filter(Boolean).join(" · ") || t("empty"));
     const num = (k, max) => el("input", { type: "number", min: 0, max, value: a[k], oninput: (e) => { a[k] = e.target.value; save(); } });
@@ -299,7 +341,7 @@ function renderActivities() {
         el("div", {}, el("label", { textContent: t("a_hours") }), num("hours", 168)),
         el("div", {}, el("label", { textContent: t("a_weeks") }), num("weeks", 52))),
       el("label", { className: "check" }, el("input", { type: "checkbox", checked: a.college, onchange: (e) => { a.college = e.target.checked; save(); } }), t("a_college")));
-  }));
+  }) : [el("p", { className: "muted", textContent: t("act_empty") })]));
   $("#actCount").textContent = `${data.activities.length} / ${MAX_ACTIVITIES}`;
   $("#addAct").disabled = data.activities.length >= MAX_ACTIVITIES;
 }
@@ -312,13 +354,13 @@ $("#addAct").addEventListener("click", () => {
 
 // ---------- 수상 (Common App 5개) ----------
 function renderHonors() {
-  $("#honList").replaceChildren(...data.honors.map((h, i) => {
+  $("#honList").replaceChildren(...(data.honors.length ? data.honors.map((h, i) => {
     const head = itemHead(i, h.title, data.honors, renderHonors);
     return el("div", { className: "card item" }, head,
       textField(h, "title", 100, "h_title", () => (head.querySelector("b").textContent = h.title || t("empty"))),
       el("label", { textContent: t("h_grades") }), chips(h, "grades", GRADES),
       el("label", { textContent: t("h_level") }), chips(h, "levels", RECOGNITION));
-  }));
+  }) : [el("p", { className: "muted", textContent: t("hon_empty") })]));
   $("#honCount").textContent = `${data.honors.length} / ${MAX_HONORS}`;
   $("#addHon").disabled = data.honors.length >= MAX_HONORS;
 }
@@ -636,80 +678,147 @@ async function renderSchools() {
     el("td", {}, el("button", { className: "btn ghost mini", textContent: t("add_to_list"), onclick: () => addApp(sc.name, sc.id) })))));
 }
 
-// ---------- 지원 목록 ----------
+// ---------- 지원 목록 (D-day 카드 + 목록/보드 + 서류 체크리스트 통합) ----------
+let appsView = "list";
+const openApps = new Set();
+let focusAppId = null;
+
 function addApp(school = "", schoolId = "") {
-  data.apps.push(newApp(school, schoolId));
+  const a = newApp(school, schoolId);
+  data.apps.push(a);
+  if (!school) { openApps.add(a.id); focusAppId = a.id; }
   save();
   showTab("apps");
 }
 $("#addApp").addEventListener("click", () => addApp());
+$("#appsViewSeg").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-view]");
+  if (!b) return;
+  appsView = b.dataset.view;
+  for (const x of document.querySelectorAll("#appsViewSeg button")) x.setAttribute("aria-pressed", String(x === b));
+  renderApps();
+});
 
-function renderApps() {
-  const sorted = [...data.apps].sort((a, b) => (a.deadline || "9999").localeCompare(b.deadline || "9999"));
-  $("#appRows").replaceChildren(...sorted.map((a) => {
-    // 학교 이름을 고치면 목록에서 고른 학교 id는 버린다 (이름으로 다시 찾는다).
-    const set = (k, rerender) => (e) => { a[k] = e.target.value; if (k === "school") a.schoolId = ""; save(); rerender ? renderApps() : renderTracker(); };
-    return el("tr", {},
-      el("td", {}, el("input", { value: a.school, placeholder: t("school_ph"), oninput: set("school") })),
-      el("td", {}, select(ROUNDS, a.round, set("round"), (o) => (o === "other" ? t("round_other") : o))),
-      el("td", {}, el("input", { type: "date", value: a.deadline, onchange: set("deadline", true) })),
-      el("td", {}, el("span", { className: "tag", textContent: a.status === "prep" ? dday(a.deadline) : "" })),
-      el("td", {}, select(STATUSES, a.status, set("status", true), (o) => t(`st_${o}`))),
-      el("td", {}, el("button", { className: "btn ghost mini", textContent: t("del"), onclick: () => { data.apps = data.apps.filter((x) => x !== a); save(); renderApps(); } })));
-  }));
-  renderTracker();
-}
-
-// 준비 현황: 학교마다 서류 체크리스트 + 그 학교 보충 에세이(에세이 탭과 같은 자료).
-function renderTracker() {
-  // 학교 요건(reqs)을 쓰려면 학교 목록이 필요하다. 아직 없으면 기본 목록으로 먼저 그리고, 받으면 다시 그린다.
-  if (!schools) loadSchools().then(() => tab === "apps" && renderTracker(), () => {});
-  const sorted = [...data.apps].sort((a, b) => (a.deadline || "9999").localeCompare(b.deadline || "9999"));
-  const { ready, total } = readyCount(data.apps, data.essays, schools);
-  $("#trackTotal").textContent = t("tr_total").replace("{r}", ready).replace("{n}", total);
+function appCardEl(a) {
+  const sc = findSchool(schools, a), reqs = sc?.reqs;
+  const known = reqs && Object.entries(reqs).some(([k, v]) => v != null && k !== "source_url" && k !== "as_of");
+  const p = appProgress(a, data.essays, sc);
   const name = (e, n) => e.title || e.prompt.slice(0, n) || t("new_essay");
-  $("#trackList").replaceChildren(...sorted.map((a) => {
-    const sc = findSchool(schools, a), reqs = sc?.reqs;
-    const known = reqs && Object.entries(reqs).some(([k, v]) => v != null && k !== "source_url" && k !== "as_of");
-    const p = appProgress(a, data.essays, sc);
-    const left = [...p.missing.map((k) => t(`ck_${k}`)), ...p.suppLeft.map((e) => `${t("tr_supp")}: ${name(e, 40)}`)];
+  const left = [...p.missing.map((k) => t(`ck_${k}`)), ...p.suppLeft.map((e) => `${t("tr_supp")}: ${name(e, 40)}`)];
+  const n = daysUntil(a.deadline), live = a.status === "prep";
+  const cls = !live ? "done" : n != null && n <= 7 ? "hot" : n != null && n <= 30 ? "soon" : "";
+  const badgeTxt = live ? (dday(a.deadline) || "–") : t(`st_${a.status}`);
+  const pct = p.total ? Math.round((p.done / p.total) * 100) : 100;
+  const isOpen = openApps.has(a.id);
+  const titleB = el("b", { textContent: a.school || t("school_ph") });
+  const subTxt = el("small", { textContent: `${a.round === "other" ? t("round_other") : a.round} · ${a.deadline || t("apps_dl_none")}` });
+  const nextTxt = p.ready ? t("tr_ready") : `${t("apps_next_todo")}: ${left[0]}${left.length > 1 ? ` (+${left.length - 1})` : ""}`;
+
+  let drawer = null;
+  if (isOpen) {
     const row = ({ k }) => el("div", { className: "ckrow" },
       el("span", { textContent: t(`ck_${k}`) }),
-      select(CHECK_STATES, a.checks[k], (e) => { a.checks[k] = e.target.value; save(); renderTracker(); }, (o) => t(`cs_${o}`)));
+      select(CHECK_STATES, a.checks[k], (e) => { a.checks[k] = e.target.value; save(); renderApps(); }, (o) => t(`cs_${o}`)));
     const group = (need, h) => { const list = p.items.filter((i) => i.need === need); return list.length ? [el("h4", { textContent: h }), el("div", { className: "ckgrid" }, ...list.map(row))] : []; };
     const src = /^https:\/\//.test(reqs?.source_url ?? "") && el("a", { className: "mini", href: reqs.source_url, target: "_blank", rel: "noopener", textContent: `${t("tr_src")}${reqs.as_of ? ` (${t("tr_asof")} ${reqs.as_of})` : ""} ↗` });
     const supps = p.supps.map((e) => el("label", { className: "check" },
-      el("input", { type: "checkbox", checked: e.done, onchange: (ev) => { e.done = ev.target.checked; save(); renderEssays(); renderTracker(); } }),
+      el("input", { type: "checkbox", checked: e.done, onchange: (ev) => { e.done = ev.target.checked; save(); renderEssays(); renderApps(); } }),
       el("span", { textContent: `${name(e, 60)} · ${t(e.done ? "es_done" : e.text.trim() ? "es_draft" : "es_planned")}` })));
     const addSupp = el("button", { className: "btn ghost mini", textContent: t("tr_add_supp"), disabled: !a.school.trim(), onclick: () => {
-      data.essays.push({ id: crypto.randomUUID(), kind: "supplement", title: "", college: a.school.trim(), prompt: "", text: "", done: false, lastEval: null });
-      save(); renderEssays(); renderTracker();
+      data.essays.push({ id: crypto.randomUUID(), kind: "supplement", title: "", college: a.school.trim(), prompt: "", text: "", done: false, resolved: [], lastEval: null });
+      save(); renderEssays(); renderApps();
     } });
-    return el("div", { className: "track" },
-      el("div", { className: "row tr-head" },
-        el("b", { textContent: a.school || t("school_ph") }),
-        el("span", { className: "tag", textContent: a.status === "prep" ? dday(a.deadline) : t(`st_${a.status}`) }),
-        el("span", { className: "num muted", textContent: `${p.done} / ${p.total}` })),
-      el("div", { className: "meter" }, el("i", { style: `width:${p.total ? Math.round((p.done / p.total) * 100) : 100}%` })),
-      el("div", { className: "muted", textContent: p.ready ? t("tr_ready") : `${t("tr_left")}: ${left.join(", ")}` }),
-      el("details", {}, el("summary", { textContent: t("tr_edit") }),
-        known ? src : el("p", { className: "muted", textContent: t("tr_generic") }),
-        ...group("required", t("tr_req")), ...group("optional", t("tr_opt")),
-        el("p", { className: "muted", textContent: t("tr_aid_hint") }),
-        el("p", { className: "muted", textContent: p.supps.length ? t("tr_supp_h") : t("tr_no_supp") }),
-        ...supps, addSupp));
-  }));
+    const schoolInput = el("input", {
+      value: a.school, placeholder: t("school_ph"),
+      oninput: (e) => { a.school = e.target.value; a.schoolId = ""; titleB.textContent = a.school || t("school_ph"); save(); },
+      onchange: () => renderApps(),
+    });
+    if (focusAppId === a.id) schoolInput.dataset.focus = a.id;
+    drawer = el("div", { className: "app-drawer" },
+      el("div", { className: "app-edit" },
+        el("div", {}, el("label", { textContent: t("th_school") }), schoolInput),
+        el("div", {}, el("label", { textContent: t("th_round") }), select(ROUNDS, a.round, (e) => { a.round = e.target.value; save(); renderApps(); }, (o) => (o === "other" ? t("round_other") : o))),
+        el("div", {}, el("label", { textContent: t("th_deadline") }), el("input", { type: "date", value: a.deadline, onchange: (e) => { a.deadline = e.target.value; save(); renderApps(); } })),
+        el("div", {}, el("label", { textContent: t("th_status") }), select(STATUSES, a.status, (e) => { a.status = e.target.value; save(); renderApps(); }, (o) => t(`st_${o}`))),
+        el("button", { type: "button", className: "btn ghost mini", textContent: t("del"), onclick: () => { data.apps = data.apps.filter((x) => x !== a); openApps.delete(a.id); save(); renderApps(); } })),
+      known ? src : el("p", { className: "muted", textContent: t("tr_generic") }),
+      ...group("required", t("tr_req")), ...group("optional", t("tr_opt")),
+      el("p", { className: "muted", textContent: t("tr_aid_hint") }),
+      el("p", { className: "muted", textContent: p.supps.length ? t("tr_supp_h") : t("tr_no_supp") }),
+      ...supps, addSupp);
+  }
+
+  return el("div", { className: "app-card" },
+    el("div", { className: "app" },
+      el("div", { className: "nm" }, titleB, subTxt),
+      el("span", { className: `dd ${cls}`, textContent: badgeTxt }),
+      el("div", { className: "pg" },
+        el("div", { className: "bar6" }, el("i", { style: `width:${pct}%` })),
+        el("em", { textContent: `${p.done} / ${p.total}` }),
+        el("small", { textContent: nextTxt })),
+      el("button", { type: "button", className: "btn ghost mini act", textContent: t(isOpen ? "apps_close_btn" : "apps_open_btn"), ariaExpanded: String(isOpen),
+        onclick: () => { isOpen ? openApps.delete(a.id) : openApps.add(a.id); renderApps(); } })),
+    drawer);
+}
+
+function renderApps() {
+  if (!schools && data.apps.length) loadSchools().then(() => tab === "apps" && renderApps(), () => {});
+  $("#appsViewSeg").setAttribute("aria-label", t("apps_view_aria"));
+  const { ready, total } = readyCount(data.apps, data.essays, schools);
+  $("#trackTotal").textContent = total ? t("tr_total").replace("{r}", ready).replace("{n}", total) : "";
+  const box = $("#appView");
+  if (!data.apps.length) {
+    box.replaceChildren(el("div", { className: "fempty" },
+      el("b", { textContent: t("apps_empty_h") }),
+      el("span", { textContent: t("apps_empty_p") }),
+      el("div", { className: "row" },
+        el("button", { type: "button", className: "btn mini", textContent: `+ ${t("add_school")}`, onclick: () => addApp() }),
+        el("button", { type: "button", className: "btn ghost mini", textContent: t("apps_browse"), onclick: () => showTab("schools") }))));
+    return;
+  }
+  const byDl = [...data.apps].sort((a, b) => (a.deadline || "9999").localeCompare(b.deadline || "9999"));
+  if (appsView === "list") {
+    const ordered = [...byDl.filter((a) => a.status === "prep"), ...byDl.filter((a) => a.status !== "prep")];
+    box.replaceChildren(el("div", { className: "cards" }, ...ordered.map(appCardEl)));
+  } else {
+    const cols = [
+      { key: "board_prep", match: (a) => a.status === "prep" },
+      { key: "board_sent", match: (a) => a.status === "submitted" || a.status === "waiting" },
+      { key: "board_done", match: (a) => ["admitted", "denied", "waitlist"].includes(a.status) },
+    ];
+    box.replaceChildren(el("div", { className: "board" }, ...cols.map((c) => {
+      const list = byDl.filter(c.match);
+      return el("div", { className: "col" },
+        el("h4", {}, t(c.key), el("span", { textContent: String(list.length) })),
+        ...list.map(appCardEl));
+    })));
+  }
+  if (focusAppId) {
+    const inp = box.querySelector(`input[data-focus="${focusAppId}"]`);
+    focusAppId = null;
+    inp?.focus();
+  }
 }
 
 // ---------- 에세이 ----------
 function renderEssays() {
+  $("#esEmpty").hidden = data.essays.length > 0;
   $("#essayList").replaceChildren(...data.essays.map(essayCard));
 }
-$("#addEssay").addEventListener("click", () => {
-  data.essays.push({ id: crypto.randomUUID(), kind: "", title: "", college: "", prompt: "", text: "", done: false, lastEval: null });
+function addNewEssay(preset = {}) {
+  data.essays.push({ id: crypto.randomUUID(), kind: "", title: "", college: "", prompt: "", text: "", done: false, resolved: [], lastEval: null, ...preset });
   save();
   renderEssays();
-});
+}
+$("#addEssay").addEventListener("click", () => addNewEssay());
+for (const b of document.querySelectorAll("#esEmpty [data-tpl]")) {
+  b.addEventListener("click", () => {
+    const k = b.dataset.tpl;
+    if (k === "ps") addNewEssay({ kind: "ps" });
+    else if (k === "why") addNewEssay({ kind: "supplement", title: "Why Us" });
+    else addNewEssay({ kind: "supplement", title: t("tpl_act_title") });
+  });
+}
 
 function essayCard(es) {
   const count = el("span", { className: "muted" });
@@ -734,7 +843,7 @@ function essayCard(es) {
   };
   const college = field("college", "input", { onchange: syncApp });
   const kind = select(ESSAY_KINDS, essayKind(es), (e) => { es.kind = e.target.value; refresh(); save(); syncApp(); }, (o) => t(`ek_${o}`));
-  if (es.lastEval) showEval(result, es.lastEval, es.text);
+  if (es.lastEval) showEval(result, es.lastEval, es.text, es);
   const evalBtn = el("button", { className: "btn", textContent: t("eval_btn"), onclick: () => {
     if (!WORKER_URL) return void (result.textContent = t("no_server"));
     if (es.text.trim().length < 50) return void (result.textContent = t("need_essay"));
@@ -747,8 +856,9 @@ function essayCard(es) {
       result.textContent = t("evaluating");
       try {
         es.lastEval = { ...(await callWorker({ kind: "essay", essay_kind: essayKind(es), essay: es.text, prompt: es.prompt, college: es.college })), at: new Date().toISOString() };
+        es.resolved = [];
         save();
-        showEval(result, es.lastEval, es.text);
+        showEval(result, es.lastEval, es.text, es);
       } catch (e) {
         result.textContent = e.message;
       } finally {
@@ -771,87 +881,200 @@ function essayCard(es) {
 }
 
 // 인용 + 몇 번째 문단인지(서버가 원문에서 찾은 위치) + 원문에 없으면 경고.
-const quoteBox = (q) => [
-  el("blockquote", { textContent: `${Number.isInteger(q.para) ? `[${t("para")} ${q.para}] ` : ""}"${String(q.quote ?? "")}"` }),
-  q.quote_found === false ? el("div", { className: "muted", textContent: t("quote_missing") }) : null,
-];
-function showEval(box, raw, essayText = "") {
+const quoteText = (q) => `${Number.isInteger(q.para) ? `[${t("para")} ${q.para}] ` : ""}"${String(q.quote ?? "")}"`;
+
+function showEval(box, raw, essayText = "", es = null) {
   const ev = localizeEval(raw, lang);
   const crit = Array.isArray(ev.criteria) ? ev.criteria : [];
   const flags = Array.isArray(ev.red_flags) ? ev.red_flags : [];
   const notes = Array.isArray(ev.line_notes) ? ev.line_notes : [];
-  const flagEls = flags.map((f) => el("div", {}, el("span", { textContent: `⚠ ${t(`rf_${f.code}`)}` }), el("blockquote", { textContent: `"${String(f.quote ?? "")}"` })));
-  const critEls = crit.map((c) => {
-    const { tone } = highlightTone(c.score);
-    return el("div", { className: "crit" },
-      el("b", {}, el("i", { className: `nb-dot ${tone}`, ariaHidden: "true" }), `${t(CRIT_KEY[c.name] ?? String(c.name))}  ${Number(c.score) || 0} / 20`),
-      el("div", { className: "meter" }, el("i", { style: `width:${Math.min(100, Math.max(0, (Number(c.score) || 0) * 5))}%` })),
-      ...quoteBox(c),
-      el("div", { textContent: `${t("why")}: ${String(c.why ?? "")}` }),
-      el("div", { textContent: `${t("fix")}: ${String(c.fix ?? "")}` }));
-  });
-  const noteEls = notes.map((n) => el("div", {}, ...quoteBox(n),
-    el("div", { textContent: `${t("issue")}: ${String(n.issue ?? "")}` }),
-    el("div", { textContent: `${t("direction")}: ${String(n.direction ?? "")}` })));
+  const resolved = new Set(Array.isArray(es?.resolved) ? es.resolved : []);
+  const state = { filter: null, tab: "open", active: null };
 
-  const jumpTo = (tgt) => {
-    const target = tgt.kind === "flag" ? flagEls[tgt.idx] : tgt.kind === "note" ? noteEls[tgt.idx] : critEls[tgt.idx];
-    if (!target) return;
-    target.scrollIntoView({ behavior: "smooth", block: "center" });
-    target.classList.remove("nb-flash");
-    void target.offsetWidth;
-    target.classList.add("nb-flash");
-  };
-  const labelOf = (tgt) => {
-    if (tgt.kind === "flag") return `⚠ ${t(`rf_${flags[tgt.idx]?.code}`)}`;
-    if (tgt.kind === "note") return `${t("line_notes")}: ${String(notes[tgt.idx]?.issue ?? "")}`;
-    const c = crit[tgt.idx];
-    return `${t(CRIT_KEY[c?.name] ?? String(c?.name ?? ""))} (${Number(c?.score) || 0}/20)`;
-  };
+  const items = [
+    ...crit.map((c, i) => {
+      const ck = CRIT_KEY[c.name] ?? null;
+      const sc = Number(c.score) || 0;
+      return {
+        uid: `crit:${i}`, critKey: ck, tone: highlightTone(sc).tone,
+        title: `${t(ck ?? String(c.name))} ${sc}/20`,
+        tag: sc >= 12 ? t("ev_good_tag") : t("ev_fix_tag"),
+        quote: c.quote, para: c.para, quoteFound: c.quote_found !== false,
+        lines: [`${t("why")}: ${String(c.why ?? "")}`, `${t("fix")}: ${String(c.fix ?? "")}`],
+      };
+    }),
+    ...notes.map((n, i) => ({
+      uid: `note:${i}`, critKey: null, tone: "nb-b2",
+      title: t("line_notes"), tag: t("ev_fix_tag"),
+      quote: n.quote, para: n.para, quoteFound: n.quote_found !== false,
+      lines: [`${t("issue")}: ${String(n.issue ?? "")}`, `${t("direction")}: ${String(n.direction ?? "")}`],
+    })),
+    ...flags.map((f, i) => ({
+      uid: `flag:${i}`, critKey: null, tone: "nb-b3",
+      title: `⚠ ${t(`rf_${f.code}`)}`, tag: t("ev_flag_tag"),
+      quote: f.quote, para: f.para, quoteFound: f.quote_found !== false,
+      lines: [],
+    })),
+  ];
+  const byUid = new Map(items.map((x) => [x.uid, x]));
+
   const hl = essayText ? buildHighlights(essayText, ev) : { segments: [], matched: 0 };
-  const hlView = hl.matched > 0
-    ? el("figure", { className: "nb-essay nb-essay-view" },
-        el("div", { className: "nb-meta" },
-          el("span", { textContent: t("eval_hl_title") }),
-          el("div", { className: "nb-scale", ariaHidden: "true" },
-            el("span", { textContent: t("nb_scale_good") }),
-            ...["nb-y3", "nb-y2", "nb-y1", "nb-b1", "nb-b2", "nb-b3"].map((cls) => el("i", { className: cls })),
-            el("span", { textContent: t("nb_scale_bad") }))),
-        el("p", { className: "nb-text" }, ...hl.segments.map((seg) => {
+  const labelOf = (tgt) => {
+    const x = byUid.get(`${tgt.kind}:${tgt.idx}`);
+    return x ? x.title : tgt.label;
+  };
+  const spanList = [];
+  const paperText = el("p", { className: "nb-text", lang: "en" },
+    ...(hl.matched > 0
+      ? hl.segments.map((seg) => {
           if (!seg.tone) return document.createTextNode(seg.text);
-          const tip = seg.targets.map(labelOf).join(" · ");
-          const go = () => seg.targets[0] && jumpTo(seg.targets[0]);
-          return el("span", {
+          const uids = seg.targets.map((tgt) => `${tgt.kind}:${tgt.idx}`);
+          const crits = seg.targets.map((tgt) => byUid.get(`${tgt.kind}:${tgt.idx}`)?.critKey).filter(Boolean);
+          const sp = el("span", {
             className: `nb-hl ${seg.tone}`,
             role: "button",
             tabIndex: 0,
-            title: tip,
+            title: seg.targets.map(labelOf).join(" · "),
             textContent: seg.text,
-            onclick: go,
-            onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } },
+            onclick: () => {
+              const first = uids.find((u) => !state.filter || byUid.get(u)?.critKey === state.filter) ?? uids[0];
+              if (first) pick(first, "text");
+            },
+            onkeydown: (e) => {
+              if (e.key !== "Enter" && e.key !== " ") return;
+              e.preventDefault();
+              const first = uids.find((u) => !state.filter || byUid.get(u)?.critKey === state.filter) ?? uids[0];
+              if (first) pick(first, "text");
+            },
           });
-        })),
-        el("p", { className: "muted", style: "margin:12px 0 0;font-size:12px", textContent: t("eval_hl_hint") }))
-    : null;
+          sp.dataset.uids = uids.join(",");
+          sp.dataset.crits = crits.join(",");
+          spanList.push({ sp, uids, crits });
+          return sp;
+        })
+      : [document.createTextNode(essayText || "")]));
 
-  box.replaceChildren(
-    el("div", { className: "crit" },
-      el("div", { className: "score" },
-        el("b", { textContent: `${Number(ev.total) || 0}` }),
-        el("span", { className: "muted", textContent: `/ 100${ev.at ? `  ·  ${String(ev.at).slice(0, 10)} ${t("evaluated")}` : ""}` })),
-      el("p", { textContent: String(ev.summary ?? ev.summary_ko ?? "") }),
-      oneLang(raw)),
-    hlView,
+  const chipsBox = el("div", { className: "fchips", role: "group", ariaLabel: t("ev_crit_aria") });
+  const chipBtns = [["ev_all", null], ...Object.values(CRIT_KEY).map((k) => [k, k])].map(([labelKey, k]) => {
+    const b = el("button", { type: "button", textContent: t(labelKey), ariaPressed: String(k === null),
+      onclick: () => { state.filter = k; sync(); } });
+    b.dataset.crit = k ?? "";
+    return b;
+  });
+  chipsBox.replaceChildren(...chipBtns);
+
+  const openN = el("span");
+  const doneN = el("span");
+  const tabOpen = el("button", { type: "button", role: "tab", ariaSelected: "true", onclick: () => { state.tab = "open"; sync(); } }, t("ev_tab_open"), " ", openN);
+  const tabDone = el("button", { type: "button", role: "tab", ariaSelected: "false", onclick: () => { state.tab = "done"; sync(); } }, t("ev_tab_done"), " ", doneN);
+  const notesBox = el("div", { className: "fnotes" });
+
+  function sync() {
+    for (const b of chipBtns) b.setAttribute("aria-pressed", String((b.dataset.crit || null) === state.filter));
+    tabOpen.setAttribute("aria-selected", String(state.tab === "open"));
+    tabDone.setAttribute("aria-selected", String(state.tab === "done"));
+    for (const { sp, uids, crits } of spanList) {
+      sp.classList.toggle("dim", Boolean(state.filter) && !crits.includes(state.filter));
+      sp.classList.toggle("on", Boolean(state.active) && uids.includes(state.active));
+      sp.classList.toggle("res", uids.length > 0 && uids.every((u) => resolved.has(u)));
+    }
+    const openCnt = items.filter((x) => !resolved.has(x.uid)).length;
+    openN.textContent = String(openCnt);
+    doneN.textContent = String(resolved.size);
+    const list = items.filter((x) => (!state.filter || x.critKey === state.filter) && (state.tab === "done") === resolved.has(x.uid));
+    if (!list.length) {
+      notesBox.replaceChildren(el("div", { className: "alldone" },
+        el("b", { textContent: t(state.tab === "open" ? "ev_empty_open_h" : "ev_empty_done_h") }),
+        document.createTextNode(t(state.tab === "open" ? "ev_empty_open_p" : "ev_empty_done_p"))));
+      return;
+    }
+    notesBox.replaceChildren(...list.map((x) => {
+      const card = el("div", { className: `fnote${state.active === x.uid ? " on" : ""}`, onclick: () => pick(x.uid, "note") },
+        el("div", { className: "top" },
+          el("i", { className: x.tone, ariaHidden: "true" }),
+          el("b", { textContent: x.title }),
+          el("span", { textContent: x.tag })),
+        x.quote ? el("q", { textContent: quoteText(x) }) : null,
+        x.quote && !x.quoteFound ? el("div", { className: "muted", style: "font-size:11.5px;margin-bottom:4px", textContent: t("quote_missing") }) : null,
+        ...x.lines.map((line) => el("p", { textContent: line })),
+        es ? el("div", { className: "fnote-row" },
+          el("button", {
+            type: "button", className: "btn ghost mini",
+            textContent: t(resolved.has(x.uid) ? "ev_reopen" : "ev_resolve"),
+            onclick: (e) => {
+              e.stopPropagation();
+              resolved.has(x.uid) ? resolved.delete(x.uid) : resolved.add(x.uid);
+              es.resolved = [...resolved];
+              if (state.active === x.uid) state.active = null;
+              save();
+              sync();
+            },
+          })) : null);
+      card.dataset.uid = x.uid;
+      return card;
+    }));
+  }
+
+  function pick(uid, from) {
+    state.active = state.active === uid ? null : uid;
+    const item = byUid.get(uid);
+    if (from === "text" && state.active && item) {
+      if (resolved.has(uid) !== (state.tab === "done")) state.tab = resolved.has(uid) ? "done" : "open";
+      if (state.filter && item.critKey !== state.filter) state.filter = null;
+    }
+    sync();
+    if (!state.active) return;
+    if (from === "note") {
+      const hit = spanList.find(({ uids }) => uids.includes(uid))?.sp;
+      if (hit) {
+        hit.scrollIntoView({ block: "center", behavior: "smooth" });
+        hit.classList.remove("nb-flash");
+        void hit.offsetWidth;
+        hit.classList.add("nb-flash");
+      }
+    } else if (from === "text") {
+      const card = notesBox.querySelector(`.fnote[data-uid="${uid}"]`);
+      card?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+  }
+
+  const totalScore = Math.min(100, Math.max(0, Number(ev.total) || 0));
+  const paperExtras = [
+    hl.matched === 0 && essayText ? el("p", { className: "muted", style: "font-size:12px", textContent: t("ev_no_hl") }) : null,
+    hl.matched > 0 ? el("p", { className: "muted", style: "margin:12px 0 0;font-size:12px", textContent: t("eval_hl_hint") }) : null,
+    ev.essay_type ? el("div", { className: "muted", style: "font-size:12.5px", textContent: `${t("essay_type")}: ${t(`et_${ev.essay_type}`)}` }) : null,
     Array.isArray(ev.prompt_parts) && ev.prompt_parts.length
-      ? el("div", { className: "crit" }, el("b", { textContent: t("prompt_check") }),
-          ...ev.prompt_parts.map((p) => el("div", { textContent: `${p.answered === true ? "✓" : t("not_answered")} ${String(p.part ?? "")}` })))
+      ? el("div", {}, el("b", { style: "font-size:13px", textContent: t("prompt_check") }),
+          ...ev.prompt_parts.map((p) => el("div", { style: "font-size:13px", textContent: `${p.answered === true ? "✓" : t("not_answered")} ${String(p.part ?? "")}` })))
       : null,
-    ev.essay_type ? el("p", { className: "muted", textContent: `${t("essay_type")}: ${t(`et_${ev.essay_type}`)}` }) : null,
-    flagEls.length ? el("div", { className: "crit" }, el("b", { textContent: t("red_flags") }), ...flagEls) : null,
     Array.isArray(ev.injection_flags) && ev.injection_flags.length ? el("div", { className: "note", textContent: t("injection") }) : null,
-    ...critEls,
-    noteEls.length ? el("div", { className: "crit" }, el("b", { textContent: t("line_notes") }), ...noteEls) : null,
-    el("p", { className: "muted", textContent: t("ai_caution") }));
+    el("p", { className: "muted", style: "font-size:12px;margin:0", textContent: t("ai_caution") }),
+  ].filter(Boolean);
+
+  const paper = el("article", { className: "paper" },
+    el("div", { className: "nb-meta" },
+      el("span", { textContent: t("eval_hl_title") }),
+      el("div", { className: "nb-scale", ariaHidden: "true" },
+        el("span", { textContent: t("nb_scale_good") }),
+        ...["nb-y3", "nb-y2", "nb-y1", "nb-b1", "nb-b2", "nb-b3"].map((cls) => el("i", { className: cls })),
+        el("span", { textContent: t("nb_scale_bad") }))),
+    paperText,
+    paperExtras.length ? el("div", { className: "paper-extra" }, ...paperExtras) : null);
+
+  const panel = el("aside", { className: "panel", ariaLabel: t("ev_panel_aria") },
+    el("div", { className: "p-head" },
+      el("div", { className: "score" },
+        el("b", { textContent: String(totalScore) }),
+        el("span", { textContent: `/ 100${ev.at ? ` · ${String(ev.at).slice(0, 10)} ${t("evaluated")}` : ""}` })),
+      el("div", { className: "bar6" }, el("i", { style: `width:${totalScore}%` })),
+      el("p", { className: "p-sum", textContent: String(ev.summary ?? ev.summary_ko ?? "") }),
+      oneLang(raw),
+      chipsBox),
+    el("div", { className: "ptabs", role: "tablist" }, tabOpen, tabDone),
+    notesBox);
+
+  sync();
+  box.replaceChildren(el("div", { className: "ed" }, paper, panel));
 }
 
 // ---------- 백업 ----------
@@ -1288,6 +1511,7 @@ function renderAll() {
   renderHonors();
   renderEssays();
   renderApps();
+  renderSidebarMeta();
   if (lastOrder) showOrder(lastOrder.box, lastOrder.out, lastOrder.actIds, lastOrder.honIds);
   showTab(tab);
 }

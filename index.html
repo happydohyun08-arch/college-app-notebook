@@ -262,7 +262,7 @@ dialog { border:1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
   @keyframes rise { from { opacity:0; transform:perspective(800px) rotateX(24deg) translateY(30px); } }
 }
 </style>
-<link rel="stylesheet" href="design.css?v=notebook-20261214b">
+<link rel="stylesheet" href="design.css?v=notebook-20261214d">
 </head>
 <body>
 <header>
@@ -273,14 +273,23 @@ dialog { border:1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
     <a href="recommendation-demo.html?v=tier-20261214" data-t="nav_fit"></a>
   </div>
   <nav id="tabs" aria-label="menu">
-    <button data-tab="about" data-t="tab_about"></button>
-    <button data-tab="profile" data-t="tab_profile"></button>
-    <button data-tab="activities" data-t="tab_activities"></button>
-    <button data-tab="schools" data-t="tab_schools"></button>
-    <button data-tab="apps" data-t="tab_apps"></button>
-    <button data-tab="essays" data-t="tab_essays"></button>
-    <button data-tab="class" data-t="tab_class"></button>
-    <button data-tab="backup" data-t="tab_backup"></button>
+    <h6 data-t="nav_grp_start" data-grp="student"></h6>
+    <button data-tab="home"><span data-t="tab_home"></span></button>
+    <h6 data-t="nav_grp_app" data-grp="student"></h6>
+    <button data-tab="profile"><span data-t="tab_profile"></span></button>
+    <button data-tab="activities"><span data-t="tab_activities"></span><span class="nav-n" id="navActN" hidden></span></button>
+    <button data-tab="schools"><span data-t="tab_schools"></span></button>
+    <button data-tab="apps"><span data-t="tab_apps"></span><span class="nav-n" id="navAppsN" hidden></span></button>
+    <button data-tab="essays"><span data-t="tab_essays"></span><span class="nav-n" id="navEssaysN" hidden></span></button>
+    <h6 data-t="nav_grp_manage"></h6>
+    <button data-tab="class"><span data-t="tab_class"></span></button>
+    <button data-tab="backup"><span data-t="tab_backup"></span></button>
+    <button data-tab="about"><span data-t="tab_about"></span></button>
+    <div class="setup" id="setupBox" data-grp="student">
+      <b data-t="setup_title"></b>
+      <small id="setupTxt"></small>
+      <div class="bar6"><i id="setupBar" style="width:0%"></i></div>
+    </div>
   </nav>
   <button class="btn" id="headStart" data-signup data-role="student" data-t="head_student"></button>
   <button class="btn ghost" id="headStartCo" data-signup data-role="counselor" data-t="head_counselor"></button>
@@ -368,6 +377,33 @@ dialog { border:1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
 <main>
   <div id="storeWarn" class="note" hidden data-t="store_warn"></div>
 
+  <section id="home" hidden>
+    <h2 data-t="home_h"></h2><p class="lead" data-t="home_lead"></p>
+    <div class="hello">
+      <div><small data-t="home_next_dl"></small><strong id="homeNextDl">–</strong><span class="muted" id="homeNextSchool"></span></div>
+      <div><small data-t="home_ready_n"></small><strong id="homeReadyN">–</strong></div>
+      <div><small data-t="home_essay_n"></small><strong id="homeEssayN">0</strong></div>
+    </div>
+    <div class="onboard" id="homeSteps">
+      <div class="onboard-head"><b data-t="home_steps_h"></b><span id="homeStepTxt">0 / 3</span></div>
+      <div class="onboard-row" id="stepRow0">
+        <span class="onboard-chk" aria-hidden="true"></span>
+        <div><b data-t="step1_h"></b><p data-t="step1_p"></p></div>
+        <button class="btn ghost mini" type="button" id="stepGo0" data-t="step1_btn"></button>
+      </div>
+      <div class="onboard-row" id="stepRow1">
+        <span class="onboard-chk" aria-hidden="true"></span>
+        <div><b data-t="step2_h"></b><p data-t="step2_p"></p></div>
+        <button class="btn ghost mini" type="button" id="stepGo1" data-t="step2_btn"></button>
+      </div>
+      <div class="onboard-row" id="stepRow2">
+        <span class="onboard-chk" aria-hidden="true"></span>
+        <div><b data-t="step3_h"></b><p data-t="step3_p"></p></div>
+        <button class="btn ghost mini" type="button" id="stepGo2" data-t="step3_btn"></button>
+      </div>
+    </div>
+  </section>
+
   <section id="about">
     <h2 data-t="about_h"></h2><p class="lead" data-t="about_lead"></p>
     <div class="points">
@@ -445,19 +481,27 @@ dialog { border:1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
 
   <section id="apps" hidden>
     <h2 data-t="apps_h"></h2><p class="lead" data-t="apps_lead"></p>
-    <div class="card scroll"><table>
-      <thead><tr><th class="stick" data-t="th_school"></th><th data-t="th_round"></th><th data-t="th_deadline"></th><th data-t="th_dday"></th><th data-t="th_status"></th><th></th></tr></thead>
-      <tbody id="appRows"></tbody>
-    </table>
-    <div class="row" style="padding:0 14px 14px"><button class="btn" id="addApp" data-t="add_school"></button><span class="muted" data-t="apps_note"></span></div></div>
-    <h2 data-t="tr_h" style="margin-top:48px"></h2><p class="lead" data-t="tr_lead"></p>
-    <p><b id="trackTotal"></b></p>
-    <div id="trackList"></div>
+    <div class="tools">
+      <div class="seg" role="group" id="appsViewSeg"><button type="button" aria-pressed="true" data-view="list" data-t="apps_view_list"></button><button type="button" aria-pressed="false" data-view="board" data-t="apps_view_board"></button></div>
+      <button class="btn mini" type="button" id="addApp">+ <span data-t="add_school"></span></button>
+      <span class="muted" id="trackTotal"></span>
+      <span class="legend"><span><i style="background:var(--reach)"></i><span data-t="apps_leg_hot"></span></span><span><i style="background:var(--accent)"></i><span data-t="apps_leg_soon"></span></span><span><i style="background:var(--line)"></i><span data-t="apps_leg_ok"></span></span></span>
+    </div>
+    <div id="appView"></div>
+    <p class="muted" style="margin-top:14px" data-t="apps_note"></p>
   </section>
 
   <section id="essays" hidden>
     <h2 data-t="essays_h"></h2><p class="lead" data-t="essays_lead"></p>
     <div class="note" data-t="essays_note"></div>
+    <div id="esEmpty" hidden>
+      <p class="muted" data-t="es_empty_lead"></p>
+      <div class="tpl">
+        <button type="button" data-tpl="ps"><i data-t="tpl_ps_tag"></i><b data-t="tpl_ps_h"></b><span data-t="tpl_ps_p"></span></button>
+        <button type="button" data-tpl="why"><i data-t="tpl_why_tag"></i><b data-t="tpl_why_h"></b><span data-t="tpl_why_p"></span></button>
+        <button type="button" data-tpl="act"><i data-t="tpl_act_tag"></i><b data-t="tpl_act_h"></b><span data-t="tpl_act_p"></span></button>
+      </div>
+    </div>
     <div id="essayList"></div>
     <div class="row"><button class="btn" id="addEssay" data-t="add_essay"></button></div>
   </section>
@@ -571,6 +615,6 @@ dialog { border:1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
 </dialog>
 
 <footer><span data-t="footer"></span> · <a href="privacy.html">개인정보처리방침 · Privacy</a> · <a href="terms.html">서비스 약관 · Terms</a></footer>
-<script type="module" src="app.js?v=notebook-20261214c"></script>
+<script type="module" src="app.js?v=notebook-20261214d"></script>
 </body>
 </html>

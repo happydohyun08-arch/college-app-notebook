@@ -1147,10 +1147,10 @@ console.log("school field filter check passed");
   assert.equal(loadData(JSON.stringify({ role: "admin" })).role, "student", "unknown role -> student");
   assert.equal(loadData(JSON.stringify({ role: "counselor" })).role, "counselor");
   assert.equal(roleOf(undefined), "student");
-  const tabs = ["about", "profile", "activities", "schools", "apps", "essays", "class", "backup"];
+  const tabs = ["home", "about", "profile", "activities", "schools", "apps", "essays", "class", "backup"];
   assert.deepEqual(tabs.filter((x) => tabVisible("student", x)), tabs, "students see every tab");
   assert.deepEqual(tabs.filter((x) => tabVisible("counselor", x)), ["about", "class", "backup"], "counselors see no student tabs");
-  assert.deepEqual(ROLES.map(homeTab), ["profile", "class"]);
+  assert.deepEqual(ROLES.map(homeTab), ["home", "class"]);
   // 카운슬러는 학생 자료가 없어도 역할을 드라이브에 올리고, 새 기기에서는 내려받는다
   const co = loadData(JSON.stringify({ ageOk: true, role: "counselor" })), st = loadData(JSON.stringify({ ageOk: true }));
   assert.ok(!isEmptyData(co) && isEmptyData(st));
@@ -1450,4 +1450,20 @@ for (const id of ["ko-4", "en-4"]) assert.ok(fs.readFileSync(new URL("./privacy.
   for (const k of ["sort_tier", "tierHelp", "tierWhy", "tierReset", ...["S", "A", "B", "C", "D"].map((x) => "tier_" + x), ...Object.keys(w).map((x) => "tf_" + x)])
     assert.equal(page.match(new RegExp(`[{,]${k}:'`, "g"))?.length, 2, `fit page ko/en text ${k}`);
   console.log("tier list check passed");
+}
+
+// UI 시안 1~3 통합: 홈 시작 진행률 · 날짜 일수 · 에세이 피드백 반영 상태 저장 · HTML data-t 키 검증
+{
+  const { daysUntil, setupProgress } = await import("./logic.js");
+  assert.equal(daysUntil("2026-12-20", new Date(2026, 11, 14)), 6);
+  assert.equal(daysUntil("2026-12-14", new Date(2026, 11, 14)), 0);
+  assert.equal(daysUntil("2026-12-10", new Date(2026, 11, 14)), -4);
+  assert.equal(daysUntil("bad", new Date(2026, 11, 14)), null);
+  assert.deepEqual(setupProgress(loadData(null)), { steps: [false, false, false], done: 0, total: 3 });
+  assert.deepEqual(setupProgress({ profile: { gpa: "3.9" }, apps: [{}, {}, {}], essays: [{}] }), { steps: [true, true, true], done: 3, total: 3 });
+  const r = loadData(JSON.stringify({ essays: [{ text: "hi", resolved: ["crit:0", "crit:0", "", 123] }] }));
+  assert.deepEqual(r.essays[0].resolved, ["crit:0", "123"]);
+  const html = fs.readFileSync(new URL("./index.html", import.meta.url), "utf8");
+  for (const k of new Set([...html.matchAll(/data-t="([a-z0-9_]+)"/g)].map((m) => m[1]))) assert.ok(STR.ko[k] && STR.en[k], `html i18n ${k}`);
+  console.log("ui draft 1-3 check passed");
 }
