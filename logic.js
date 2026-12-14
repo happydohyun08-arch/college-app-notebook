@@ -395,3 +395,93 @@ export function studentSummary(snap, today = new Date()) {
     missingSchools: snap.apps.filter((a) => itemGroups(a.items).missing.length).length,
   };
 }
+
+// ---------- 에세이 본문 근거 하이라이트 ----------
+function normWithMap(raw) {
+  const s = String(raw ?? "");
+  let out = "";
+  const map = [];
+  let inSpace = false;
+  for (let i = 0; i < s.length; i++) {
+    let ch = s[i];
+    if (ch === "‘" || ch === "’") ch = "'";
+    else if (ch === "“" || ch === "”") ch = '"';
+    if (/\s/.test(ch)) {
+      if (out.length && !inSpace) { out += " "; map.push([i, i + 1]); inSpace = true; }
+      else if (inSpace && map.length) map[map.length - 1][1] = i + 1;
+      continue;
+    }
+    inSpace = false;
+    out += ch.toLowerCase();
+    map.push([i, i + 1]);
+  }
+  if (out.endsWith(" ")) { out = out.slice(0, -1); map.pop(); }
+  return { out, map };
+}
+
+/** 본문(text)에서 인용구(quote)의 실제 [start, end] 문자 범위를 찾는다. 공백·따옴표·대소문자 차이를 허용. */
+export function findQuoteRange(text, quote) {
+  const t = String(text ?? "");
+  const q = String(quote ?? "").trim();
+  if (!t || !q) return null;
+  const exact = t.indexOf(q);
+  if (exact >= 0) return { start: exact, end: exact + q.length };
+  const nt = normWithMap(t);
+  const nq = normWithMap(q).out;
+  if (!nq) return null;
+  const idx = nt.out.indexOf(nq);
+  if (idx < 0) return null;
+  return { start: nt.map[idx][0], end: nt.map[idx + nq.length - 1][1] };
+}
+
+/** 20점 만점 기준 점수를 형광펜 색상 클래스(노랑=강점, 파랑=보완)로 바꾼다. */
+export function highlightTone(score) {
+  const n = Number(score) || 0;
+  if (n >= 18) return { tone: "nb-y3", rank: 3 };
+  if (n >= 15) return { tone: "nb-y2", rank: 2 };
+  if (n >= 12) return { tone: "nb-y1", rank: 1 };
+  if (n >= 9) return { tone: "nb-b1", rank: 1.5 };
+  if (n >= 6) return { tone: "nb-b2", rank: 2.5 };
+  return { tone: "nb-b3", rank: 3.5 };
+}
+
+/**
+ * 에세이 본문과 평가 결과를 받아 원문 조각별 형광펜 구간 [{ text, tone, targets }]을 만든다.
+ * 겹치는 구간은 수정 필요(red_flag · line_notes · 낮은 점수)가 우선하며, 연결된 메모 targets를 모두 남긴다.
+ */
+export function buildHighlights(text, ev) {
+  const raw = String(text ?? "");
+  if (!raw || !ev || typeof ev !== "object") return { segments: raw ? [{ text: raw, tone: "", targets: [] }] : [], matched: 0 };
+  const spans = [];
+  const push = (quote, tone, rank, kind, idx, label) => {
+    const r = findQuoteRange(raw, quote);
+    if (!r || r.end <= r.start) return;
+    spans.push({ ...r, tone, rank, kind, idx, label });
+  };
+  arrOf(ev.criteria).forEach((c, i) => {
+    const { tone, rank } = highlightTone(c?.score);
+    push(c?.quote, tone, rank, "crit", i, `${String(c?.name ?? "")} (${Number(c?.score) || 0}/20)`);
+  });
+  arrOf(ev.line_notes).forEach((n, i) => {
+    push(n?.quote, "nb-b2", 3.2, "note", i, String(n?.issue ?? ""));
+  });
+  arrOf(ev.red_flags).forEach((f, i) => {
+    push(f?.quote, "nb-b3", 4, "flag", i, String(f?.code ?? ""));
+  });
+  if (!spans.length) return { segments: [{ text: raw, tone: "", targets: [] }], matched: 0 };
+
+  const pts = [...new Set([0, raw.length, ...spans.flatMap((s) => [s.start, s.end])])].sort((a, b) => a - b);
+  const segments = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1];
+    if (b <= a) continue;
+    const active = spans.filter((s) => s.start <= a && s.end >= b).sort((x, y) => y.rank - x.rank);
+    const tone = active[0]?.tone ?? "";
+    const targets = active.map(({ kind, idx, label }) => ({ kind, idx, label }));
+    const key = tone + "|" + targets.map((t) => `${t.kind}:${t.idx}`).join(",");
+    const prev = segments[segments.length - 1];
+    if (prev && prev.key === key) prev.text += raw.slice(a, b);
+    else segments.push({ text: raw.slice(a, b), tone, targets, key });
+  }
+  return { segments: segments.map(({ text: s, tone, targets }) => ({ text: s, tone, targets })), matched: spans.length };
+}

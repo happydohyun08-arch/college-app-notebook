@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { registerHooks } from "node:module";
-import { classify, dday, loadData, syncPlan, isEmptyData, wordCheck, essayKind, addAppOnce, totalHours, isPermutation, newApp, appProgress, readyCount, CHECK_ITEMS, CHECK_STATES, roleOf, tabVisible, homeTab, ROLES, outSaveState } from "./logic.js";
+import { classify, dday, loadData, syncPlan, isEmptyData, wordCheck, essayKind, addAppOnce, totalHours, isPermutation, newApp, appProgress, readyCount, CHECK_ITEMS, CHECK_STATES, roleOf, tabVisible, homeTab, ROLES, outSaveState, findQuoteRange, highlightTone, buildHighlights } from "./logic.js";
 import { STR } from "./i18n.js";
 
 // Worker는 rubric.md를 글자로 불러온다. Node에서도 같게 흉내 낸다.
@@ -1406,4 +1406,32 @@ for (const id of ["ko-4", "en-4"]) assert.ok(fs.readFileSync(new URL("./privacy.
   for (const k of ["aid_yes", "aid_no", "aid_unknown", "ov_g0", "ov_g1", "ov_g2", "ov_g3", "grp_Reach", "grp_Target", "grp_Safety", "grp_Unknown", ...new Set(fs.readFileSync(new URL("./recommend.js", import.meta.url), "utf8").match(/"ov_[a-z_]+"/g).map((m) => m.slice(1, -1)))])
     assert.equal(page.match(new RegExp(`[{,]${k}:'`, "g"))?.length, 2, `fit page ko/en text ${k}`);
   console.log(`fit page check passed (${real.rows.length} CS schools within $90,000)`);
+}
+
+// 에세이 본문 노랑·파랑 형광펜 하이라이트
+{
+  const essay = "I couldn’t get it\nright for weeks. I timed myself and asked her. After that, things changed.";
+  assert.deepEqual(findQuoteRange(essay, "couldn't get it right"), { start: 2, end: 23 }, "matches smart quotes and newlines");
+  assert.equal(findQuoteRange(essay, "missing sentence"), null);
+  assert.equal(highlightTone(19).tone, "nb-y3");
+  assert.equal(highlightTone(16).tone, "nb-y2");
+  assert.equal(highlightTone(13).tone, "nb-y1");
+  assert.equal(highlightTone(10).tone, "nb-b1");
+  assert.equal(highlightTone(7).tone, "nb-b2");
+  assert.equal(highlightTone(4).tone, "nb-b3");
+  const ev = {
+    criteria: [
+      { name: "구체성", score: 18, quote: "I timed myself and asked her." },
+      { name: "자기 성찰", score: 10, quote: "After that, things changed." },
+    ],
+    line_notes: [{ quote: "things changed.", issue: "구체적 행동 부족" }],
+    red_flags: [{ code: "tell_not_show", quote: "things changed." }],
+  };
+  const hl = buildHighlights(essay, ev);
+  assert.equal(hl.matched, 4);
+  assert.equal(hl.segments.map((s) => s.text).join(""), essay, "segments reconstruct original essay");
+  assert.equal(hl.segments.find((s) => s.text.includes("timed myself")).tone, "nb-y3");
+  assert.equal(hl.segments.find((s) => s.text === "things changed.").tone, "nb-b3", "red_flag beats lower tone on overlap");
+  assert.equal(buildHighlights(essay, null).matched, 0);
+  console.log("essay highlight check passed");
 }

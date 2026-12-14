@@ -174,3 +174,12 @@ input,select,textarea { border-radius:6px; background:var(--bg-2); font-size:14p
   .nb-crit div:nth-child(even), .nb-school dl div:nth-child(even) { border-left:1px solid var(--line); }
   .nb-two { grid-template-columns:1fr; gap:32px; }
 }
+.nb-essay-view { margin:20px 0 4px; padding:22px 24px; }
+.nb-essay-view .nb-meta { align-items:center; flex-wrap:wrap; gap:10px; }
+.nb-essay-view .nb-scale { margin-top:0; }
+.nb-essay-view .nb-text { white-space:pre-wrap; max-height:420px; overflow:auto; padding-right:4px; font-size:16px; }
+.nb-hl[role="button"] { cursor:pointer; border-radius:2px; transition:filter .15s; }
+.nb-hl[role="button"]:hover { filter:brightness(.95); }
+.nb-dot { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:8px; vertical-align:middle; background:var(--hl); }
+.nb-flash { animation:nbFlash 1.5s ease-out; }
+@keyframes nbFlash { 0% { background:color-mix(in srgb, var(--mark) 45%, transparent); } 100% { background:transparent; } }

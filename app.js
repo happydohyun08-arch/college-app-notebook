@@ -1,4 +1,4 @@
-import { buildSnapshot, parseSnapshot, localizeEval, localizeOrder, SCHOOL_FIELDS, matchesSchoolField, classify, addEstimates, dday, loadData, signedUp, syncPlan, TERMS_VERSION, roleOf, outSaveState, signinSteps, roleAfterSignin, tabVisible, homeTab, wordCheck, essayKind, ESSAY_KINDS, newApp, addAppOnce, STATUSES, CHECK_ITEMS, CHECK_STATES, appProgress, readyCount, findSchool, itemGroups, studentSummary, totalHours, MAX_ACTIVITIES, MAX_HONORS } from "./logic.js";
+import { buildSnapshot, parseSnapshot, localizeEval, localizeOrder, SCHOOL_FIELDS, matchesSchoolField, classify, addEstimates, dday, loadData, signedUp, syncPlan, TERMS_VERSION, roleOf, outSaveState, signinSteps, roleAfterSignin, tabVisible, homeTab, wordCheck, essayKind, ESSAY_KINDS, newApp, addAppOnce, STATUSES, CHECK_ITEMS, CHECK_STATES, appProgress, readyCount, findSchool, itemGroups, studentSummary, totalHours, MAX_ACTIVITIES, MAX_HONORS, buildHighlights, highlightTone } from "./logic.js?v=notebook-20261214";
 import { STR, ACTIVITY_TYPES, GRADES, RECOGNITION } from "./i18n.js?v=notebook-20261214";
 
 // Worker 주소. 바꾸면 worker/wrangler.toml의 ALLOWED_ORIGIN도 사이트 주소와 맞아야 한다.
@@ -677,7 +677,7 @@ function essayCard(es) {
   };
   const college = field("college", "input", { onchange: syncApp });
   const kind = select(ESSAY_KINDS, essayKind(es), (e) => { es.kind = e.target.value; refresh(); save(); syncApp(); }, (o) => t(`ek_${o}`));
-  if (es.lastEval) showEval(result, es.lastEval);
+  if (es.lastEval) showEval(result, es.lastEval, es.text);
   const evalBtn = el("button", { className: "btn", textContent: t("eval_btn"), onclick: () => {
     if (!WORKER_URL) return void (result.textContent = t("no_server"));
     if (es.text.trim().length < 50) return void (result.textContent = t("need_essay"));
@@ -691,7 +691,7 @@ function essayCard(es) {
       try {
         es.lastEval = { ...(await callWorker({ kind: "essay", essay_kind: essayKind(es), essay: es.text, prompt: es.prompt, college: es.college })), at: new Date().toISOString() };
         save();
-        showEval(result, es.lastEval);
+        showEval(result, es.lastEval, es.text);
       } catch (e) {
         result.textContent = e.message;
       } finally {
@@ -718,9 +718,65 @@ const quoteBox = (q) => [
   el("blockquote", { textContent: `${Number.isInteger(q.para) ? `[${t("para")} ${q.para}] ` : ""}"${String(q.quote ?? "")}"` }),
   q.quote_found === false ? el("div", { className: "muted", textContent: t("quote_missing") }) : null,
 ];
-function showEval(box, raw) {
+function showEval(box, raw, essayText = "") {
   const ev = localizeEval(raw, lang);
   const crit = Array.isArray(ev.criteria) ? ev.criteria : [];
+  const flags = Array.isArray(ev.red_flags) ? ev.red_flags : [];
+  const notes = Array.isArray(ev.line_notes) ? ev.line_notes : [];
+  const flagEls = flags.map((f) => el("div", {}, el("span", { textContent: `⚠ ${t(`rf_${f.code}`)}` }), el("blockquote", { textContent: `"${String(f.quote ?? "")}"` })));
+  const critEls = crit.map((c) => {
+    const { tone } = highlightTone(c.score);
+    return el("div", { className: "crit" },
+      el("b", {}, el("i", { className: `nb-dot ${tone}`, ariaHidden: "true" }), `${t(CRIT_KEY[c.name] ?? String(c.name))}  ${Number(c.score) || 0} / 20`),
+      el("div", { className: "meter" }, el("i", { style: `width:${Math.min(100, Math.max(0, (Number(c.score) || 0) * 5))}%` })),
+      ...quoteBox(c),
+      el("div", { textContent: `${t("why")}: ${String(c.why ?? "")}` }),
+      el("div", { textContent: `${t("fix")}: ${String(c.fix ?? "")}` }));
+  });
+  const noteEls = notes.map((n) => el("div", {}, ...quoteBox(n),
+    el("div", { textContent: `${t("issue")}: ${String(n.issue ?? "")}` }),
+    el("div", { textContent: `${t("direction")}: ${String(n.direction ?? "")}` })));
+
+  const jumpTo = (tgt) => {
+    const target = tgt.kind === "flag" ? flagEls[tgt.idx] : tgt.kind === "note" ? noteEls[tgt.idx] : critEls[tgt.idx];
+    if (!target) return;
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+    target.classList.remove("nb-flash");
+    void target.offsetWidth;
+    target.classList.add("nb-flash");
+  };
+  const labelOf = (tgt) => {
+    if (tgt.kind === "flag") return `⚠ ${t(`rf_${flags[tgt.idx]?.code}`)}`;
+    if (tgt.kind === "note") return `${t("line_notes")}: ${String(notes[tgt.idx]?.issue ?? "")}`;
+    const c = crit[tgt.idx];
+    return `${t(CRIT_KEY[c?.name] ?? String(c?.name ?? ""))} (${Number(c?.score) || 0}/20)`;
+  };
+  const hl = essayText ? buildHighlights(essayText, ev) : { segments: [], matched: 0 };
+  const hlView = hl.matched > 0
+    ? el("figure", { className: "nb-essay nb-essay-view" },
+        el("div", { className: "nb-meta" },
+          el("span", { textContent: t("eval_hl_title") }),
+          el("div", { className: "nb-scale", ariaHidden: "true" },
+            el("span", { textContent: t("nb_scale_good") }),
+            ...["nb-y3", "nb-y2", "nb-y1", "nb-b1", "nb-b2", "nb-b3"].map((cls) => el("i", { className: cls })),
+            el("span", { textContent: t("nb_scale_bad") }))),
+        el("p", { className: "nb-text" }, ...hl.segments.map((seg) => {
+          if (!seg.tone) return document.createTextNode(seg.text);
+          const tip = seg.targets.map(labelOf).join(" · ");
+          const go = () => seg.targets[0] && jumpTo(seg.targets[0]);
+          return el("span", {
+            className: `nb-hl ${seg.tone}`,
+            role: "button",
+            tabIndex: 0,
+            title: tip,
+            textContent: seg.text,
+            onclick: go,
+            onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } },
+          });
+        })),
+        el("p", { className: "muted", style: "margin:12px 0 0;font-size:12px", textContent: t("eval_hl_hint") }))
+    : null;
+
   box.replaceChildren(
     el("div", { className: "crit" },
       el("div", { className: "score" },
@@ -728,28 +784,16 @@ function showEval(box, raw) {
         el("span", { className: "muted", textContent: `/ 100${ev.at ? `  ·  ${String(ev.at).slice(0, 10)} ${t("evaluated")}` : ""}` })),
       el("p", { textContent: String(ev.summary ?? ev.summary_ko ?? "") }),
       oneLang(raw)),
+    hlView,
     Array.isArray(ev.prompt_parts) && ev.prompt_parts.length
       ? el("div", { className: "crit" }, el("b", { textContent: t("prompt_check") }),
           ...ev.prompt_parts.map((p) => el("div", { textContent: `${p.answered === true ? "✓" : t("not_answered")} ${String(p.part ?? "")}` })))
       : null,
     ev.essay_type ? el("p", { className: "muted", textContent: `${t("essay_type")}: ${t(`et_${ev.essay_type}`)}` }) : null,
-    Array.isArray(ev.red_flags) && ev.red_flags.length
-      ? el("div", { className: "crit" }, el("b", { textContent: t("red_flags") }),
-          ...ev.red_flags.map((f) => el("div", {}, el("span", { textContent: `⚠ ${t(`rf_${f.code}`)}` }), el("blockquote", { textContent: `"${String(f.quote ?? "")}"` }))))
-      : null,
+    flagEls.length ? el("div", { className: "crit" }, el("b", { textContent: t("red_flags") }), ...flagEls) : null,
     Array.isArray(ev.injection_flags) && ev.injection_flags.length ? el("div", { className: "note", textContent: t("injection") }) : null,
-    ...crit.map((c) => el("div", { className: "crit" },
-      el("b", { textContent: `${t(CRIT_KEY[c.name] ?? String(c.name))}  ${Number(c.score) || 0} / 20` }),
-      el("div", { className: "meter" }, el("i", { style: `width:${Math.min(100, Math.max(0, (Number(c.score) || 0) * 5))}%` })),
-      ...quoteBox(c),
-      el("div", { textContent: `${t("why")}: ${String(c.why ?? "")}` }),
-      el("div", { textContent: `${t("fix")}: ${String(c.fix ?? "")}` }))),
-    Array.isArray(ev.line_notes) && ev.line_notes.length
-      ? el("div", { className: "crit" }, el("b", { textContent: t("line_notes") }),
-          ...ev.line_notes.map((n) => el("div", {}, ...quoteBox(n),
-            el("div", { textContent: `${t("issue")}: ${String(n.issue ?? "")}` }),
-            el("div", { textContent: `${t("direction")}: ${String(n.direction ?? "")}` }))))
-      : null,
+    ...critEls,
+    noteEls.length ? el("div", { className: "crit" }, el("b", { textContent: t("line_notes") }), ...noteEls) : null,
     el("p", { className: "muted", textContent: t("ai_caution") }));
 }
 
