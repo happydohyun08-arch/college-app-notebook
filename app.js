@@ -55,7 +55,12 @@ function toggleLang() {
   data.lang = lang;
   window.displayPreferences.setLang(lang);
   if (data.ageOk) save(); // 노트 자료는 나이 확인 뒤에만 저장한다
-  applyLang();
+  const headEl = $("header");
+if (headEl && typeof ResizeObserver === "function") {
+  new ResizeObserver(() => document.documentElement.style.setProperty("--head-h", `${headEl.offsetHeight}px`)).observe(headEl);
+}
+
+applyLang();
 }
 $("#langBtn").addEventListener("click", toggleLang);
 
@@ -106,13 +111,17 @@ function setView(landing = !signedUp(data)) {
   if (!landing) headLogin(); // 첫 화면(가입 전)에서는 Google 스크립트를 불러오지 않는다
   paintSignup();
 }
-// 로그인 전: 'Google로 학생/카운슬러 로그인' 두 개. 로그인 뒤: '내 노트 열기' 하나만. 역할은 설정(백업 탭)에서 바꾼다.
+// 로그인 전: 'Google로 학생/카운슬러 로그인' 두 개. 비로그인으로 이미 노트가 있으면 '내 노트 열기'. 로그인 뒤: '내 노트 열기' 하나만.
 function paintSignup() {
+  const hasNote = signedUp(data);
   for (const b of document.querySelectorAll("[data-signup]")) {
     b.textContent = t(signedIn() && b.dataset.role === "student" ? "land_back" : b.dataset.t);
     b.toggleAttribute("data-role-off", signedIn() && b.dataset.role === "counselor");
   }
-  for (const b of document.querySelectorAll("[data-try]")) b.toggleAttribute("data-role-off", signedIn());
+  for (const b of document.querySelectorAll("[data-try]")) {
+    b.textContent = t(hasNote ? "land_back" : b.dataset.t);
+    b.toggleAttribute("data-role-off", signedIn());
+  }
 }
 const goHome = () => { setView(true); scrollTo(0, 0); };
 $("#brand").addEventListener("click", goHome);
@@ -1240,6 +1249,11 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
   }, { threshold: 0.1 });
   document.querySelectorAll("#landing .preview .frame, #landing .band > h2, .tile").forEach(node => { node.classList.add("reveal"); io.observe(node); });
+}
+
+const headEl = $("header");
+if (headEl && typeof ResizeObserver === "function") {
+  new ResizeObserver(() => document.documentElement.style.setProperty("--head-h", `${headEl.offsetHeight}px`)).observe(headEl);
 }
 
 applyLang();
