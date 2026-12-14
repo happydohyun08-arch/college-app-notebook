@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<script src="preferences.js?v=notebook-20261210c"></script>
+<script src="preferences.js?v=notebook-20261214"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>College App Manager · 미국 대학 지원 관리와 에세이 피드백</title>
 <meta name="description" content="미국 대학 지원 준비를 한곳에. 활동·성적·마감일을 정리하고, 에세이는 입학사정관 평가 기준으로 근거 있는 피드백을 받으세요. 2,370개 대학의 합격률·SAT·ACT·GPA 자료(IPEDS·CDS)로 Reach·Target·Safety를 참고할 수 있어요.">
@@ -77,8 +77,9 @@ textarea { min-height:96px; resize:vertical; line-height:1.55; }
 .mini { font-size:13px; padding:4px 6px; }
 .row { display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin-top:20px; }
 
-.toolbar { display:grid; grid-template-columns:2fr 1fr 1fr 1fr 1fr; gap:10px; margin:0 0 8px; }
-@media (max-width:700px) { .toolbar { grid-template-columns:1fr 1fr; } .toolbar input { grid-column:1 / -1; } }
+.toolbar { display:grid; grid-template-columns:2fr repeat(5, minmax(110px, 1fr)); gap:10px; margin:0 0 8px; }
+@media (max-width:960px) { .toolbar { grid-template-columns:repeat(3, 1fr); } .toolbar input { grid-column:1 / -1; } }
+@media (max-width:700px) { .toolbar { grid-template-columns:1fr 1fr; } .toolbar input { grid-column:1 / -1; } .toolbar select:last-child { grid-column:1 / -1; } }
 .myspec { display:grid; grid-template-columns:repeat(3, 1fr); gap:0 16px; background:var(--bg-2); border-radius:18px; padding:4px 20px 20px; }
 .fitsum { display:flex; flex-wrap:wrap; gap:10px; margin:20px 0 24px; }
 .fitsum button { font:inherit; font-size:15px; border:1px solid var(--line); background:var(--bg); color:var(--fg); border-radius:980px; padding:8px 16px; cursor:pointer; font-variant-numeric:tabular-nums; }
@@ -268,7 +269,7 @@ dialog { border:1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
   <div class="brand" id="brand" role="link" tabindex="0"><svg class="nb-logo" width="22" height="27" viewBox="0 0 44 52" aria-hidden="true"><rect x="4" y="2" width="36" height="48" rx="3" fill="none" stroke="currentColor" stroke-width="3.5"/><line x1="11" y1="2" x2="11" y2="50" stroke="currentColor" stroke-width="2.5"/><rect class="nb-logo-mark" x="16" y="18" width="20" height="9"/><line x1="17" y1="22.5" x2="35" y2="22.5" stroke="currentColor" stroke-width="2.5"/><line x1="17" y1="33" x2="30" y2="33" stroke="currentColor" stroke-width="2.5"/></svg><h1 data-t="title"></h1><small data-t="tagline"></small></div>
   <div class="pills" id="landNav" role="navigation" aria-label="site">
     <a href="#how" data-t="nav_how"></a>
-    <a href="recommendation-demo.html?v=notebook-20261210c" data-t="nav_fit"></a>
+    <a href="recommendation-demo.html?v=notebook-20261214" data-t="nav_fit"></a>
   </div>
   <nav id="tabs" aria-label="menu">
     <button data-tab="about" data-t="tab_about"></button>
@@ -559,6 +560,6 @@ dialog { border:1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
 </dialog>
 
 <footer><span data-t="footer"></span> · <a href="privacy.html">개인정보처리방침 · Privacy</a> · <a href="terms.html">서비스 약관 · Terms</a></footer>
-<script type="module" src="app.js?v=notebook-20261210c"></script>
+<script type="module" src="app.js?v=notebook-20261214"></script>
 </body>
 </html>
