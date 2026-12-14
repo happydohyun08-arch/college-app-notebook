@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<script src="preferences.js?v=notebook-20261214"></script>
+<script src="preferences.js?v=notebook-20261214b"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>원서 노트 · 미국 대학 지원 관리와 에세이 피드백</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -262,7 +262,7 @@ dialog { border:1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
   @keyframes rise { from { opacity:0; transform:perspective(800px) rotateX(24deg) translateY(30px); } }
 }
 </style>
-<link rel="stylesheet" href="design.css?v=notebook-20261214">
+<link rel="stylesheet" href="design.css?v=notebook-20261214b">
 </head>
 <body>
 <header>
@@ -270,7 +270,7 @@ dialog { border:1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
   <div class="brand" id="brand" role="link" tabindex="0"><svg class="nb-logo" width="22" height="27" viewBox="0 0 44 52" aria-hidden="true"><rect x="4" y="2" width="36" height="48" rx="3" fill="none" stroke="currentColor" stroke-width="3.5"/><line x1="11" y1="2" x2="11" y2="50" stroke="currentColor" stroke-width="2.5"/><rect class="nb-logo-mark" x="16" y="18" width="20" height="9"/><line x1="17" y1="22.5" x2="35" y2="22.5" stroke="currentColor" stroke-width="2.5"/><line x1="17" y1="33" x2="30" y2="33" stroke="currentColor" stroke-width="2.5"/></svg><h1 data-t="title"></h1><small data-t="tagline"></small></div>
   <div class="pills" id="landNav" role="navigation" aria-label="site">
     <a href="#how" data-t="nav_how"></a>
-    <a href="recommendation-demo.html?v=notebook-20261214" data-t="nav_fit"></a>
+    <a href="recommendation-demo.html?v=notebook-20261214b" data-t="nav_fit"></a>
   </div>
   <nav id="tabs" aria-label="menu">
     <button data-tab="about" data-t="tab_about"></button>
@@ -421,27 +421,32 @@ dialog { border:1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
     </div>
     <p class="muted" id="specHint" data-t="spec_hint"></p>
     <div class="fitsum" id="fitSum"></div>
-    <div class="toolbar">
+    <div class="filterbar">
       <input id="schoolQ" type="search" autocomplete="off">
-      <select id="schoolState"></select>
-      <select id="schoolKind"></select>
-      <select id="schoolField"></select>
-      <select id="schoolFit"></select>
-      <select id="schoolSort"></select>
+      <button type="button" class="fbtn" id="filterToggle" aria-expanded="false" aria-controls="filterPanel"></button>
     </div>
+    <div class="filterpanel" id="filterPanel" hidden>
+      <label><span data-t="flt_state"></span><select id="schoolState"></select></label>
+      <label><span data-t="flt_kind"></span><select id="schoolKind"></select></label>
+      <label><span data-t="flt_field"></span><select id="schoolField"></select></label>
+      <label><span data-t="flt_fit"></span><select id="schoolFit"></select></label>
+      <label><span data-t="flt_sort"></span><select id="schoolSort"></select></label>
+    </div>
+    <div class="chips" id="activeChips"></div>
     <p class="muted" id="fieldCoverage" role="status"></p>
     <p class="muted" id="schoolCount"></p>
     <div class="card scroll"><table>
-      <thead><tr><th data-t="th_school"></th><th data-t="th_rate"></th><th data-t="th_sat"></th><th data-t="th_act"></th><th data-t="th_gpa"></th><th data-t="th_class"></th><th data-t="th_source"></th><th></th></tr></thead>
+      <thead><tr><th class="stick" data-t="th_school"></th><th data-t="th_rate"></th><th data-t="th_sat"></th><th data-t="th_act"></th><th data-t="th_gpa"></th><th data-t="th_class"></th><th data-t="th_source"></th><th></th></tr></thead>
       <tbody id="schoolRows"></tbody>
     </table></div>
     <div class="row"><button class="btn ghost" id="schoolMore" data-t="show_more"></button></div>
+    <div class="cmptray" id="cmpTray" role="status" hidden><span id="cmpCount"></span><button type="button" class="btn" id="cmpGo" data-t="cmp_go"></button><button type="button" class="cmpx" id="cmpReset">×</button></div>
   </section>
 
   <section id="apps" hidden>
     <h2 data-t="apps_h"></h2><p class="lead" data-t="apps_lead"></p>
     <div class="card scroll"><table>
-      <thead><tr><th data-t="th_school"></th><th data-t="th_round"></th><th data-t="th_deadline"></th><th data-t="th_dday"></th><th data-t="th_status"></th><th></th></tr></thead>
+      <thead><tr><th class="stick" data-t="th_school"></th><th data-t="th_round"></th><th data-t="th_deadline"></th><th data-t="th_dday"></th><th data-t="th_status"></th><th></th></tr></thead>
       <tbody id="appRows"></tbody>
     </table>
     <div class="row" style="padding:0 14px 14px"><button class="btn" id="addApp" data-t="add_school"></button><span class="muted" data-t="apps_note"></span></div></div>
@@ -511,6 +516,11 @@ dialog { border:1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
   </section>
 </main>
 
+<dialog id="cmpDlg" aria-labelledby="cmpH">
+  <h2 id="cmpH" data-t="cmp_h"></h2>
+  <div class="cmpgrid" id="cmpGrid"></div>
+  <div class="row"><button type="button" class="btn ghost" id="cmpClose" data-t="cmp_close"></button></div>
+</dialog>
 <dialog id="gate">
   <h2 data-t="gate_h"></h2><p data-t="gate_p_html"></p>
   <label class="check all"><input type="checkbox" id="gateAll"> <span data-t="gate_all"></span></label>
@@ -561,6 +571,6 @@ dialog { border:1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
 </dialog>
 
 <footer><span data-t="footer"></span> · <a href="privacy.html">개인정보처리방침 · Privacy</a> · <a href="terms.html">서비스 약관 · Terms</a></footer>
-<script type="module" src="app.js?v=notebook-20261214"></script>
+<script type="module" src="app.js?v=notebook-20261214b"></script>
 </body>
 </html>

@@ -69,3 +69,23 @@ select { height:46px; }
 .side button.active { box-shadow:none; border-radius:5px; }
 .top { height:78px; }
 .result { border-radius:7px; }
+
+/* 카드형 맞춤 대학 위저드: 진행 막대 + 한 단계씩 + 큰 선택 카드 */
+.wiz { max-width:760px; margin:8px 0 0; }
+.wiz-prog { height:6px; background:var(--line); border-radius:999px; overflow:hidden; margin-bottom:18px; }
+.wiz-prog i { display:block; width:0; height:100%; background:var(--blue); border-radius:999px; transition:width .25s; }
+.wiz-step { font-size:12px; color:var(--muted); margin-bottom:6px; font-variant-numeric:tabular-nums; }
+#questions .q[hidden] { display:none; }
+#questions .q > label { font-size:22px; font-weight:600; letter-spacing:-.025em; margin-bottom:16px; }
+.wiz-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; }
+.wcard { text-align:left; background:var(--bg); color:var(--fg); border:1.5px solid var(--line); border-radius:8px; padding:18px 16px; min-height:64px; transition:border-color .15s, background-color .15s; }
+.wcard:hover { border-color:var(--blue); }
+.wcard.sel { border-color:var(--blue); background:color-mix(in srgb, var(--blue) 10%, var(--bg)); }
+#questions .wcard b { display:block; margin:0; font:600 15px/1.4 var(--body); color:var(--fg); letter-spacing:-.015em; }
+.presets { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.presets .secondary { border-radius:980px; padding:6px 12px; font-size:13px; }
+.wiz-nav { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:20px; flex-wrap:wrap; }
+.wiz-nav .notice { flex:1; text-align:center; min-width:160px; }
+.wiz-nav button:disabled { opacity:.4; cursor:default; }
+@media (prefers-reduced-motion:reduce) { .wiz-prog i, .wcard { transition:none; } }
+@media (max-width:550px) { .wiz-nav .notice { order:3; flex-basis:100%; text-align:left; } #questions .q > label { font-size:19px; } }

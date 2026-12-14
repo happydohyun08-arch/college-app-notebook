@@ -1,5 +1,5 @@
-import { buildSnapshot, parseSnapshot, localizeEval, localizeOrder, SCHOOL_FIELDS, matchesSchoolField, classify, addEstimates, dday, loadData, signedUp, syncPlan, TERMS_VERSION, roleOf, outSaveState, signinSteps, roleAfterSignin, tabVisible, homeTab, wordCheck, essayKind, ESSAY_KINDS, newApp, addAppOnce, STATUSES, CHECK_ITEMS, CHECK_STATES, appProgress, readyCount, findSchool, itemGroups, studentSummary, totalHours, MAX_ACTIVITIES, MAX_HONORS, buildHighlights, highlightTone } from "./logic.js?v=notebook-20261214";
-import { STR, ACTIVITY_TYPES, GRADES, RECOGNITION } from "./i18n.js?v=notebook-20261214";
+import { buildSnapshot, parseSnapshot, localizeEval, localizeOrder, SCHOOL_FIELDS, matchesSchoolField, classify, addEstimates, dday, loadData, signedUp, syncPlan, TERMS_VERSION, roleOf, outSaveState, signinSteps, roleAfterSignin, tabVisible, homeTab, wordCheck, essayKind, ESSAY_KINDS, newApp, addAppOnce, STATUSES, CHECK_ITEMS, CHECK_STATES, appProgress, readyCount, findSchool, itemGroups, studentSummary, totalHours, MAX_ACTIVITIES, MAX_HONORS, buildHighlights, highlightTone } from "./logic.js?v=notebook-20261214b";
+import { STR, ACTIVITY_TYPES, GRADES, RECOGNITION } from "./i18n.js?v=notebook-20261214b";
 
 // Worker 주소. 바꾸면 worker/wrangler.toml의 ALLOWED_ORIGIN도 사이트 주소와 맞아야 한다.
 const WORKER_URL = "https://college-essay-eval.personalcollegemanager.workers.dev";
@@ -509,7 +509,55 @@ function schoolControls() {
   $("#schoolField").setAttribute("aria-label", t("all_fields"));
   fill($("#schoolFit"), [["", t("all_fits")], ...["Reach", "Target", "Safety", "Unknown"].map((x) => [x, t(x)])], "fit");
   fill($("#schoolSort"), [["name", t("sort_name")], ["fit", t("sort_fit")], ["rate_asc", t("sort_rate_asc")], ["rate_desc", t("sort_rate_desc")]], "sort");
+  // 고른 조건은 칩으로 보여 주고 ×로 하나씩 지운다 (정렬은 조건이 아니라 칩에서 뺀다).
+  const on = [["state", "#schoolState"], ["kind", "#schoolKind"], ["field", "#schoolField"], ["fit", "#schoolFit"]].filter(([k]) => sv[k]);
+  const reset = (keys) => { for (const k of keys) sv[k] = ""; schoolLimit = 50; renderSchools(); };
+  $("#filterToggle").textContent = `⚙ ${t("flt_btn")}${on.length ? ` · ${on.length}` : ""} ${$("#filterPanel").hidden ? "▾" : "▴"}`;
+  $("#activeChips").replaceChildren(...on.map(([k, id]) => el("span", { className: "chip" }, $(id).selectedOptions[0]?.textContent ?? sv[k],
+    el("button", { type: "button", ariaLabel: t("flt_remove"), title: t("flt_remove"), textContent: "×", onclick: () => reset([k]) }))),
+    ...(on.length > 1 ? [el("button", { type: "button", className: "btn ghost mini", textContent: t("flt_clear"), onclick: () => reset(on.map(([k]) => k)) })] : []));
 }
+$("#filterToggle").addEventListener("click", () => {
+  const open = $("#filterPanel").hidden;
+  $("#filterPanel").hidden = !open;
+  $("#filterToggle").setAttribute("aria-expanded", String(open));
+  schoolControls();
+});
+
+// 나란히 비교: 학교 행 체크박스로 2~4곳을 고르면 아래에 비교 바가 뜬다.
+const CMP_MAX = 4;
+const picked = new Map(); // id -> school
+function paintTray() {
+  const n = picked.size, count = t("cmp_count").replace("{n}", n);
+  $("#cmpTray").hidden = n === 0;
+  $("#cmpCount").textContent = n >= CMP_MAX ? `${count} · ${t("cmp_max")}` : n < 2 ? `${count} · ${t("cmp_more")}` : count;
+  $("#cmpGo").disabled = n < 2;
+  $("#cmpReset").ariaLabel = $("#cmpReset").title = t("cmp_reset");
+  for (const c of document.querySelectorAll("#schoolRows input.cmp")) c.disabled = !c.checked && n >= CMP_MAX;
+}
+$("#cmpReset").addEventListener("click", () => { picked.clear(); for (const c of document.querySelectorAll("#schoolRows input.cmp")) c.checked = false; paintTray(); });
+$("#cmpClose").addEventListener("click", () => $("#cmpDlg").close());
+$("#cmpGo").addEventListener("click", () => {
+  const pct = (v) => (v == null ? "–" : `${Math.round(v * 1000) / 10}%`);
+  const usd = (v) => `$${v.toLocaleString("en-US")}`;
+  const row = (k, v) => el("div", { className: "cmprow" }, el("span", { textContent: t(k) }), typeof v === "string" ? el("b", { textContent: v }) : v);
+  $("#cmpGrid").replaceChildren(...[...picked.values()].map((sc) => {
+    const r = classify(data.profile, sc), a = sc.aid ?? {};
+    const cost = a.tuition_fees != null || a.room_board != null ? usd((a.tuition_fees ?? 0) + (a.room_board ?? 0)) : "–";
+    const aid = a.intl_aid == null ? "–" : [t(a.intl_aid ? "aid_yes" : "aid_no"), a.intl_avg != null && `${t("aid_avg")} ${usd(a.intl_avg)}`].filter(Boolean).join(" · ");
+    return el("div", { className: "cmpcard" }, el("h3", { textContent: sc.name }),
+      el("div", { className: "muted", textContent: [sc.city && `${sc.city}, ${sc.state}`, sc.control && t(sc.control)].filter(Boolean).join(" · ") }),
+      row("th_class", el("span", { className: `tag ${r.label}`, textContent: t(r.label) })),
+      row("th_rate", sc.open_admission ? t("open_adm") : pct(sc.admit_rate)),
+      row("th_sat", sc.sat25 && sc.sat75 ? `${sc.sat_approx ? "≈ " : ""}${sc.sat25}–${sc.sat75}` : "–"),
+      row("th_act", sc.act25 && sc.act75 ? `${sc.act25}–${sc.act75}` : "–"),
+      row("th_gpa", sc.gpa_avg != null ? String(sc.gpa_avg) : "–"),
+      row("cmp_aid", aid),
+      row("cmp_cost", cost),
+      el("button", { type: "button", className: "btn mini", textContent: t("add_to_list"), onclick: () => { $("#cmpDlg").close(); addApp(sc.name, sc.id); } }));
+  }));
+  $("#cmpDlg").showModal();
+});
 // 학교 탭에서 바로 내 스펙을 넣으면 '내 정보'와 같이 저장되고 분류가 바로 바뀐다.
 $("#mySpec").addEventListener("input", (e) => {
   if (!e.target.name) return;
@@ -571,8 +619,10 @@ async function renderSchools() {
   $("#fieldCoverage").textContent = t("field_coverage").replace("{n}", schools.filter((s) => s.fields?.length).length.toLocaleString()).replace("{total}", schools.length.toLocaleString());
   $("#schoolCount").textContent = t("school_count").replace("{n}", list.length.toLocaleString()).replace("{m}", Math.min(schoolLimit, list.length).toLocaleString());
   $("#schoolMore").hidden = list.length <= schoolLimit;
+  paintTray();
   body.replaceChildren(...list.slice(0, schoolLimit).map(({ sc, r }) => el("tr", {},
-    el("td", {}, sc.web ? el("a", { href: sc.web, target: "_blank", rel: "noopener", textContent: sc.name }) : sc.name,
+    el("td", { className: "stick" }, el("input", { type: "checkbox", className: "cmp", checked: picked.has(sc.id), disabled: !picked.has(sc.id) && picked.size >= CMP_MAX, ariaLabel: `${t("cmp_pick")}: ${sc.name}`, title: t("cmp_pick"),
+      onchange: (e) => { e.target.checked ? picked.set(sc.id, sc) : picked.delete(sc.id); paintTray(); } }), " ", sc.web ? el("a", { href: sc.web, target: "_blank", rel: "noopener", textContent: sc.name }) : sc.name,
       el("div", { className: "muted", textContent: [sc.city && `${sc.city}, ${sc.state}`, sc.control && t(sc.control), sc.kind && t(`k_${sc.kind}`), sc.hbcu && t("hbcu"), sc.note].filter(Boolean).join(" · ") }),
       el("div", { className: "muted", textContent: sc.fields?.length ? sc.fields.map((f) => t(`field_${f}`)).join(" · ") : t("field_unreviewed") }),
       ...(sc.fields_sources ?? []).map((url, i) => el("a", { className: "mini", href: url, target: "_blank", rel: "noopener", textContent: `${t("field_source")} ${i + 1} ↗ ` })),

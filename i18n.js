@@ -423,3 +423,17 @@ Object.assign(STR.en, {
   nb_priv_h: "Privacy", nb_priv1: "Your saved data opens only after Google confirms it is you.", nb_priv2: "A counselor sees only what the student shares.", nb_priv3: "Your writing goes to the AI provider only when you press an AI button and agree. It is never used for ads or sold.",
   nb_end_h: "You can start without signing in.",
 });
+
+// 학교 탭: 필터 패널·활성 조건 칩·나란히 비교
+Object.assign(STR.ko, {
+  flt_btn: "필터", flt_state: "주", flt_kind: "학교 유형", flt_field: "전공 분야", flt_fit: "내 분류", flt_sort: "정렬",
+  flt_remove: "조건 지우기", flt_clear: "모두 지우기",
+  cmp_pick: "비교에 넣기", cmp_count: "{n}곳 선택됨", cmp_go: "나란히 비교하기", cmp_more: "1곳 더 고르면 비교할 수 있어요", cmp_max: "최대 4곳까지 비교할 수 있어요",
+  cmp_reset: "선택 비우기", cmp_h: "나란히 비교", cmp_close: "닫기", cmp_aid: "유학생 장학금", cmp_cost: "연간 비용 (학비+기숙사)",
+});
+Object.assign(STR.en, {
+  flt_btn: "Filters", flt_state: "State", flt_kind: "College type", flt_field: "Field", flt_fit: "My fit", flt_sort: "Sort",
+  flt_remove: "Remove filter", flt_clear: "Clear all",
+  cmp_pick: "Add to compare", cmp_count: "{n} selected", cmp_go: "Compare side by side", cmp_more: "Pick one more to compare", cmp_max: "You can compare up to 4 colleges",
+  cmp_reset: "Clear selection", cmp_h: "Side-by-side comparison", cmp_close: "Close", cmp_aid: "International aid", cmp_cost: "Annual cost (tuition + room)",
+});

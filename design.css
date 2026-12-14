@@ -183,3 +183,43 @@ input,select,textarea { border-radius:6px; background:var(--bg-2); font-size:14p
 .nb-dot { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:8px; vertical-align:middle; background:var(--hl); }
 .nb-flash { animation:nbFlash 1.5s ease-out; }
 @keyframes nbFlash { 0% { background:color-mix(in srgb, var(--mark) 45%, transparent); } 100% { background:transparent; } }
+
+/* 학교 탭: 검색 + 필터 토글 + 접이식 패널 + 조건 칩 */
+.filterbar { display:flex; gap:10px; align-items:center; margin:0 0 10px; }
+.filterbar input { flex:1; min-width:0; }
+.fbtn { flex:none; font:inherit; font-size:14px; border:1px solid var(--line); background:var(--bg); color:var(--fg); border-radius:6px; padding:9px 14px; cursor:pointer; white-space:nowrap; }
+.fbtn:hover, .fbtn[aria-expanded="true"] { border-color:var(--accent); }
+.filterpanel { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:12px; padding:16px; margin:0 0 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg-2); }
+.filterpanel[hidden] { display:none; }
+.filterpanel label span { display:block; font-size:12px; color:var(--muted); margin-bottom:4px; }
+.filterpanel select { width:100%; }
+.chips { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:0 0 8px; }
+.chips:empty { display:none; }
+.chip { display:inline-flex; align-items:center; gap:4px; padding:3px 4px 3px 11px; border-radius:980px; background:var(--tint); border:1px solid var(--line); font-size:13px; }
+.chip button { border:0; background:none; color:var(--muted); font-size:15px; line-height:1; width:22px; height:22px; border-radius:50%; cursor:pointer; }
+.chip button:hover { color:var(--fg); background:var(--line); }
+
+/* 학교 이름 열 고정: 모바일 가로 스크롤에도 이름이 보인다 */
+#schools table { min-width:860px; }
+#schools .stick { position:sticky; left:0; z-index:1; background:var(--bg); padding-left:2px; box-shadow:1px 0 0 var(--line); }
+#schools td.stick { min-width:240px; max-width:340px; }
+#schools input.cmp { width:16px; min-width:0; height:16px; padding:0; margin:0 6px 0 0; vertical-align:-2px; accent-color:var(--accent); cursor:pointer; }
+@media (max-width:700px) { #schools td.stick { min-width:170px; max-width:48vw; } #schools td.stick input.cmp { display:block; margin:0 0 6px; } }
+
+/* 비교 바와 나란히 비교 창 */
+.cmptray { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); z-index:30; display:flex; align-items:center; gap:12px; max-width:calc(100% - 24px); padding:8px 8px 8px 18px; border-radius:980px; background:var(--fg); color:var(--bg); box-shadow:0 12px 30px rgb(0 0 0 / .22); font-size:13px; }
+.cmptray[hidden] { display:none; }
+.cmptray .btn:not(.ghost) { background:var(--accent); color:var(--accent-ink); font-size:13px; padding:7px 14px; border-radius:980px; white-space:nowrap; }
+.cmptray .btn:not(.ghost):hover { background:var(--accent-hover); color:var(--accent-ink); }
+.cmpx { border:0; background:none; color:inherit; opacity:.7; font-size:18px; width:28px; height:28px; border-radius:50%; cursor:pointer; }
+.cmpx:hover { opacity:1; }
+#cmpDlg { max-width:1040px; }
+.cmpgrid { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px; margin:16px 0 4px; }
+.cmpcard { border:1px solid var(--line); border-radius:8px; padding:16px; background:var(--bg-2); display:flex; flex-direction:column; }
+.cmpcard h3 { margin:0 0 2px; font-size:16px; font-weight:600; letter-spacing:-.02em; }
+.cmpcard > .muted { font-size:12px; margin-bottom:8px; }
+.cmprow { display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-top:1px solid var(--line); font-size:13px; }
+.cmprow span:first-child { color:var(--muted); }
+.cmprow b { font-weight:600; text-align:right; font-variant-numeric:tabular-nums; }
+.cmpcard .btn { margin-top:auto; align-self:flex-start; margin-top:12px; }
+@media (max-width:700px) { .cmptray { width:calc(100% - 24px); border-radius:14px; padding:8px 8px 8px 14px; gap:8px; font-size:12px; } .cmptray > span { flex:1; min-width:0; line-height:1.35; } }
