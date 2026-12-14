@@ -181,3 +181,31 @@ export function fitRank(a, schools, extra, classify) {
   rows.sort((p, q) => q.ov.pts - p.ov.pts || (q.score ?? -1) - (p.score ?? -1) || q.coverage - p.coverage || q.grads - p.grads || p.s.name.localeCompare(q.s.name));
   return { error: null, rows };
 }
+
+/**
+ * 내 티어 리스트. 학교마다 특징값을 뽑아 가중치를 곱한 점수를 내고, 후보 안에서 순서대로 S(상위 5%)·A(~20%)·B(~50%)·C(~80%)·D로 나눈다.
+ * 처음 가중치는 종합평가(overall)와 같은 기준이다. 사용자가 학교를 다른 티어로 옮기면 그 티어 학교들의 점수에 가까워지도록
+ * 가중치를 고친다 (정규화 LMS, 온라인 선형 회귀).
+ * ponytail: 브라우저 안의 작은 선형 모델이라 '내 취향'만 배운다. 합격 결과 자료가 쌓이면 서버에서 함께 학습하는 모델로.
+ */
+export const TIERS = ["S", "A", "B", "C", "D"];
+const TIER_SHARE = [0.05, 0.2, 0.5, 0.8];
+export const TIER_FEATURES = ["fit", "safety", "target", "reach", "selective", "rank50", "budget", "aid"];
+export const tierWeights = (a) => ({ fit: 1, safety: 1, target: 1, reach: -1, selective: -1, rank50: 1, budget: 1, aid: a?.aid ? 1 : 0 });
+export const tierFeatures = (r, a) => ({
+  fit: r.score == null ? 0 : (r.score - 5) / 2.5,
+  safety: +(r.label === "Safety"), target: +(r.label === "Target"), reach: +(r.label === "Reach"),
+  selective: +(r.s.admit_rate < 0.15),
+  rank50: +(!!r.rank?.national && r.rank.num != null && r.rank.num <= 50),
+  budget: r.cost == null ? -1 : r.cost <= a.budget ? 1 : 0,
+  aid: r.aid?.has === true ? 1 : r.aid?.has === false ? -1 : 0,
+});
+export const tierScore = (f, w) => TIER_FEATURES.reduce((s, k) => s + (w[k] ?? 0) * f[k], 0);
+/** 점수 높은 순 i번째(0부터) 학교의 티어. n은 후보 수. */
+export const tierAt = (i, n) => { const k = TIER_SHARE.findIndex((c) => i < Math.max(1, Math.round(c * n))); return TIERS[k < 0 ? 4 : k]; };
+/** 이 학교 점수가 target(옮긴 티어 학교들의 가운데 점수)에 가까워지도록 가중치를 고친다. */
+export function learnTier(w, f, target, rate = 0.5) {
+  const err = target - tierScore(f, w);
+  const norm = TIER_FEATURES.reduce((s, k) => s + f[k] * f[k], 0) || 1;
+  return Object.fromEntries(TIER_FEATURES.map((k) => [k, Math.round(((w[k] ?? 0) + (rate * err * f[k]) / norm) * 1000) / 1000]));
+}

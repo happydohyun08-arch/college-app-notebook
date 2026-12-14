@@ -1435,3 +1435,23 @@ for (const id of ["ko-4", "en-4"]) assert.ok(fs.readFileSync(new URL("./privacy.
   assert.equal(buildHighlights(essay, null).matched, 0);
   console.log("essay highlight check passed");
 }
+
+// 내 티어 리스트: 종합평가 기준에서 출발해, 사용자가 옮긴 티어 쪽으로 가중치를 배운다.
+{
+  const { tierWeights, tierFeatures, tierScore, tierAt, learnTier } = await import("./recommend.js");
+  assert.deepEqual(Array.from({ length: 20 }, (_, i) => tierAt(i, 20)).join(""), "SAAABBBBBBCCCCCCDDDD", "5/15/30/30/20% split");
+  assert.equal(tierAt(0, 3), "S");
+  const a = { budget: 80000, aid: false };
+  const dream = { s: { admit_rate: 0.06 }, score: 10, label: "Reach", rank: { national: true, num: 10 }, cost: 90000, aid: { has: true } };
+  const safe = { s: { admit_rate: 0.6 }, score: 9, label: "Safety", rank: null, cost: 50000, aid: { has: null } };
+  let w = tierWeights(a);
+  assert.ok(tierScore(tierFeatures(safe, a), w) > tierScore(tierFeatures(dream, a), w), "starts from the overall rule");
+  const top = tierScore(tierFeatures(safe, a), w);
+  for (let i = 0; i < 4; i++) w = learnTier(w, tierFeatures(dream, a), top + 1);
+  assert.ok(tierScore(tierFeatures(dream, a), w) > top, "moving the dream school up is learned");
+  assert.ok(w.rank50 > 1 && w.selective > -1, "prestige weights rise");
+  const page = fs.readFileSync(new URL("./recommendation-demo.html", import.meta.url), "utf8");
+  for (const k of ["sort_tier", "tierHelp", "tierWhy", "tierReset", ...["S", "A", "B", "C", "D"].map((x) => "tier_" + x), ...Object.keys(w).map((x) => "tf_" + x)])
+    assert.equal(page.match(new RegExp(`[{,]${k}:'`, "g"))?.length, 2, `fit page ko/en text ${k}`);
+  console.log("tier list check passed");
+}

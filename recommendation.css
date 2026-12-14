@@ -89,3 +89,23 @@ select { height:46px; }
 .wiz-nav button:disabled { opacity:.4; cursor:default; }
 @media (prefers-reduced-motion:reduce) { .wiz-prog i, .wcard { transition:none; } }
 @media (max-width:550px) { .wiz-nav .notice { order:3; flex-basis:100%; text-align:left; } #questions .q > label { font-size:19px; } }
+
+/* 내 티어 리스트 */
+.tierboard { grid-column:1/-1; display:flex; flex-direction:column; gap:10px; }
+.tierrow { display:grid; grid-template-columns:110px minmax(0,1fr); border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--bg); }
+.tierlab { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:2px; padding:12px 8px; text-align:center; background:color-mix(in srgb, var(--blue) var(--mix), var(--bg)); }
+.tierlab b { font:700 26px/1 var(--body); color:var(--fg); }
+.tierlab small { font-size:11.5px; color:var(--fg); opacity:.75; }
+.tierrow.tS { --mix:42%; } .tierrow.tA { --mix:30%; } .tierrow.tB { --mix:19%; } .tierrow.tC { --mix:10%; } .tierrow.tD { --mix:3%; }
+.tierchips { display:flex; flex-wrap:wrap; gap:8px; padding:12px; align-items:center; }
+.tierchip { display:flex; align-items:center; gap:4px; border:1px solid var(--line); border-radius:8px; padding:6px 6px 6px 11px; background:var(--tile); max-width:100%; }
+.tierchip > div { min-width:0; }
+.tierchip span { display:block; font-size:13px; font-weight:500; line-height:1.35; }
+.tierchip small { display:block; font-size:11px; color:var(--muted); }
+.tierchip button { border:1px solid var(--line); background:var(--bg); color:var(--fg); border-radius:5px; width:26px; height:26px; padding:0; font-size:11px; flex:none; }
+.tierchip button:hover:not(:disabled) { border-color:var(--blue); color:var(--blue); }
+.tierchip button:disabled { opacity:.3; cursor:default; }
+.tierwhy { font-size:12.5px; color:var(--muted); border-top:1px solid var(--line); padding-top:10px; }
+.tierwhy summary { cursor:pointer; }
+.tierwhy .secondary { margin-top:10px; }
+@media (max-width:550px) { .tierchip { flex:1 1 100%; justify-content:space-between; } .tierrow { grid-template-columns:1fr; } .tierlab { flex-direction:row; justify-content:flex-start; gap:10px; padding:8px 12px; } .tierlab b { font-size:20px; } }
