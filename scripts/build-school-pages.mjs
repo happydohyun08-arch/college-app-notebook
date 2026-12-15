@@ -10,6 +10,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const BASE = "https://happydohyun08-arch.github.io/college-app-notebook/";
 const OUT = path.join(ROOT, "schools");
 const T = STR.ko;
+const BEACON = `<!-- Cloudflare Web Analytics (쿠키 없음) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f6f0c8549c80454281f9f06ebd463805"}'></script>`;
 const today = process.env.BUILD_DATE ?? new Date().toISOString().slice(0, 10);
 
 const all = JSON.parse(fs.readFileSync(path.join(ROOT, "schools.json"), "utf8"));
@@ -81,6 +82,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 ${body}
 </main>
 <footer>College App Manager · 무료 · 자료는 미국 교육부(IPEDS)와 각 대학 Common Data Set(CDS), 대학 공식 페이지에서 가져왔어요. 참고용이며 최종 확인은 대학 공식 입학처에서 해 주세요. 자료 페이지 생성일 ${today}.</footer>
+${BEACON}
 </body>
 </html>
 `;

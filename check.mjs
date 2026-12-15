@@ -794,7 +794,9 @@ console.log("school field filter check passed");
   const terms = fs.readFileSync(new URL("./terms.html", import.meta.url), "utf8");
   for (const s of ["drive.appdata", "해시", "hashes", "Anthropic", "Limited Use", 'id="ko"', 'id="en"', "prefers-color-scheme", "mailto:" + STR.en.contact_value]) assert.ok(priv.includes(s), `privacy.html has ${s}`);
   assert.ok(terms.includes(STR.ko.terms_html.slice(0, 40)) && terms.includes(STR.en.terms_html.slice(0, 40)) && terms.includes("Anthropic"), "terms.html copies i18n terms");
-  for (const h of [priv, terms]) assert.ok(!/<(script|link)\b/i.test(h) && !h.includes("TODO_CONTACT"), "no external assets, no TODO");
+  // Cloudflare Web Analytics beacon(쿠키 없음)만 허용
+  const noBeacon = (h) => h.replace(/<script type='module' src='https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js' data-cf-beacon='[^']*'><\/script>/, "");
+  for (const h of [priv, terms].map(noBeacon)) assert.ok(!/<(script|link)\b/i.test(h) && !h.includes("TODO_CONTACT"), "no external assets, no TODO");
   // 페이지 문구가 코드와 맞는지: 드라이브 권한과 해시 보관 기간
   assert.match(fs.readFileSync(new URL("./app.js", import.meta.url), "utf8"), /scope: `\$\{GD_API\}\/auth\/drive\.appdata(`|\$\{wantFile \? ` \$\{FILE_SCOPE\}` : ""\}`)/); // drive.file은 카운슬러 공유 때만
   assert.match(fs.readFileSync(new URL("./worker/index.js", import.meta.url), "utf8"), /expirationTtl: 172800/);
@@ -1397,7 +1399,8 @@ for (const id of ["ko-4", "en-4"]) assert.ok(fs.readFileSync(new URL("./privacy.
   const vers = [...page.matchAll(/(?:from '\.\/(?:recommend|logic)\.js|getJSON\('(?:recommend|schools)\.json)\?v=(\w+)'/g)].map((m) => m[1]);
   assert.equal(vers.length, 4); assert.equal(new Set(vers).size, 1, "one cache version for the fit page's modules and data");
   for (const v of [...FIELDS.region, ...FIELDS.size, ...FIELDS.setting]) assert.ok(new RegExp(`[{,]${v}:'`).test(page), `fit page label ${v}`);
-  const code = page.slice(page.indexOf('<script type="module">') + 22, page.lastIndexOf("</script>")).replace(/^import .*$/gm, "");
+  const start = page.indexOf('<script type="module">') + 22;
+  const code = page.slice(start, page.indexOf("</script>", start)).replace(/^import .*$/gm, "");
   assert.doesNotThrow(() => new Function(code), "fit page script parses");
   for (const k of ["aid_yes", "aid_no", "aid_unknown", "ov_g0", "ov_g1", "ov_g2", "ov_g3", "grp_Reach", "grp_Target", "grp_Safety", "grp_Unknown", ...new Set(fs.readFileSync(new URL("./recommend.js", import.meta.url), "utf8").match(/"ov_[a-z_]+"/g).map((m) => m.slice(1, -1)))])
     assert.equal(page.match(new RegExp(`[{,]${k}:'`, "g"))?.length, 2, `fit page ko/en text ${k}`);

@@ -42,4 +42,5 @@ document.querySelector('.workspace-nav').addEventListener('keydown',e=>{if(!['Ar
 document.querySelectorAll('.task input').forEach(c=>c.onchange=()=>{const n=document.querySelectorAll('.task input:checked').length;$('task-count').textContent=n+' / 4';$('percent').textContent=n*25+'%';$('progress').style.width=n*25+'%';});
 $('editor').oninput=()=>{drafts[lang]=$('editor').value;$('saveStatus').textContent='';count();};$('saveDraft').onclick=()=>{drafts[lang]=$('editor').value;$('saveStatus').textContent=t('stored');};
 document.querySelectorAll('.bookmark').forEach(b=>b.onclick=()=>{const active=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(active));b.textContent=t(active?'saved':'save');$('collegeStatus').textContent=t(active?'added':'removed');});translate();
-</script></body></html>
+</script><!-- Cloudflare Web Analytics (쿠키 없음) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f6f0c8549c80454281f9f06ebd463805"}'></script>
+</body></html>

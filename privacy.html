@@ -31,6 +31,7 @@ code { background:var(--bg-2); padding:1px 5px; border-radius:4px; font-size:.9e
 
 <h3>1. 내 자료는 어디에 저장되나요</h3>
 <p>성적, 활동, 에세이, 지원 목록은 이 기기의 브라우저 저장소(localStorage)에 저장돼요. Google로 로그인하면 같은 자료가 운영자 서버(4번)에도 저장돼서 다른 기기에서 이어 쓸 수 있어요. 로그인하지 않으면 브라우저에만 있고, 운영자는 그 자료를 갖고 있지 않아 복구해 드릴 수 없어요.</p>
+<p>쿠키 없는 방문 통계(Cloudflare Web Analytics)로 방문 수만 집계하고, 개인을 식별하지 않아요.</p>
 
 <h3>2. 외부로 나가는 경우: AI 평가</h3>
 <p>'AI 평가' 또는 'AI 순서 추천'을 누르고 매번 동의했을 때만, 그때 보낸 글(에세이·질문·학교 이름, 또는 활동·수상 목록과 전공)이 평가 서버(Cloudflare Workers)를 거쳐 Anthropic(Claude를 만든 회사)의 API로 전달돼요. 평가 서버는 그 내용을 저장하거나 기록하지 않고, 결과만 돌려줘요. Anthropic의 처리 방식은 <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic 개인정보 처리방침</a>을 따라요. 보내기 전에 이름·연락처·학교 같은 개인정보는 지워 주세요.</p>
@@ -96,6 +97,7 @@ code { background:var(--bg-2); padding:1px 5px; border-radius:4px; font-size:.9e
 
 <h3>1. Where your data is stored</h3>
 <p>Your scores, activities, essays and college list are stored in this device's browser storage (localStorage). When you sign in with Google, the same data is also stored on the operator's server (section 4) so you can continue on another device. Without signing in it stays only in your browser, and the operator does not hold it and cannot restore it.</p>
+<p>We count visits with cookie-free visitor statistics (Cloudflare Web Analytics), which only tallies visits and does not identify individuals.</p>
 
 <h3>2. When data leaves your browser: AI feedback</h3>
 <p>Only when you press 'AI feedback' or 'AI order' and agree each time, the content you send (the essay, prompt and college name, or your activity and honors list with your major) goes through the feedback server (Cloudflare Workers) to the Anthropic API (Anthropic makes Claude). The server does not store or log it; it only returns the result. Anthropic handles it under the <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic privacy policy</a>. Remove personal details such as your name, contact details or school before sending.</p>
@@ -156,5 +158,6 @@ code { background:var(--bg-2); padding:1px 5px; border-radius:4px; font-size:.9e
 </ul>
 </section>
 </main>
+<!-- Cloudflare Web Analytics (쿠키 없음) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f6f0c8549c80454281f9f06ebd463805"}'></script>
 </body>
 </html>
