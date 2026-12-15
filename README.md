@@ -70,7 +70,7 @@ npx wrangler deploy
 값을 넣으면 `source`와 `year`도 꼭 넣는다 (`node check.mjs`가 검사함).
 
 ## 처음 공개 전에 할 일
-- 개인정보 문의처: dlehgus080310@gmail.com (`i18n.js`의 `contact_value`).
+- 개인정보 문의처: dohyunlee0310@gmail.com (`i18n.js`의 `contact_value`).
 
 ## 채점 보정 검사 (calibrate.mjs)
 품질을 미리 아는 연습용 에세이 15편(직접 쓴 가짜 글: 강/중/약 personal, 일반·구체 why us, 전공 동기, 짧은 답, 이력서 나열, 사전 단어, 주입 시도, 그리고 v8에서 더한 강·약 공동체, 다른 학교 이름, 자기소개 재활용, 만든 것 설명)을 배포된 Worker로 보내 점수·유형·경고 신호가 기대 범위에 드는지, 인용과 line_notes 인용이 원문에 있는지 확인합니다.
