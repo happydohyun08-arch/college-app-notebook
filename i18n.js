@@ -495,3 +495,12 @@ Object.assign(STR.en, {
   ev_no_hl: "Quotes could not be matched verbatim in your draft, so highlights are skipped. Review each card in the panel on the right.",
   ev_crit_aria: "Filter by rubric criterion", ev_panel_aria: "Essay feedback panel",
 });
+
+// 검색 크롤러용 기본 문구와 동일하게 유지합니다.
+Object.assign(STR.ko, {
+  "land_h_html": "미국 대학 추천과 에세이 첨삭,<br>원서 노트에서.",
+  "land_sub": "원서 노트는 미국 대학 지원자를 위한 대학 추천·에세이 첨삭 도구예요. 전공·예산·선호 조건으로 대학을 비교하고, 에세이는 5개 기준의 근거 있는 피드백으로 다듬어요. 활동·성적·마감일을 함께 관리하며, 대학별 자료의 출처와 연도를 확인할 수 있어요."
+});
+
+Object.assign(STR.ko, {"seo_summary_html":"<span class=\"quick-line\">원서 노트는 미국 대학 지원자를 위한 대학 추천·에세이 첨삭 도구예요.</span><span class=\"quick-line\">전공·예산·선호 조건으로 대학을 비교하고, 에세이는 5개 기준의 근거 있는 피드백으로 다듬어요.</span><span class=\"quick-line\">활동·성적·마감일을 함께 관리하며, 대학별 자료의 출처와 연도를 확인할 수 있어요.</span>","page_title":"원서 노트 · 미국 대학 추천과 에세이 첨삭"});
+Object.assign(STR.en, {"seo_summary_html":"<span class=\"quick-line\">College App Notebook helps students explore US colleges and improve application essays.</span><span class=\"quick-line\">Compare colleges by major, budget and preferences, and revise essays using feedback across five criteria.</span><span class=\"quick-line\">Manage activities, grades and deadlines, with sources and years for college data.</span>","page_title":"College App Notebook · College fit and essay feedback"});
