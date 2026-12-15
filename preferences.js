@@ -6,6 +6,8 @@
   const validLang = value => ['ko', 'en'].includes(value);
   const storedLang = read('college-app.lang');
   let lang = validLang(storedLang) ? storedLang : validLang(legacy) ? legacy : navigator.language?.startsWith('ko') ? 'ko' : 'en';
+  const urlLang = new URLSearchParams(location.search).get('lang'); // 영어 학교 페이지에서 ?lang=en으로 들어올 때
+  if (validLang(urlLang)) { lang = urlLang; try { localStorage.setItem('college-app.lang', urlLang); } catch {} }
   let theme = read('college-app.theme');
   const media = matchMedia('(prefers-color-scheme: dark)');
   if (!['light', 'dark'].includes(theme)) theme = null;

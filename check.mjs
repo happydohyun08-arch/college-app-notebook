@@ -1470,3 +1470,20 @@ for (const id of ["ko-4", "en-4"]) assert.ok(fs.readFileSync(new URL("./privacy.
   for (const k of new Set([...html.matchAll(/data-t="([a-z0-9_]+)"/g)].map((m) => m[1]))) assert.ok(STR.ko[k] && STR.en[k], `html i18n ${k}`);
   console.log("ui draft 1-3 check passed");
 }
+
+// 학교 페이지 영어판: 한국어판과 같은 주소 짝, hreflang, 화면에 한국어가 남지 않음
+{
+  const ko = fs.readdirSync(new URL("./schools/", import.meta.url)).filter((f) => f.endsWith(".html")).sort();
+  const en = fs.readdirSync(new URL("./en/schools/", import.meta.url)).filter((f) => f.endsWith(".html")).sort();
+  assert.deepEqual(en, ko, "en/schools pairs with schools");
+  for (const f of ["index.html", ko.find((x) => x !== "index.html")]) {
+    const k = fs.readFileSync(new URL(`./schools/${f}`, import.meta.url), "utf8");
+    const e = fs.readFileSync(new URL(`./en/schools/${f}`, import.meta.url), "utf8");
+    assert.ok(e.includes('<html lang="en">') && e.includes('content="en_US"') && e.includes("?lang=en"), `en ${f} is English`);
+    assert.ok(!/[가-힣]/.test(e), `en ${f} has no Korean`);
+    for (const h of [k, e]) assert.ok(/hreflang="ko"/.test(h) && /hreflang="en"/.test(h) && /hreflang="x-default" href="[^"]*\/en\/schools\//.test(h), `hreflang ${f}`);
+  }
+  const map = fs.readFileSync(new URL("./sitemap.xml", import.meta.url), "utf8");
+  assert.equal((map.match(/<loc>/g) ?? []).length, 1 + 2 * ko.length, "sitemap has ko + en school pages");
+  console.log(`school pages en check passed (${en.length} x 2)`);
+}
