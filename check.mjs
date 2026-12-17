@@ -1373,7 +1373,8 @@ for (const id of ["ko-4", "en-4"]) assert.ok(fs.readFileSync(new URL("./privacy.
   // 종합평가: 적합도 + 합격 가능성 + 비용(+장학금)
   const fakeClassify = (sc, s) => ({ label: s.admit_rate < 0.15 ? "Reach" : "Safety" });
   const ev = fitRank({ ...ans, scores: { gpa: "3.9" } }, fake, x, fakeClassify).rows[0];
-  assert.equal(ev.label, "Safety"); assert.equal(ev.ov.pts, 4, "fit 10 (+2), Safety (+1), in budget (+1)"); assert.equal(ev.ov.grade, 3);
+  assert.equal(ev.label, "Safety"); assert.equal(ev.ov.pts, 4, "fit 10 (+2), Safety (+1), in budget (+1)"); assert.equal(ev.ov.grade, 2, "4 points is a good pick, not a strong one");
+  // 2026-12-18 fit-learning: 4점 이상을 적극 추천으로 두면 예산이 넉넉한 가상 학생 3명 중 89~94%가 적극 추천이었다. 5점 이상만 (아래 big: 5점 → 3).
   assert.equal(fitRank(ans, fake, x, fakeClassify).rows[0].label, null, "no scores, no label");
   const sel = overall({ score: 10, label: "Reach", s: { admit_rate: 0.05 }, cost: 50000, aid: { has: false } }, { budget: 60000, aid: true });
   assert.equal(sel.pts, 2 - 2 + 1 - 1, "very selective Reach and no aid while aid is needed"); assert.equal(sel.grade, 1);
@@ -1382,7 +1383,7 @@ for (const id of ["ko-4", "en-4"]) assert.ok(fs.readFileSync(new URL("./privacy.
   // 자체 평가: 외부 순위(U.S. News)는 쓰지 않고, 전공 과정 규모(같은 전공 학교 중 상위 25%)만 +1
   const { byMajor } = await import("./recommend.js");
   const big = overall({ score: 10, label: "Target", s: { admit_rate: 0.3 }, cost: 1, aid: { has: null }, grads: 300, bigMajor: true }, { budget: 2 });
-  assert.ok(big.notes.some((n) => n.k === "ov_major_big" && n.v === 300) && big.pts === 5, "large program in the field adds 1");
+  assert.ok(big.notes.some((n) => n.k === "ov_major_big" && n.v === 300) && big.pts === 5 && big.grade === 3, "large program in the field adds 1");
   assert.equal(overall({ score: 10, label: "Target", s: { admit_rate: 0.3 }, cost: 1, aid: { has: null }, grads: 5, bigMajor: false, rank: { national: true, num: 1 } }, { budget: 2 }).pts, 4, "rankings add nothing");
   assert.deepEqual([{ grads: 5, ov: { pts: 9 } }, { grads: 50, ov: { pts: 1 } }, { grads: 50, ov: { pts: 3 } }].sort(byMajor).map((r) => r.grads + ":" + r.ov.pts), ["50:3", "50:1", "5:9"], "most graduates first, then overall");
   for (const f of ["recommend.js", "recommendation-demo.html", "app.js", "i18n.js"]) {

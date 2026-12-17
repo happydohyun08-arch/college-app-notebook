@@ -89,7 +89,7 @@ export const byMajor = (p, q) => q.grads - p.grads || q.ov.pts - p.ov.pts;
 /**
  * 종합평가. 적합도 + 합격 가능성(성적이 있을 때) + 비용(장학금이 필요하면 장학금까지)을 점수로 더해 4단계로 나눈다.
  * 외부 대학 순위는 쓰지 않는다. 그 전공 학사 졸업생이 같은 전공 학교들 중 상위 25% 안이면(과정이 큰 곳) +1.
- * grade 3 적극 추천(4점 이상) / 2 추천(2~3) / 1 고려(0~1) / 0 신중(음수). notes는 화면 문장 키(i18n)와 값.
+ * grade 3 적극 추천(5점 이상) / 2 추천(2~4) / 1 고려(0~1) / 0 신중(음수). notes는 화면 문장 키(i18n)와 값.
  */
 export function overall(r, a) {
   const notes = [];
@@ -115,7 +115,7 @@ export function overall(r, a) {
     else if (r.aid.has === false) add(-1, "ov_no_aid");
     else add(-1, "ov_aid_unknown");
   }
-  return { pts, grade: pts >= 4 ? 3 : pts >= 2 ? 2 : pts >= 0 ? 1 : 0, notes };
+  return { pts, grade: pts >= 5 ? 3 : pts >= 2 ? 2 : pts >= 0 ? 1 : 0, notes };
 }
 
 /**
