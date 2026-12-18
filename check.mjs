@@ -1379,6 +1379,13 @@ for (const id of ["ko-4", "en-4"]) assert.ok(fs.readFileSync(new URL("./privacy.
   const sel = overall({ score: 10, label: "Reach", s: { admit_rate: 0.05 }, cost: 50000, aid: { has: false } }, { budget: 60000, aid: true });
   assert.equal(sel.pts, 2 - 2 + 1 - 1, "very selective Reach and no aid while aid is needed"); assert.equal(sel.grade, 1);
   assert.equal(overall({ score: 3, label: "Reach", s: { admit_rate: 0.4 }, cost: null, aid: { has: null } }, { budget: 60000, aid: true }).grade, 0);
+  // 2026-12-19 fit-learning: 고스펙·장학금 필요 학생에게 평균 장학금으로 예산 안에 드는 Target(NC State 순비용 $23,555 등)이 4점, 싼 Safety가 6점이었다.
+  const closes = overall({ score: 10, label: "Target", s: { admit_rate: 0.4 }, cost: 45000, net: 23000, aid: { has: true, avg: 22000 } }, { budget: 30000, aid: true });
+  assert.ok(closes.notes.some((n) => n.k === "ov_aid_yes_avg") && closes.pts === 4, "aid that closes the gap counts as aid (+1)");
+  // 합격률 95% 이상은 Safety여도 더하지 않는다 (누구나 붙는 곳이라 성적 비교가 뜻이 없다).
+  const open = overall({ score: 10, label: "Safety", s: { admit_rate: 0.97 }, cost: 1, aid: { has: null } }, { budget: 2 });
+  assert.ok(open.notes.some((n) => n.k === "ov_safety_open" && n.v === 97) && open.pts === 3, "near-open Safety adds nothing");
+  assert.equal(overall({ score: 10, label: "Safety", s: { admit_rate: 0.94 }, cost: 1, aid: { has: null } }, { budget: 2 }).pts, 4);
   assert.ok(Object.values(rec.s).filter((v) => v.ia).length > 300, "CDS H6 aid for 300+ schools");
   // 자체 평가: 외부 순위(U.S. News)는 쓰지 않고, 전공 과정 규모(같은 전공 학교 중 상위 25%)만 +1
   const { byMajor } = await import("./recommend.js");

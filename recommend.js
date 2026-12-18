@@ -88,6 +88,7 @@ export const byMajor = (p, q) => q.grads - p.grads || q.ov.pts - p.ov.pts;
 
 /**
  * 종합평가. 적합도 + 합격 가능성(성적이 있을 때) + 비용(장학금이 필요하면 장학금까지)을 점수로 더해 4단계로 나눈다.
+ * 합격률 95% 이상인 학교의 Safety는 누구나 붙는 곳이라 더하지 않는다. 장학금 가산은 예산 안이거나 장학금으로 예산 안에 들 때.
  * 외부 대학 순위는 쓰지 않는다. 그 전공 학사 졸업생이 같은 전공 학교들 중 상위 25% 안이면(과정이 큰 곳) +1.
  * grade 3 적극 추천(5점 이상) / 2 추천(2~4) / 1 고려(0~1) / 0 신중(음수). notes는 화면 문장 키(i18n)와 값.
  */
@@ -100,7 +101,7 @@ export function overall(r, a) {
   else if (r.score >= 5) add(1, "ov_fit_mid", r.score);
   else add(-1, "ov_fit_low", r.score);
   if (!r.label) add(0, "ov_noscore");
-  else if (r.label === "Safety") add(1, "ov_safety");
+  else if (r.label === "Safety") r.s.admit_rate >= 0.95 ? add(0, "ov_safety_open", Math.round(r.s.admit_rate * 100)) : add(1, "ov_safety");
   else if (r.label === "Target") add(1, "ov_target");
   else if (r.label === "Reach") r.s.admit_rate < 0.15 ? add(-2, "ov_reach_sel", Math.round(r.s.admit_rate * 100)) : add(-1, "ov_reach");
   else add(0, "ov_label_unknown");
@@ -111,7 +112,7 @@ export function overall(r, a) {
   else if (r.net != null) add(0, "ov_aid_closes", r.aid.avg);
   else add(-1, "ov_aid_amt_unknown");
   if (a.aid) {
-    if (r.aid.has === true) { if (r.cost != null && r.cost <= a.budget) add(1, r.aid.avg ? "ov_aid_yes_avg" : "ov_aid_yes", r.aid.avg ?? undefined); }
+    if (r.aid.has === true) { if (r.cost != null && (r.cost <= a.budget || r.aid.full || r.net != null)) add(1, r.aid.avg ? "ov_aid_yes_avg" : "ov_aid_yes", r.aid.avg ?? undefined); }
     else if (r.aid.has === false) add(-1, "ov_no_aid");
     else add(-1, "ov_aid_unknown");
   }
