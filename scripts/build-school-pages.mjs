@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { STR } from "../i18n.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const BASE = "https://happydohyun08-arch.github.io/college-app-notebook/";
+const BASE = "https://college-manager-app.vercel.app/";
 const OUT = { ko: path.join(ROOT, "schools"), en: path.join(ROOT, "en", "schools") };
 const DIR = { ko: "schools/", en: "en/schools/" };
 const NOTE_EN = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts", "school-notes-en.json"), "utf8"));

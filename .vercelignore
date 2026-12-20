@@ -1,0 +1,10 @@
+worker/
+scripts/
+.claude/
+.claude-flow/
+.wrangler/
+.env*
+.dev.vars
+node_modules/
+README.md
+*.mjs
