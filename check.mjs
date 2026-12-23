@@ -1386,6 +1386,10 @@ for (const id of ["ko-4", "en-4"]) assert.ok(fs.readFileSync(new URL("./privacy.
   const open = overall({ score: 10, label: "Safety", s: { admit_rate: 0.97 }, cost: 1, aid: { has: null } }, { budget: 2 });
   assert.ok(open.notes.some((n) => n.k === "ov_safety_open" && n.v === 97) && open.pts === 3, "near-open Safety adds nothing");
   assert.equal(overall({ score: 10, label: "Safety", s: { admit_rate: 0.94 }, cost: 1, aid: { has: null } }, { budget: 2 }).pts, 4);
+  // 2026-12-21 fit-learning: GPA 3.2·SAT 1100 경영 학생 상위 10이 전부 Target, 그중 6곳이 합격률 95% 이상(Liberty 99.3%, CSU San Bernardino 98.2%)이었다. Target도 같은 규칙.
+  const openT = overall({ score: 10, label: "Target", s: { admit_rate: 0.982 }, cost: 1, aid: { has: null } }, { budget: 2 });
+  assert.ok(openT.notes.some((n) => n.k === "ov_safety_open" && n.v === 98) && openT.pts === 3, "near-open Target adds nothing");
+  assert.equal(overall({ score: 10, label: "Target", s: { admit_rate: 0.94 }, cost: 1, aid: { has: null } }, { budget: 2 }).pts, 4);
   assert.ok(Object.values(rec.s).filter((v) => v.ia).length > 300, "CDS H6 aid for 300+ schools");
   // 자체 평가: 외부 순위(U.S. News)는 쓰지 않고, 전공 과정 규모(같은 전공 학교 중 상위 25%)만 +1
   const { byMajor } = await import("./recommend.js");

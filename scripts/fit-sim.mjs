@@ -13,6 +13,7 @@ export const PERSONAS = [
   ["P5 경제학·대도시·장학금 일부", { major: "econ", budget: 55000, region: "any", size: "any", setting: "city", priority: "setting", aid: true, scores: { gpa: "3.85", act: "32" } }],
   ["P6 데이터사이언스·서부·성적 미입력", { major: "ds", budget: 70000, region: "west", size: "any", setting: "any", priority: "region", aid: false }],
   ["P7 디자인·예산 넉넉·도시", { major: "des", budget: 95000, region: "any", size: "any", setting: "city", priority: "major", aid: false, scores: { gpa: "3.5", sat: "1300" } }],
+  ["P8 중하위 경영·GPA 3.2·SAT 1100·$40k", { major: "ba", budget: 40000, region: "any", size: "any", setting: "any", priority: "balanced", aid: false, scores: { gpa: "3.2", sat: "1100" } }],
 ];
 const count = (xs, f) => xs.reduce((m, r) => ((m[f(r)] = (m[f(r)] ?? 0) + 1), m), {});
 export function run(a) {
