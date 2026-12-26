@@ -22,6 +22,9 @@ assert.equal(classify({ sat: "1300", gpa: "3.9" }, sc).label, "Target");
 assert.equal(classify({ sat: "1100", gpa: "3.9" }, sc).label, "Reach");
 assert.equal(classify({ act: "33" }, sc).label, "Safety", "ACT only works");
 assert.equal(classify({ sat: "1600", gpa: "4.0" }, { ...sc, admit_rate: 0.05 }).label, "Reach", "very selective is always Reach");
+// 2026-12-25 fit-learning: 4.0·SAT 1560 학생에게 UT Austin 22%·Holy Cross 21%가 Target(12-23 UNC 16.7%도). 25% 미만은 누구에게나 Reach.
+assert.equal(classify({ sat: "1600", gpa: "4.0" }, { ...sc, admit_rate: 0.222 }).label, "Reach", "under 25% is always Reach");
+assert.equal(classify({ sat: "1600", gpa: "4.0" }, { ...sc, admit_rate: 0.286 }).label, "Target", "28.6% with top scores stays Target");
 assert.equal(classify({}, sc).label, "Unknown");
 assert.equal(classify({}, { open_admission: true, admit_rate: null }).label, "Safety", "open admission");
 assert.equal(classify({ sat: "1500" }, { ...sc, admit_rate: null }).label, "Unknown");
@@ -1395,7 +1398,13 @@ for (const id of ["ko-4", "en-4"]) assert.ok(fs.readFileSync(new URL("./privacy.
   const { byMajor } = await import("./recommend.js");
   const big = overall({ score: 10, label: "Target", s: { admit_rate: 0.3 }, cost: 1, aid: { has: null }, grads: 300, bigMajor: true }, { budget: 2 });
   assert.ok(big.notes.some((n) => n.k === "ov_major_big" && n.v === 300) && big.pts === 5 && big.grade === 3, "large program in the field adds 1");
-  assert.equal(overall({ score: 10, label: "Target", s: { admit_rate: 0.3 }, cost: 1, aid: { has: null }, grads: 5, bigMajor: false, rank: { national: true, num: 1 } }, { budget: 2 }).pts, 4, "rankings add nothing");
+  assert.equal(overall({ score: 10, label: "Target", s: { admit_rate: 0.3 }, cost: 1, aid: { has: null }, grads: 50, bigMajor: false, rank: { national: true, num: 1 } }, { budget: 2 }).pts, 4, "rankings add nothing");
+  // 2026-12-25 fit-learning: 의공학·중서부·소도시 학생 상위 10에 졸업생 1·4·8명 학교가 3곳(University of North Dakota 1명). 10명 미만은 −1.
+  const tiny = overall({ score: 10, label: "Target", s: { admit_rate: 0.3 }, cost: 1, aid: { has: null }, grads: 4, bigMajor: false }, { budget: 2 });
+  assert.ok(tiny.notes.some((n) => n.k === "ov_major_tiny" && n.v === 4) && tiny.pts === 3, "a program with under 10 graduates loses 1");
+  assert.equal(overall({ score: 10, label: "Target", s: { admit_rate: 0.3 }, cost: 1, aid: { has: null }, grads: 10, bigMajor: false }, { budget: 2 }).pts, 4, "10 graduates is not tiny");
+  assert.ok(/ov_major_tiny:'/.test(fs.readFileSync(new URL("./recommendation-demo.html", import.meta.url), "utf8")), "tiny-program note has page text");
+  assert.equal(overall({ score: 10, label: "Reach", s: { admit_rate: 0.2 }, cost: 1, aid: { has: null }, grads: 50 }, { budget: 2 }).notes.find((n) => n.k.startsWith("ov_reach")).k, "ov_reach_sel", "under 25% Reach uses the selective note");
   assert.deepEqual([{ grads: 5, ov: { pts: 9 } }, { grads: 50, ov: { pts: 1 } }, { grads: 50, ov: { pts: 3 } }].sort(byMajor).map((r) => r.grads + ":" + r.ov.pts), ["50:3", "50:1", "5:9"], "most graduates first, then overall");
   for (const f of ["recommend.js", "recommendation-demo.html", "app.js", "i18n.js"]) {
     const src = fs.readFileSync(new URL("./" + f, import.meta.url), "utf8");

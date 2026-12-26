@@ -68,6 +68,10 @@ export const FIELDS = {
   priority: ["balanced", "major", "budget", "region", "size", "setting"],
 };
 export const WEIGHTS = { major: 3, budget: 3, region: 2, size: 1, setting: 1 };
+/** 이 합격률 미만이면 누구에게나 Reach. logic.js의 SELECTIVE(classify)와 같은 값. */
+export const SELECTIVE = 0.25;
+/** 그 전공 학사 졸업생이 이보다 적으면 과정이 아주 작아 종합평가 −1 (12-25: 의공학 상위 10에 1·4·8명 학교). */
+export const TINY_MAJOR = 10;
 
 /**
  * 유학생 장학금(학교 자체 지원금). 학교 페이지로 확인한 schools.json aid가 먼저, 없으면 CDS H6(recommend.json ia).
@@ -104,9 +108,10 @@ export function overall(r, a) {
   else if ((r.label === "Safety" || r.label === "Target") && r.s.admit_rate >= 0.95) add(0, "ov_safety_open", Math.round(r.s.admit_rate * 100));
   else if (r.label === "Safety") add(1, "ov_safety");
   else if (r.label === "Target") add(1, "ov_target");
-  else if (r.label === "Reach") r.s.admit_rate < 0.15 ? add(-2, "ov_reach_sel", Math.round(r.s.admit_rate * 100)) : add(-1, "ov_reach");
+  else if (r.label === "Reach") r.s.admit_rate < SELECTIVE ? add(-2, "ov_reach_sel", Math.round(r.s.admit_rate * 100)) : add(-1, "ov_reach");
   else add(0, "ov_label_unknown");
   if (r.bigMajor) add(1, "ov_major_big", r.grads);
+  else if (r.grads < TINY_MAJOR) add(-1, "ov_major_tiny", r.grads);
   if (r.cost == null) add(-1, "ov_cost_unknown");
   else if (r.cost <= a.budget) add(1, "ov_in_budget", a.budget - r.cost);
   else if (r.aid.full) add(0, "ov_full_need");
@@ -186,7 +191,7 @@ export const tierWeights = (a) => ({ fit: 1, safety: 1, target: 1, reach: -1, se
 export const tierFeatures = (r, a) => ({
   fit: r.score == null ? 0 : (r.score - 5) / 2.5,
   safety: +(r.label === "Safety"), target: +(r.label === "Target"), reach: +(r.label === "Reach"),
-  selective: +(r.s.admit_rate < 0.15),
+  selective: +(r.s.admit_rate < SELECTIVE),
   major: +!!r.bigMajor,
   budget: r.cost == null ? -1 : r.cost <= a.budget ? 1 : 0,
   aid: r.aid?.has === true ? 1 : r.aid?.has === false ? -1 : 0,

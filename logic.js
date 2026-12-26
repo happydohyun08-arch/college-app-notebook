@@ -27,6 +27,8 @@ export const GPA_MIN_N = 10;
 // 평균과의 차이가 이만큼을 넘으면 GPA가 '낮음'(→ Reach). 평균은 합격자 평균이라 합격자 절반은 그보다 낮다.
 // 추정 평균(오차가 큼)이거나 지원자 절반 이상을 뽑는 학교면 더 넓게 본다.
 const GPA_TOL = 0.15, GPA_TOL_WIDE = 0.3;
+/** 이 합격률 미만이면 성적과 상관없이 Reach. recommend.js의 SELECTIVE와 같은 값. */
+export const SELECTIVE = 0.25;
 
 /** 점수 자료가 없는 학교에 추정값(est)을 붙인다. 같은 합격률 구간 학교들의 중앙값. 학교 목록을 불러온 뒤 한 번 부른다. */
 export function addEstimates(schools) {
@@ -68,7 +70,8 @@ export function classify(st, sc) {
   if (g) reasons.push(`r_gpa_${g}`);
   if (estimated) reasons.push("r_estimated");
 
-  if (sc.admit_rate < 0.15) return { label: "Reach", reasons: [...reasons, "r_selective"] };
+  // 25% 미만은 누구에게나 Reach (12-25 fit 학습: 4.0·SAT 1560 학생에게 UT Austin 22%·Holy Cross 21%가 Target이었음. 유학생 합격률은 더 낮음)
+  if (sc.admit_rate < SELECTIVE) return { label: "Reach", reasons: [...reasons, "r_selective"] };
   if (test === "below" || g === "below") return { label: "Reach", reasons };
   if (sc.admit_rate >= 0.5 && test !== "mid" && g !== "near") return { label: "Safety", reasons };
   return { label: "Target", reasons };
